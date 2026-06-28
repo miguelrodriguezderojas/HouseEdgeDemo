@@ -51,12 +51,10 @@ public class NPCBrain
 
         npc.Movement.Stop();
 
-        npc.Animation.PlayRandomIdle();
-
         if (state.Place == NPCPlace.Home)
-            state.Timer = Random.Range(5, 10);
+            state.Timer = Random.Range(30, 60);
         else
-            state.Timer = Random.Range(1, 2);
+            state.Timer = Random.Range(5, 10);
     }
 
     private void EnterWalking(Vector3 destination)
@@ -64,8 +62,6 @@ public class NPCBrain
         state.State = NPCState.Walking;
 
         npc.Movement.GoTo(destination);
-
-        npc.Animation.PlayWalk();
     }
 
     private void DecideNextDestination()

@@ -12,7 +12,11 @@ public class NPCHouse : MonoBehaviour
     [SerializeField]
     private int houseCapacity;
 
+    public int Capacity => houseCapacity;
+
     private List<NPC> assignedNPCs = new();
+
+    public int ResidentCount => assignedNPCs.Count;
 
     public bool HasSpace => assignedNPCs.Count < houseCapacity;
 

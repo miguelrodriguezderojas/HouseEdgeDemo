@@ -2,20 +2,23 @@ using UnityEngine;
 
 public class NPCAnimator
 {
-    private Animator animator;
+    private readonly Animator animator;
+    private readonly NPCMovement movement;
 
-    public NPCAnimator(Animator animator)
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+
+    public NPCAnimator(
+        Animator animator,
+        NPCMovement movement)
     {
         this.animator = animator;
+        this.movement = movement;
     }
 
-    public void PlayRandomIdle()
+    public void Update()
     {
-
-    }
-
-    public void PlayWalk()
-    {
-
+        animator.SetFloat(
+            SpeedHash,
+            movement.Speed);
     }
 }

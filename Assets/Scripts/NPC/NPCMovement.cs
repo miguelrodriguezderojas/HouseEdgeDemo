@@ -5,6 +5,8 @@ public class NPCMovement
 {
     private readonly NavMeshAgent agent;
 
+    public float Speed => agent.velocity.magnitude;
+
     public bool HasReachedDestination =>
         !agent.pathPending &&
         agent.remainingDistance <= agent.stoppingDistance;

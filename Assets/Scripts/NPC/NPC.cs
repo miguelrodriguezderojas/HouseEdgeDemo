@@ -19,7 +19,7 @@ public class NPC : MonoBehaviour
         animator = gameObject.GetComponent<Animator>();
 
         Movement = new NPCMovement(agent);
-        Animation = new NPCAnimator(animator);
+        Animation = new NPCAnimator(animator, Movement);
         
         Brain = new NPCBrain(this);
 
@@ -30,7 +30,14 @@ public class NPC : MonoBehaviour
 
     private void Update()
     {
-        Brain.Update(Time.deltaTime);
+        Brain?.Update(Time.deltaTime);
+
+        Animation?.Update();
+    }
+
+    private void OnEnable()
+    {
+        NPCManager.Instance.RegisterNPC(this);
     }
 
     private void OnDisable()

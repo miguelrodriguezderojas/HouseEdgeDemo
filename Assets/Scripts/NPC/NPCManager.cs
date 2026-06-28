@@ -12,14 +12,12 @@ public class NPCManager : MonoBehaviour, IGameSystem
     [SerializeField]
     private List<GameObject> npcCitizenTypes = new();
 
-    [SerializeField]
-    private int npcsAmount = 1;
-
     private Transform NPCsParent;
 
     private void Awake()
     {
         Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     public IEnumerator Initialize()
@@ -30,6 +28,8 @@ public class NPCManager : MonoBehaviour, IGameSystem
     public IEnumerator InitializeWorld()
     {
         NPCsParent = GetSceneNPCsParent();
+
+
 
         CreateNPCs();
 
@@ -58,27 +58,20 @@ public class NPCManager : MonoBehaviour, IGameSystem
         houses.Remove(house);
     }
 
-    private NPCHouse GetAvailableHouse()
-    {
-        List<NPCHouse> available = houses.FindAll(h => h.HasSpace);
-
-        if (available.Count == 0)
-            return null;
-
-        return available[Random.Range(0, available.Count)];
-    }
-
     private void CreateNPCs()
     {
-        for(int i = 0; i < npcsAmount; i++)
+        foreach(NPCHouse house in houses)
         {
-            SpawnNPC();
+            while (house.HasSpace)
+            {
+                SpawnNPC(house);
+
+            }
         }
     }
 
-    private void SpawnNPC()
+    private void SpawnNPC(NPCHouse house)
     {
-        NPCHouse house = GetAvailableHouse();
 
         if (house == null)
         {
@@ -90,7 +83,7 @@ public class NPCManager : MonoBehaviour, IGameSystem
 
         NPC npc = npcPrefab.GetComponent<NPC>();
 
-        RegisterNPC(npc);
+        //RegisterNPC(npc);
 
         npc.Initialize(house);
     }
