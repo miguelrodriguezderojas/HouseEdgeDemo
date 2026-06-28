@@ -30,12 +30,7 @@ public class NPC : MonoBehaviour
 
     private void Update()
     {
-        Brain?.Update(Time.deltaTime);
-    }
-
-    private void OnEnable()
-    {
-        NPCManager.Instance.RegisterNPC(this);
+        Brain.Update(Time.deltaTime);
     }
 
     private void OnDisable()

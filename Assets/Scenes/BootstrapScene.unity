@@ -148,6 +148,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd607d8903714a94ba7a17473322995f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  npcCitizenTypes:
+  - {fileID: 7377703975411908837, guid: ddc77f1341f260145b4f3017609651fd, type: 3}
+  - {fileID: 8849594928008865650, guid: 995ec372a60deb34f8dec965b07f6c81, type: 3}
+  - {fileID: 2832717213261752300, guid: e53a96e6b318802448c8ff1d1fe22ff5, type: 3}
+  - {fileID: 2627698644838463730, guid: 65df184339ff3c74eb15675b2d2e7012, type: 3}
+  - {fileID: 8555696819668398397, guid: 58da699e9db560a4294fb8576313351a, type: 3}
+  npcsAmount: 10
 --- !u!4 &438053756
 Transform:
   m_ObjectHideFlags: 0

@@ -9,6 +9,14 @@ public class NPCManager : MonoBehaviour, IGameSystem
     private readonly List<NPC> npcs = new();
     private readonly List<NPCHouse> houses = new();
 
+    [SerializeField]
+    private List<GameObject> npcCitizenTypes = new();
+
+    [SerializeField]
+    private int npcsAmount = 1;
+
+    private Transform NPCsParent;
+
     private void Awake()
     {
         Instance = this;
@@ -21,7 +29,9 @@ public class NPCManager : MonoBehaviour, IGameSystem
 
     public IEnumerator InitializeWorld()
     {
-        AssignHouses();
+        NPCsParent = GetSceneNPCsParent();
+
+        CreateNPCs();
 
         yield break;
     }
@@ -48,22 +58,6 @@ public class NPCManager : MonoBehaviour, IGameSystem
         houses.Remove(house);
     }
 
-    private void AssignHouses()
-    {
-        foreach (NPC npc in npcs)
-        {
-            NPCHouse house = GetAvailableHouse();
-
-            if (house == null)
-            {
-                Debug.LogWarning("No houses available for NPC.");
-                continue;
-            }
-
-            npc.Initialize(house);
-        }
-    }
-
     private NPCHouse GetAvailableHouse()
     {
         List<NPCHouse> available = houses.FindAll(h => h.HasSpace);
@@ -72,5 +66,38 @@ public class NPCManager : MonoBehaviour, IGameSystem
             return null;
 
         return available[Random.Range(0, available.Count)];
+    }
+
+    private void CreateNPCs()
+    {
+        for(int i = 0; i < npcsAmount; i++)
+        {
+            SpawnNPC();
+        }
+    }
+
+    private void SpawnNPC()
+    {
+        NPCHouse house = GetAvailableHouse();
+
+        if (house == null)
+        {
+            Debug.LogWarning("No houses available for NPC.");
+            return;
+        }
+
+        var npcPrefab = Instantiate(npcCitizenTypes[Random.Range(0, npcCitizenTypes.Count)], house.Entrance.transform.position, Quaternion.identity, NPCsParent);
+
+        NPC npc = npcPrefab.GetComponent<NPC>();
+
+        RegisterNPC(npc);
+
+        npc.Initialize(house);
+    }
+
+    private Transform GetSceneNPCsParent()
+    {
+        GameObject parent = GameObject.Find("NPCsParent");
+        return parent.transform;
     }
 }
