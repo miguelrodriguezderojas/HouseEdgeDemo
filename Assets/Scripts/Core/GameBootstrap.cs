@@ -14,6 +14,9 @@ public class GameBootstrap : MonoBehaviour
     private IEnumerator InitializeSystems()
     {
         yield return InputManager.Instance.Initialize();
+
         yield return TimeManager.Instance.Initialize();
+
+        yield return SportsEventsManager.Instance.Initialize();
     }
 }

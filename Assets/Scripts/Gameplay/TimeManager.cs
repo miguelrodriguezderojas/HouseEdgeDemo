@@ -17,13 +17,12 @@ public class TimeManager : MonoBehaviour, IGameSystem
     float realSecondsPerGameMinute;
 
     public event Action OnTimeChanged;
+    public event Action OnNewDay;
 
     private void Awake()
     {
         Instance = this;
         DontDestroyOnLoad(gameObject);
-
-        
     }
 
     public IEnumerator Initialize()
@@ -83,6 +82,7 @@ public class TimeManager : MonoBehaviour, IGameSystem
     void AdvanceDay()
     {
         currentTime.Day++;
+        OnNewDay?.Invoke();
         OnTimeChanged?.Invoke();
     }
 
@@ -92,7 +92,10 @@ public class TimeManager : MonoBehaviour, IGameSystem
             $"Day: {currentTime.Day} - {currentTime.Hour:00}:{currentTime.Minute:00}";
     }
 
-    
+    public int GetCurrentDay()
+    {
+        return currentTime.Day;
+    }
 }
 
 internal class GameTime
