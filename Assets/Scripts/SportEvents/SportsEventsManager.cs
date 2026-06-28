@@ -45,6 +45,11 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
         yield break;
     }
 
+    public IEnumerator InitializeWorld()
+    {
+        yield break;
+    }
+
     private bool CreateSportEvent(
         int day,
         int hour,

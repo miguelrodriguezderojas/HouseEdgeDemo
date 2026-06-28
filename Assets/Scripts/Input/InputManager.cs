@@ -15,6 +15,11 @@ public class InputManager : MonoBehaviour, IGameSystem
         yield break;
     }
 
+    public IEnumerator InitializeWorld()
+    {
+        yield break;
+    }
+
     private void Awake()
     {
         Instance = this;

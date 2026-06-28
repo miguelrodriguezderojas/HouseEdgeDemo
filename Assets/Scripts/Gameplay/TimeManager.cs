@@ -33,6 +33,11 @@ public class TimeManager : MonoBehaviour, IGameSystem
         yield break;
     }
 
+    public IEnumerator InitializeWorld()
+    {
+        yield break;
+    }
+
     void Update()
     {
         HandleTime();
@@ -96,6 +101,8 @@ public class TimeManager : MonoBehaviour, IGameSystem
     {
         return currentTime.Day;
     }
+
+    
 }
 
 internal class GameTime
