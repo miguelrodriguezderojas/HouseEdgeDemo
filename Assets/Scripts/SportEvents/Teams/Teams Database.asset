@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56257a362df592d4097f86fb9083b67f, type: 3}
+  m_Name: Teams Database
+  m_EditorClassIdentifier: 
+  Teams:
+  - {fileID: 11400000, guid: 522f359c2d2ee034cb4571989afecddb, type: 2}
+  - {fileID: 11400000, guid: 862b4acf86f8e134abba623b6725f43a, type: 2}
+  - {fileID: 11400000, guid: ebed7557097839445ad7c9b577e81fc2, type: 2}
+  - {fileID: 11400000, guid: b3e3c65569408bd46b2b8ccdcfe58ebb, type: 2}
+  - {fileID: 11400000, guid: 8d20efdf74cc44a46bd1ede50395f265, type: 2}
+  - {fileID: 11400000, guid: c82b891f7641b07489f9b09d47377f41, type: 2}
+  - {fileID: 11400000, guid: f82be35beaf6d10488477a6f299753d8, type: 2}
+  - {fileID: 11400000, guid: 11de599c1664dcf4eb990ead22e2f003, type: 2}

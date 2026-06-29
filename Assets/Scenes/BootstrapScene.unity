@@ -154,7 +154,6 @@ MonoBehaviour:
   - {fileID: 2832717213261752300, guid: e53a96e6b318802448c8ff1d1fe22ff5, type: 3}
   - {fileID: 2627698644838463730, guid: 65df184339ff3c74eb15675b2d2e7012, type: 3}
   - {fileID: 8555696819668398397, guid: 58da699e9db560a4294fb8576313351a, type: 3}
-  npcsAmount: 10
 --- !u!4 &438053756
 Transform:
   m_ObjectHideFlags: 0
@@ -294,6 +293,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pavilionsDatabase: {fileID: 11400000, guid: fba29a27c8702c6468f5260fa16702ca, type: 2}
+  teamsDatabase: {fileID: 11400000, guid: 184c47081595347409d1a562c4f13b32, type: 2}
+  oddsConfig: {fileID: 11400000, guid: 2d8cf32c4a7cf174a987abca2e325504, type: 2}
 --- !u!4 &1016648495
 Transform:
   m_ObjectHideFlags: 0

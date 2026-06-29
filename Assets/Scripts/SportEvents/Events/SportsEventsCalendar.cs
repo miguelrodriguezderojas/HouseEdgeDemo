@@ -32,6 +32,10 @@ public class SportsEventsCalendar
             {
                 builder.AppendLine(
                     $"  {sportEvent.Hour}:00 - {sportEvent.Type} ({sportEvent.Tier}) - {sportEvent.Pavilion.Name}");
+
+                builder.AppendLine(
+                    $"{sportEvent.homeTeam.TeamName} ({sportEvent.matchOdds.HomeWinProbability * 100f:F1}%) VS ({sportEvent.matchOdds.AwayWinProbability * 100f:F1}%) {sportEvent.awayTeam.TeamName} " +
+                    $"- Draw: {sportEvent.matchOdds.DrawProbability * 100:F1}%");
             }
 
             builder.AppendLine();

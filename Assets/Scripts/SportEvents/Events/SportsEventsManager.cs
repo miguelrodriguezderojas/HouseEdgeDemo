@@ -7,6 +7,10 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 {
     [SerializeField] private PavilionsDatabase pavilionsDatabase;
 
+    [SerializeField] private TeamsDatabase teamsDatabase;
+
+    [SerializeField] private SportsEventsConfig oddsConfig;
+
     private List<SportEventPavilionState> pavilions = new();
 
     public static SportsEventsManager Instance;
@@ -16,6 +20,10 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
     private SportEventFactory factory;
 
     private SportEventPavilionRegistry registry;
+
+    private TeamsPool teamsPool;
+
+    private MatchOddsCalculator oddsCalculator;
 
     public event Action OnNewSportEventCreation;
 
@@ -30,6 +38,10 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
         TimeManager.Instance.OnNewDay += CreateSportsEventsForThisWeek;
 
         pavilions = pavilionsDatabase.CreateInitialState();
+
+        teamsPool = new TeamsPool(teamsDatabase);
+
+        oddsCalculator = new MatchOddsCalculator(oddsConfig);
 
         calendar = new SportsEventsCalendar();
 
@@ -50,14 +62,36 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
         yield break;
     }
 
-    private bool CreateSportEvent(
+    private void TryCreateSportEvent(
         int day,
         int hour,
         SportEventType type,
         SportEventTier tier)
     {
-        SportEventData sportEvent =
-            factory.Create(day, hour, type, tier);
+        bool availableTeams = teamsPool.TryGetMatchParticipants(type, tier, out TeamState home, out TeamState away);
+
+        var matchOdds = oddsCalculator.Calculate(home, away);
+
+        if (!availableTeams) return;
+
+        bool createdEvent = false;
+
+        while (!createdEvent)
+        {
+            createdEvent = CreateSportEvent(day, hour, type, tier, home, away, matchOdds);
+        }
+    }
+
+    private bool CreateSportEvent(
+        int day,
+        int hour,
+        SportEventType type,
+        SportEventTier tier,
+        TeamState homeTeam,
+        TeamState awayTeam,
+        MatchOdds odds)
+    {
+        SportEventData sportEvent = factory.Create(day, hour, type, tier, homeTeam, awayTeam, odds);
 
         if(sportEvent == null)
             return false;
@@ -66,21 +100,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
         OnNewSportEventCreation?.Invoke();
         return true;
     }
-
-    private void TryCreateSportEvent(
-        int day,
-        int hour,
-        SportEventType type,
-        SportEventTier tier)
-    {
-        bool createdEvent = false;
-
-        while (!createdEvent)
-        {
-            createdEvent = CreateSportEvent(day, hour, type, tier);
-        }
-    }
-
+    
     private void CreateSportsEventsForThisWeek()
     {
         //one event each day

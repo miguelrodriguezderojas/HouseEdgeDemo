@@ -18,7 +18,7 @@ public class EventsUI : MonoBehaviour
 
     private void OnDisable()
     {
-        TimeManager.Instance.OnTimeChanged -= UpdateSportsEventsUI;
+        SportsEventsManager.Instance.OnNewSportEventCreation -= UpdateSportsEventsUI;
     }
 
     private void UpdateSportsEventsUI()

@@ -14,7 +14,10 @@ public class SportEventFactory
         int day,
         int hour,
         SportEventType type,
-        SportEventTier tier)
+        SportEventTier tier,
+        TeamState home,
+        TeamState away,
+        MatchOdds odds)
     {
         var pavilions = registry.GetPavilions(type, tier);
 
@@ -30,7 +33,10 @@ public class SportEventFactory
             Hour = hour,
             Type = type,
             Tier = tier,
-            Pavilion = pavilions[0]
+            Pavilion = pavilions[0],
+            homeTeam = home,
+            awayTeam = away,
+            matchOdds = odds
         };
     }
 }
