@@ -6,11 +6,6 @@ public class EventsUI : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI eventsText;
 
-    private void Awake()
-    {
-        UpdateSportsEventsUI();
-    }
-
     private void OnEnable()
     {
         SportsEventsManager.Instance.OnNewSportEventCreation += UpdateSportsEventsUI;

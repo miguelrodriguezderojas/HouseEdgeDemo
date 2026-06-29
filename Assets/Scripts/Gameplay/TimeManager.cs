@@ -18,6 +18,7 @@ public class TimeManager : MonoBehaviour, IGameSystem
 
     public event Action OnTimeChanged;
     public event Action OnNewDay;
+    public event Action<DayState> OnDayStateChanged;
 
     private void Awake()
     {
@@ -35,12 +36,43 @@ public class TimeManager : MonoBehaviour, IGameSystem
 
     public IEnumerator InitializeWorld()
     {
+        OnNewDay?.Invoke();
+        CheckDayState();
         yield break;
     }
 
     void Update()
     {
         HandleTime();
+    }
+
+    private void CheckDayState()
+    {
+        DayState newState = GetCurrentDayState(currentTime.Hour);
+
+        if (newState == currentTime.dayState)
+            return;
+
+        currentTime.dayState = newState;
+
+        switch (newState)
+        {
+            case DayState.Day:
+                OnDayStateChanged?.Invoke(DayState.Day);
+                break;
+
+            case DayState.Night:
+                OnDayStateChanged?.Invoke(DayState.Night);
+                break;
+        }
+    }
+
+    private DayState GetCurrentDayState(int hour)
+    {
+        if (hour >= config.nightStartHour || hour < config.morningStartHour)
+            return DayState.Night;
+
+        return DayState.Day;
     }
 
     void HandleTime()
@@ -74,6 +106,8 @@ public class TimeManager : MonoBehaviour, IGameSystem
     {
         currentTime.Hour++;
 
+        CheckDayState();
+
         if (currentTime.Hour < 24)
         {
             OnTimeChanged?.Invoke();
@@ -94,7 +128,7 @@ public class TimeManager : MonoBehaviour, IGameSystem
     public string GetFormattedTime()
     {
         return
-            $"Day: {currentTime.Day} - {currentTime.Hour:00}:{currentTime.Minute:00}";
+            $"Day: {currentTime.Day} - {currentTime.Hour:00}:{currentTime.Minute:00} - {currentTime.dayState}";
     }
 
     public int GetCurrentDay()
@@ -102,21 +136,25 @@ public class TimeManager : MonoBehaviour, IGameSystem
         return currentTime.Day;
     }
 
-    
+    public DayState GetDayState()
+    {
+        return currentTime.dayState;
+    } 
 }
 
 internal class GameTime
 {
-    private int dayStartHour = 6;
-
-    private int nightStartHour = 21;
-
     public int Day { get; internal set; }
 
     public int Hour { get; internal set; }
 
     public int Minute { get; internal set; }
 
-    public bool IsNight => Hour >= nightStartHour || Hour < dayStartHour;
-    public bool IsDay => !IsNight;
+    public DayState dayState { get; internal set; } = DayState.Day;
+}
+
+public enum DayState
+{
+    Day,
+    Night
 }

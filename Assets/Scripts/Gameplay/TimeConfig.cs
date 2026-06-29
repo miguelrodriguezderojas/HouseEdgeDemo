@@ -5,6 +5,6 @@ public class TimeConfig : ScriptableObject
 {
     public float dayDurationInMinutes = 20;
 
-    public int wakeUpHour = 8;
+    public int morningStartHour = 8;
     public int nightStartHour = 21;
 }

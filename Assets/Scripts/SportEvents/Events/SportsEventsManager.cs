@@ -52,13 +52,15 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 
         factory = new SportEventFactory(registry);
 
-        CreateSportsEventsForThisWeek();
+        //CreateSportsEventsForThisWeek();
 
         yield break;
     }
 
     public IEnumerator InitializeWorld()
     {
+        CreateSportsEventsForThisWeek();
+
         yield break;
     }
 
