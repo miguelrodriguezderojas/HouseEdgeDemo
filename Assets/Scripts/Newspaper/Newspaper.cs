@@ -20,6 +20,8 @@ public class Newspaper : Holdable, IInteractable
 
     public void Interact(Player player)
     {
+        if (isHeld)
+            return;
         PickUpItem(player);
     }
 

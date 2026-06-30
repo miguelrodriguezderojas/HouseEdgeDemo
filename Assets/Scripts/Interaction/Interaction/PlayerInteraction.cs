@@ -36,8 +36,6 @@ public class PlayerInteraction : MonoBehaviour
 
     private void Update()
     {
-        //CheckInteraction();
-        //CheckHighlight();
         CheckTarget();
     }
 
@@ -56,41 +54,6 @@ public class PlayerInteraction : MonoBehaviour
 
         currentInteractable = hit.collider.GetComponentInParent<IInteractable>();
     }
-
-    //private void CheckInteraction()
-    //{
-    //    Ray ray = new(playerCamera.transform.position, playerCamera.transform.forward);
-
-    //    if (!Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactionMask))
-    //    {
-    //        currentInteractable = null;
-    //        return;
-    //    }        
-
-    //    IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
-    //    if (interactable == null)
-    //    {
-    //        currentInteractable = null;
-    //        return;
-    //    }
-            
-    //    if (interactable != currentInteractable)
-    //        currentInteractable = interactable;
-    //}
-
-    //private void CheckHighlight()
-    //{
-    //    IHighlightable highlightable = null;
-
-    //    Ray ray = new(playerCamera.transform.position, playerCamera.transform.forward);
-
-    //    if (Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactionMask))
-    //    {
-    //        highlightable = hit.collider.GetComponentInParent<IHighlightable>();
-    //    }
-
-    //    SetCurrentHighlightable(highlightable);
-    //}
 
     private void SetCurrentHighlightable(IHighlightable highlightable)
     {

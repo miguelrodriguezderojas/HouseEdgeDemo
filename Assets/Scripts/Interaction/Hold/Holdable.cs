@@ -10,6 +10,9 @@ public abstract class Holdable : MonoBehaviour
 
     protected Outline outline;
 
+    [HideInInspector]
+    public bool isHeld = false;
+
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody>();
