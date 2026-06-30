@@ -144,7 +144,7 @@ public class TimeManager : MonoBehaviour, IGameSystem
 
 internal class GameTime
 {
-    public int Day { get; internal set; }
+    public int Day { get; internal set; } = 1;
 
     public int Hour { get; internal set; }
 

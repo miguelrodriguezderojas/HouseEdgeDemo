@@ -1,0 +1,46 @@
+using System;
+using UnityEngine;
+
+public abstract class Holdable : MonoBehaviour
+{
+    protected Rigidbody rb;
+    protected Collider[] colliders;
+
+    public Transform holdOffset;
+
+    protected virtual void Awake()
+    {
+        rb = GetComponent<Rigidbody>();;
+    }
+
+    public virtual void PickUpItem(Player player)
+    {
+        rb.isKinematic = true;
+        rb.useGravity = false;
+        player.HeldController.PickUpItem(this);
+        ResetTransform();
+    }
+
+    public virtual void DropItem(Transform dropOrigin)
+    {
+        rb.isKinematic = false;
+        rb.useGravity = true;
+
+        transform.position = dropOrigin.position;
+        transform.rotation = dropOrigin.rotation;
+
+        rb.AddForce(dropOrigin.forward * 3f, ForceMode.Impulse);
+    }
+
+    public virtual void UseItem()
+    {
+
+    }
+
+    protected virtual void ResetTransform()
+    {
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+        transform.localScale = Vector3.one;
+    }
+}

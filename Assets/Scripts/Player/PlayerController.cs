@@ -16,6 +16,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private PlayerLookConfig playerLookConfig;
 
+    [HideInInspector]
+    public Player player;
+
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();

@@ -1,8 +1,11 @@
 using TMPro;
 using UnityEngine;
 
-public class Newspaper : MonoBehaviour
+public class Newspaper : Holdable, IInteractable
 {
+    [SerializeField]
+    private Transform useOffset;
+
     [SerializeField]
     private TextMeshProUGUI headerText;
 
@@ -13,6 +16,26 @@ public class Newspaper : MonoBehaviour
     {
         SetHeaderText(day);
         SetNewsText(news);
+    }
+
+    public void Interact(Player player)
+    {
+        PickUpItem(player);
+    }
+
+    public override void PickUpItem(Player player)
+    {
+        base.PickUpItem(player);
+    }
+
+    public override void DropItem(Transform dropOrigin)
+    {
+        base.DropItem(dropOrigin);
+    }
+
+    public override void UseItem()
+    {
+        base.UseItem();
     }
 
     private void SetHeaderText(int day)
