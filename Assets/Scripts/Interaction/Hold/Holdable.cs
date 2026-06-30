@@ -8,9 +8,12 @@ public abstract class Holdable : MonoBehaviour
 
     public Transform holdOffset;
 
+    protected Outline outline;
+
     protected virtual void Awake()
     {
-        rb = GetComponent<Rigidbody>();;
+        rb = GetComponent<Rigidbody>();
+        outline = GetComponent<Outline>();
     }
 
     public virtual void PickUpItem(Player player)

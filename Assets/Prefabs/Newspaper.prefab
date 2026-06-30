@@ -373,6 +373,8 @@ GameObject:
   - component: {fileID: 3542553378963550411}
   - component: {fileID: 2857101800303268748}
   - component: {fileID: 7910443539045938100}
+  - component: {fileID: 3948446891353608276}
+  - component: {fileID: 6882403515358769789}
   m_Layer: 0
   m_Name: Newspaper
   m_TagString: Untagged
@@ -443,6 +445,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &3948446891353608276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4701681996408452536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 0.21048418, g: 0.42509967, b: 0.8113208, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &6882403515358769789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4701681996408452536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f080695f8f40f244abe6a2212a8ba58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 3948446891353608276}
 --- !u!1 &5499987216465524772
 GameObject:
   m_ObjectHideFlags: 0
