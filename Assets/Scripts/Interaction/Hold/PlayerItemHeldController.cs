@@ -34,7 +34,12 @@ public class PlayerItemHeldController : MonoBehaviour
 
     private void DropRequest(InputAction.CallbackContext ctx)
     {
-        if (currentHeldItem == null) 
+        Drop();
+    }
+
+    private void Drop()
+    {
+        if (currentHeldItem == null)
             return;
 
         currentHeldItem.transform.SetParent(null);
@@ -44,6 +49,11 @@ public class PlayerItemHeldController : MonoBehaviour
 
     public void PickUpItem(Holdable holdable)
     {
+        if(currentHeldItem != null)
+        {
+            Drop();
+        }
+
         currentHeldItem = holdable;
 
         holdable.transform.SetParent(holdParent);
