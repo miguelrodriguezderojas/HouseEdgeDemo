@@ -8,11 +8,13 @@ public class EventsUI : MonoBehaviour
 
     private void OnEnable()
     {
+        TimeManager.Instance.OnNewDay += UpdateSportsEventsUI;
         SportsEventsManager.Instance.OnNewSportEventCreation += UpdateSportsEventsUI;
     }
 
     private void OnDisable()
     {
+        TimeManager.Instance.OnNewDay += UpdateSportsEventsUI;
         SportsEventsManager.Instance.OnNewSportEventCreation -= UpdateSportsEventsUI;
     }
 

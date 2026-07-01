@@ -1,29 +1,28 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class SportsEventsManager : MonoBehaviour, IGameSystem
 {
-    [SerializeField] private PavilionsDatabase pavilionsDatabase;
-
     [SerializeField] private TeamsDatabase teamsDatabase;
 
     [SerializeField] private SportsEventsConfig oddsConfig;
 
-    private List<SportEventPavilionState> pavilions = new();
+    [SerializeField] private LeaguesDatabase leaguesDatabase;
+
+    private List<SportsVenueState> pavilions = new();
 
     public static SportsEventsManager Instance;
 
     private SportsEventsCalendar calendar;
 
-    private SportEventFactory factory;
-
-    private SportEventPavilionRegistry registry;
-
     private TeamsPool teamsPool;
 
     private MatchOddsCalculator oddsCalculator;
+
+    private LeagueManager leagueManager;
 
     public event Action OnNewSportEventCreation;
 
@@ -35,9 +34,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 
     public IEnumerator Initialize()
     {
-        TimeManager.Instance.OnNewDay += CreateSportsEventsForThisWeek;
-
-        pavilions = pavilionsDatabase.CreateInitialState();
+        //TimeManager.Instance.OnNewDay += CreateSportsEventsForThisWeek;
 
         teamsPool = new TeamsPool(teamsDatabase);
 
@@ -45,79 +42,76 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 
         calendar = new SportsEventsCalendar();
 
-        registry = new SportEventPavilionRegistry();
+        leagueManager = new LeagueManager();
 
-        foreach (var pavilion in pavilions)
-            registry.Register(pavilion);
-
-        factory = new SportEventFactory(registry);
-
-        //CreateSportsEventsForThisWeek();
+        
 
         yield break;
     }
 
     public IEnumerator InitializeWorld()
     {
-        CreateSportsEventsForThisWeek();
+        leagueManager.Initialize(leaguesDatabase, teamsPool);
+        //CreateSportsEventsForThisWeek();
+        RegisterLeaguesMatchesInCalendar();
+        OnNewSportEventCreation?.Invoke();
 
         yield break;
     }
 
-    private void TryCreateSportEvent(
-        int day,
-        int hour,
-        SportEventType type,
-        SportEventTier tier)
+    private void RegisterLeaguesMatchesInCalendar()
     {
-        bool availableTeams = teamsPool.TryGetMatchParticipants(type, tier, out TeamState home, out TeamState away);
-
-        var matchOdds = oddsCalculator.Calculate(home, away);
-
-        if (!availableTeams) return;
-
-        bool createdEvent = false;
-
-        while (!createdEvent)
+        foreach(LeagueState league in leagueManager.Leagues)
         {
-            createdEvent = CreateSportEvent(day, hour, type, tier, home, away, matchOdds);
+            foreach(LeagueMatchday matchday in league.Schedule.Matchdays)
+            {
+                foreach(MatchFixture matchFixture in matchday.Matches)
+                {
+                    var matchOdds = oddsCalculator.Calculate(matchFixture.Home, matchFixture.Away);
+
+                    int day = GetNextEventDayForLeague(league);
+
+                    SportEventData sportEvent = new SportEventData()
+                    {
+                        Day = day,
+                        Hour = 22,
+                        Type = league.Definition.sport,
+                        Tier = league.Definition.tier,
+                        Pavilion = matchFixture.Home.Definition.Venue,
+                        homeTeam = matchFixture.Home,
+                        awayTeam = matchFixture.Away,
+                        matchOdds = matchOdds,
+                        league = league,
+                    };
+
+                    calendar.Add(sportEvent);
+                }          
+            }
         }
     }
 
-    private bool CreateSportEvent(
-        int day,
-        int hour,
-        SportEventType type,
-        SportEventTier tier,
-        TeamState homeTeam,
-        TeamState awayTeam,
-        MatchOdds odds)
+    private int GetNextEventDayForLeague(LeagueState league)
     {
-        SportEventData sportEvent = factory.Create(day, hour, type, tier, homeTeam, awayTeam, odds);
+        int day = league.NextSchedulingDay;
 
-        if(sportEvent == null)
-            return false;
-
-        calendar.Add(sportEvent);
-        OnNewSportEventCreation?.Invoke();
-        return true;
-    }
-    
-    private void CreateSportsEventsForThisWeek()
-    {
-        //one event each day
-
-        int currentDay = TimeManager.Instance.GetCurrentDay();
-
-        //check days without events
-        for(int i = currentDay; i < currentDay + 6; i++)
+        while (true)
         {
-            var events = calendar.GetEventsForDay(i);
+            WeekDay weekDay = (WeekDay)(day % 7);
 
-            if(events != null && events.Count > 0)
-                continue;
+            // ¿La liga juega este día de la semana?
+            if (league.Definition.playDays.Contains(weekDay))
+            {
+                int matches = calendar.GetMatchesForLeagueOnDay(day, league);
 
-            TryCreateSportEvent(i, UnityEngine.Random.Range(16, 23), RandomUtility.RandomEnum<SportEventType>(), SportEventTier.Local);
+                // ¿Todavía queda hueco para otro partido?
+                if (matches < league.Definition.matchesPerDay)
+                {
+                    return day;
+                }
+                    
+            }
+
+            day++;
         }
     }
 

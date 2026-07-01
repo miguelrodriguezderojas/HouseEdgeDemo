@@ -4,7 +4,7 @@ MonoImporter:
   externalObjects: {}
   serializedVersion: 2
   defaultReferences:
-  - config: {fileID: 11400000, guid: 74eef83d2fe7620419dae775533d7439, type: 2}
+  - config: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

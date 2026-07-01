@@ -1,18 +1,41 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 public class SportsEventsCalendar
 {
-    private readonly List<SportEventData> events = new();
+    private readonly Dictionary<int, List<SportEventData>> eventsByDay = new();
 
     public void Add(SportEventData sportEvent)
     {
+        if (!eventsByDay.TryGetValue(sportEvent.Day, out var events))
+        {
+            events = new List<SportEventData>();
+            eventsByDay.Add(sportEvent.Day, events);
+        }
+
         events.Add(sportEvent);
+
+        //guardamos en la liga el ultimo dia en el que se ha registrado un partido para empezar a buscar desde ese dia el proximo partido
+        if(sportEvent.Day > sportEvent.league.NextSchedulingDay)
+        {
+            sportEvent.league.NextSchedulingDay = sportEvent.Day;
+        }
+        
     }
 
-    public List<SportEventData> GetEventsForDay(int day)
+    public IReadOnlyList<SportEventData> GetEventsForDay(int day)
     {
-        return events.FindAll(x => x.Day == day);
+        if (eventsByDay.TryGetValue(day, out var events))
+            return events;
+
+        return Array.Empty<SportEventData>();
+    }
+
+    public int GetMatchesForLeagueOnDay(int day, LeagueState league)
+    {
+        return GetEventsForDay(day).Count(e => e.league == league);
     }
 
     public string GetEventsAsString(int startDay, int endDay)
@@ -26,7 +49,7 @@ public class SportsEventsCalendar
             if (dayEvents.Count == 0)
                 continue;
 
-            builder.AppendLine($"Day {day}");
+            builder.AppendLine($"{GameCalendarUtility.GetWeekDay(day)} - {day}");
 
             foreach (var sportEvent in dayEvents)
             {

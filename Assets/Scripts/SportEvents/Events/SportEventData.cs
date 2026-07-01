@@ -8,11 +8,13 @@ public class SportEventData
 
     public SportEventTier Tier;
 
-    public SportEventPavilionState Pavilion;
+    public SportsVenueState Pavilion;
 
     public TeamState homeTeam;
 
     public TeamState awayTeam;
 
     public MatchOdds matchOdds;
+
+    public LeagueState league;
 }

@@ -10,4 +10,6 @@ public class TeamDefinition : ScriptableObject
     public SportEventTier Tier;
 
     public int BaseStrength;
+
+    public SportsVenueState Venue;
 }

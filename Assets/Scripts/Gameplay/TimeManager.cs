@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
 using UnityEngine;
 using static UnityEngine.Rendering.RayTracingAccelerationStructure;
 
@@ -128,7 +129,7 @@ public class TimeManager : MonoBehaviour, IGameSystem
     public string GetFormattedTime()
     {
         return
-            $"Day: {currentTime.Day} - {currentTime.Hour:00}:{currentTime.Minute:00} - {currentTime.dayState}";
+            $"{currentTime.WeekDay}: {currentTime.Day} - {currentTime.Hour:00}:{currentTime.Minute:00} - {currentTime.dayState}";
     }
 
     public int GetCurrentDay()
@@ -150,6 +151,8 @@ internal class GameTime
 
     public int Minute { get; internal set; }
 
+    public WeekDay WeekDay => (WeekDay)(Day % 7);
+
     public DayState dayState { get; internal set; } = DayState.Day;
 }
 
@@ -157,4 +160,15 @@ public enum DayState
 {
     Day,
     Night
+}
+
+public enum WeekDay
+{
+    Monday = 1,
+    Tuesday = 2,
+    Wednesday = 3,
+    Thursday = 4,
+    Friday = 5,
+    Saturday = 6,
+    Sunday = 0
 }

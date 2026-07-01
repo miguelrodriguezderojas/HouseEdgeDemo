@@ -27,7 +27,7 @@ public class TeamsPool
         list.Add(state);
     }
 
-    private List<TeamState> GetTeams(SportEventType type, SportEventTier tier)
+    public List<TeamState> GetTeams(SportEventType type, SportEventTier tier)
     {
         if (teams.TryGetValue((type, tier), out var list))
             return list;

@@ -1,7 +1,7 @@
 using System;
 
 [Serializable]
-public class SportEventPavilionState
+public class SportsVenueState
 {
     public int Id;
 

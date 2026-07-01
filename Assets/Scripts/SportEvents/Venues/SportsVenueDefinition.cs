@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(
     menuName = "House Edge/Pavilion Definition",
     fileName = "Pavilion Definition")]
-public class SportEventPavilionDefinition : ScriptableObject
+public class SportsVenueDefinition : ScriptableObject
 {
     public int Id;
 
@@ -15,9 +15,9 @@ public class SportEventPavilionDefinition : ScriptableObject
 
     public int Capacity;
 
-    public SportEventPavilionState CreateData()
+    public SportsVenueState CreateData()
     {
-        return new SportEventPavilionState()
+        return new SportsVenueState()
         {
             Id = Id,
             Name = Name,

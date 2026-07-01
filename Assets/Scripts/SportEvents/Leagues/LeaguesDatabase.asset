@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11a0268bf19de964c90d41464edc3425, type: 3}
+  m_Name: LeaguesDatabase
+  m_EditorClassIdentifier: 
+  Leagues:
+  - {fileID: 11400000, guid: 8ed47db292da0844f9cc0286abe4dc91, type: 2}
+  - {fileID: 11400000, guid: 31102361ad5c88a4583bc08f4d401e48, type: 2}

@@ -337,9 +337,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a80a47dc6e77c14b9c01ffc481061be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pavilionsDatabase: {fileID: 11400000, guid: fba29a27c8702c6468f5260fa16702ca, type: 2}
   teamsDatabase: {fileID: 11400000, guid: 184c47081595347409d1a562c4f13b32, type: 2}
   oddsConfig: {fileID: 11400000, guid: 2d8cf32c4a7cf174a987abca2e325504, type: 2}
+  leaguesDatabase: {fileID: 11400000, guid: 3edbff9ba1b27294789340979d7fc073, type: 2}
 --- !u!4 &1016648495
 Transform:
   m_ObjectHideFlags: 0
