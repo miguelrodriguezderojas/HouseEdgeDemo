@@ -17,4 +17,22 @@ public class SportEventData
     public MatchOdds matchOdds;
 
     public LeagueState league;
+
+    public SportEventResult result = new();
+}
+
+public class SportEventResult
+{
+    public int homeResult = 2;
+
+    public int awayResult = 1;
+
+    public SportEventWinner winner = SportEventWinner.Home;
+}
+
+public enum SportEventWinner
+{
+    Home,
+    Away,
+    Draw
 }

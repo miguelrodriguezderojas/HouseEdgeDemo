@@ -3,9 +3,11 @@ using UnityEngine.UI;
 
 public class NewspaperSheet : MonoBehaviour
 {
-    [SerializeField]
     public Button nextSheetButton;
 
-    [SerializeField]
     public Button previousSheetButton;
+
+    public NewspaperPage frontPage;
+
+    public NewspaperPage backPage;
 }

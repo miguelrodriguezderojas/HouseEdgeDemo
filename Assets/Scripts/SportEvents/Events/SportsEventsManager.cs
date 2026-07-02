@@ -121,4 +121,9 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 
         return calendar.GetEventsAsString(currentDay, currentDay + 6);
     }
+
+    public IReadOnlyList<SportEventData> GetEventsForDay(int day)
+    {
+        return calendar.GetEventsForDay(day);
+    }
 }

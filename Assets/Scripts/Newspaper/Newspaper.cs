@@ -9,9 +9,6 @@ public class Newspaper : Holdable, IInteractable
     private Transform useOffset;
 
     [SerializeField]
-    private int sheetsCount;
-
-    [SerializeField]
     private NewspaperSheet sheetsPrefab;
 
     [SerializeField] 
@@ -35,12 +32,16 @@ public class Newspaper : Holdable, IInteractable
 
     public bool CanInteract => !isHeld;
 
-    public void Initialize(int day, string news)
+    private NewspaperIssue newspaperIssue;
+
+    public void Initialize(NewspaperIssue newspaperIssue)
     {
+        this.newspaperIssue = newspaperIssue;
         //SetHeaderText(day);
         //SetNewsText(news);
-        GeneratePages();
-        LoadCurrentPages();
+        InstantiateNecessarySheets();
+
+        ActivateCurrentPages();
     }
 
     public void Interact(Player player)
@@ -92,9 +93,15 @@ public class Newspaper : Holdable, IInteractable
         player.PlayerController.enabled = true;
     }
 
-    private void GeneratePages()
+    private void InstantiateNecessarySheets()
     {
-        for (int i = 0; i < sheetsCount; i++)
+        // el mas 1 es porque la portada no cuenta como page
+        int necessarySheets = (newspaperIssue.pages.Count + 1) / 2;
+
+        if (necessarySheets < 2)
+            necessarySheets = 2;
+
+        for (int i = 0; i < necessarySheets; i++)
         {
             NewspaperSheet sheet = Instantiate(sheetsPrefab);
 
@@ -111,16 +118,24 @@ public class Newspaper : Holdable, IInteractable
         }
     }
 
+    private void LoadSheetsContent()
+    {
+        foreach(NewspaperSheet sheet in sheetsList)
+        {
+
+        }
+    }
+
     public void NextSheet()
     {
-        if (currentSheet >= sheetsCount - 1)
+        if (currentSheet >= newspaperIssue.pages.Count - 1)
         {
-            currentSheet = sheetsCount - 1;
+            currentSheet = newspaperIssue.pages.Count - 1;
             return;
         }
 
         currentSheet++;
-        LoadCurrentPages();
+        ActivateCurrentPages();
     }
 
     public void PreviousSheet()
@@ -132,10 +147,10 @@ public class Newspaper : Holdable, IInteractable
         }
 
         currentSheet--;
-        LoadCurrentPages();
+        ActivateCurrentPages();
     }
 
-    private void LoadCurrentPages()
+    private void ActivateCurrentPages()
     {
         DeactivateAllSheets();
 
@@ -145,7 +160,7 @@ public class Newspaper : Holdable, IInteractable
             leftOutlineMesh.SetActive(false);
             rightOutlineMesh.SetActive(true);
         }
-        else if (currentSheet == sheetsCount - 1)
+        else if (currentSheet == newspaperIssue.pages.Count - 1)
         {
             SetSheetParent(sheetsList[currentSheet], leftSheetParent, true);
             leftOutlineMesh.SetActive(true);
