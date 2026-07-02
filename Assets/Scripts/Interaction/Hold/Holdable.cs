@@ -27,7 +27,7 @@ public abstract class Holdable : MonoBehaviour
         ResetTransform();
     }
 
-    public virtual void DropItem(Transform dropOrigin)
+    public virtual void DropItem(Player player, Transform dropOrigin)
     {
         rb.isKinematic = false;
         rb.useGravity = true;
@@ -38,7 +38,12 @@ public abstract class Holdable : MonoBehaviour
         rb.AddForce(dropOrigin.forward * 3f, ForceMode.Impulse);
     }
 
-    public virtual void UseItem()
+    public virtual void UseItem(Player player)
+    {
+
+    }
+
+    public virtual void AlternativeUseItem(Player player)
     {
 
     }

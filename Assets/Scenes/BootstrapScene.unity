@@ -198,7 +198,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7818f7178ee094c4da595a8d8cf9b61b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  newspaperPrefab: {fileID: 2857101800303268748, guid: 6c96966ee9b33cf4aa32386bc2d484db, type: 3}
+  newspaperPrefab: {fileID: 9058478911100390395, guid: 1a78dd86fb846e44096281cfc812c8c6, type: 3}
 --- !u!4 &472690623
 Transform:
   m_ObjectHideFlags: 0

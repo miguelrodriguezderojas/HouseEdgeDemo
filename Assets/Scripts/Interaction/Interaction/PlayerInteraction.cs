@@ -31,6 +31,7 @@ public class PlayerInteraction : MonoBehaviour
     private void InteractRequest(InputAction.CallbackContext ctx)
     {
         if (currentInteractable == null) return;
+
         currentInteractable.Interact(this.player);
     }  
 
@@ -43,7 +44,18 @@ public class PlayerInteraction : MonoBehaviour
     {
         Ray ray = new(playerCamera.transform.position, playerCamera.transform.forward);
 
-        if (!Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactionMask))
+        bool interactableFound = Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactionMask);
+
+        if (!interactableFound)
+        {
+            SetCurrentHighlightable(null);
+            currentInteractable = null;
+            return;
+        }
+            
+        IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
+
+        if (!interactable.CanInteract)
         {
             SetCurrentHighlightable(null);
             currentInteractable = null;

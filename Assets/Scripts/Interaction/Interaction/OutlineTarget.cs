@@ -17,14 +17,6 @@ public class OutlineTarget : MonoBehaviour, IHighlightable
 
     public void Highlight(bool enabled)
     {
-        //solo inhabilitamos el highlight si existe un componente holdable
-        if(holdable != null)
-        {
-            //solo inhabilitamos el highlight si ya esta siendo agarrado
-            if (holdable.isHeld)
-                return;
-        }
-
         //si no existe holdable o no esta siendo agarrado se enciende
         outline.enabled = enabled;
     }

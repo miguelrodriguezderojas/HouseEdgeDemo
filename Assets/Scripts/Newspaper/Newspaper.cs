@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Newspaper : Holdable, IInteractable
@@ -7,15 +9,38 @@ public class Newspaper : Holdable, IInteractable
     private Transform useOffset;
 
     [SerializeField]
-    private TextMeshProUGUI headerText;
+    private int sheetsCount;
 
     [SerializeField]
-    private TextMeshProUGUI newsText;
+    private NewspaperSheet sheetsPrefab;
+
+    [SerializeField] 
+    private Transform rightSheetParent;
+
+    [SerializeField]
+    private Transform leftSheetParent;
+
+    [SerializeField]    
+    private Transform sheetsParent;
+
+    private int currentSheet = 0;
+
+    private List<NewspaperSheet> sheetsList = new();
+
+    [SerializeField]
+    private GameObject leftOutlineMesh;
+
+    [SerializeField]
+    private GameObject rightOutlineMesh;
+
+    public bool CanInteract => !isHeld;
 
     public void Initialize(int day, string news)
     {
-        SetHeaderText(day);
-        SetNewsText(news);
+        //SetHeaderText(day);
+        //SetNewsText(news);
+        GeneratePages();
+        LoadCurrentPages();
     }
 
     public void Interact(Player player)
@@ -30,23 +55,125 @@ public class Newspaper : Holdable, IInteractable
         base.PickUpItem(player);
     }
 
-    public override void DropItem(Transform dropOrigin)
+    public override void DropItem(Player player, Transform dropOrigin)
     {
-        base.DropItem(dropOrigin);
+        base.DropItem(player, dropOrigin);
+
+        player.PlayerController.enabled = true;
     }
 
-    public override void UseItem()
+    public override void UseItem(Player player)
     {
-        base.UseItem();
+        Transform useParent = player.HeldController.holdParent;
+
+        transform.SetParent(useParent, false);
+
+        useParent.localPosition = useOffset.localPosition;
+        useParent.localRotation = useOffset.localRotation;
+
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+
+        player.PlayerController.enabled = false;
     }
 
-    private void SetHeaderText(int day)
+    public override void AlternativeUseItem(Player player)
     {
-        headerText.text = $"Noticias - Día {day}";
+        Transform holdParent = player.HeldController.holdParent;
+
+        transform.SetParent(holdParent, false);
+
+        holdParent.localPosition = holdOffset.localPosition;
+        holdParent.localRotation = holdOffset.localRotation;
+
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+
+        player.PlayerController.enabled = true;
     }
 
-    private void SetNewsText(string news)
+    private void GeneratePages()
     {
-        newsText.text = news;
+        for (int i = 0; i < sheetsCount; i++)
+        {
+            NewspaperSheet sheet = Instantiate(sheetsPrefab);
+
+            sheet.transform.SetParent(sheetsParent, false);
+            sheet.transform.localPosition = Vector3.zero;
+            sheet.transform.localRotation = Quaternion.identity;
+
+            sheet.gameObject.SetActive(false);
+
+            sheetsList.Add(sheet);
+
+            sheet.nextSheetButton.onClick.AddListener(NextSheet);
+            sheet.previousSheetButton.onClick.AddListener(PreviousSheet);
+        }
+    }
+
+    public void NextSheet()
+    {
+        if (currentSheet >= sheetsCount - 1)
+        {
+            currentSheet = sheetsCount - 1;
+            return;
+        }
+
+        currentSheet++;
+        LoadCurrentPages();
+    }
+
+    public void PreviousSheet()
+    {
+        if(currentSheet <= 0)
+        {
+            currentSheet = 0;
+            return;
+        }
+
+        currentSheet--;
+        LoadCurrentPages();
+    }
+
+    private void LoadCurrentPages()
+    {
+        DeactivateAllSheets();
+
+        if (currentSheet == 0)
+        {
+            SetSheetParent(sheetsList[currentSheet], rightSheetParent, true);
+            leftOutlineMesh.SetActive(false);
+            rightOutlineMesh.SetActive(true);
+        }
+        else if (currentSheet == sheetsCount - 1)
+        {
+            SetSheetParent(sheetsList[currentSheet], leftSheetParent, true);
+            leftOutlineMesh.SetActive(true);
+            rightOutlineMesh.SetActive(false);
+        }
+        else {
+            SetSheetParent(sheetsList[currentSheet], rightSheetParent, true);
+            SetSheetParent(sheetsList[currentSheet -1 ], leftSheetParent, true);
+            leftOutlineMesh.SetActive(true);
+            rightOutlineMesh.SetActive(true);
+        }
+    }
+
+    private void DeactivateAllSheets()
+    {
+        foreach(NewspaperSheet sheet in sheetsList)
+        {
+            sheet.gameObject.SetActive(false);
+        }
+    }
+
+    private void SetSheetParent(NewspaperSheet sheet, Transform parent, bool active)
+    {
+        sheet.transform.SetParent(parent, false);
+
+        sheet.transform.transform.localPosition = Vector3.zero;
+        sheet.transform.transform.localRotation = Quaternion.identity;
+
+        sheet.gameObject.SetActive(active);
     }
 }

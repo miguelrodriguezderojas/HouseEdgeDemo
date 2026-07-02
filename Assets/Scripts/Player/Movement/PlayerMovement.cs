@@ -1,4 +1,5 @@
 ﻿using Unity.Android.Gradle.Manifest;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
@@ -113,6 +114,11 @@ public class PlayerMovement
             playerMovementConfig.jumpHeight *
             -2f *
             playerMovementConfig.gravity);
+    }
+
+    public void ClearMoveInput()
+    {
+        state.MoveInput = Vector2.zero;
     }
 
 }

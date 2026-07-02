@@ -55,6 +55,8 @@ public class PlayerController : MonoBehaviour
 
         InputManager.Instance.Actions.Player.Look.performed -= OnLook;
         InputManager.Instance.Actions.Player.Look.canceled -= OnLook;
+
+        playerMovement.ClearMoveInput();
     }
 
     private void Update()

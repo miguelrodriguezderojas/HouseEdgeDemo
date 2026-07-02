@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerItemHeldController : MonoBehaviour
 {
     [SerializeField]
-    private Transform holdParent;
+    public Transform holdParent;
 
     [SerializeField]
     private Transform dropOrigin;
@@ -18,18 +18,26 @@ public class PlayerItemHeldController : MonoBehaviour
     {
         InputManager.Instance.Actions.Player.Drop.performed += DropRequest;
         InputManager.Instance.Actions.Player.Attack.performed += UseItemRequest;
+        InputManager.Instance.Actions.Player.AlternativeAttack.performed += AlternativeUseItemRequest;
     }
 
     private void OnDisable()
     {
         InputManager.Instance.Actions.Player.Drop.performed -= DropRequest;
         InputManager.Instance.Actions.Player.Attack.performed -= UseItemRequest;
+        InputManager.Instance.Actions.Player.AlternativeAttack.performed -= AlternativeUseItemRequest;
     }
 
     private void UseItemRequest(InputAction.CallbackContext ctx)
     {
         if (currentHeldItem == null) return;
-        currentHeldItem.UseItem();
+        currentHeldItem.UseItem(player);
+    }
+
+    private void AlternativeUseItemRequest(InputAction.CallbackContext ctx)
+    {
+        if (currentHeldItem == null) return;
+        currentHeldItem.AlternativeUseItem(player);
     }
 
     private void DropRequest(InputAction.CallbackContext ctx)
@@ -43,7 +51,8 @@ public class PlayerItemHeldController : MonoBehaviour
             return;
 
         currentHeldItem.transform.SetParent(null);
-        currentHeldItem.DropItem(dropOrigin);
+        currentHeldItem.DropItem(player, dropOrigin);
+        currentHeldItem.isHeld = false;
         currentHeldItem = null;
     }
 
@@ -61,5 +70,7 @@ public class PlayerItemHeldController : MonoBehaviour
         holdParent.localPosition = holdable.holdOffset.localPosition;
         holdParent.localRotation = holdable.holdOffset.localRotation;
         holdParent.localScale = holdable.holdOffset.localScale;
+
+        holdable.isHeld = true;
     }
 }
