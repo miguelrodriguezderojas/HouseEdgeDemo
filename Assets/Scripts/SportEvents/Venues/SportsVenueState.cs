@@ -7,9 +7,5 @@ public class SportsVenueState
 
     public string Name;
 
-    public SportEventType Type;
-
-    public SportEventTier Tier;
-
     public int Capacity;
 }

@@ -16,3 +16,7 @@ MonoBehaviour:
   Sport: 0
   Tier: 0
   BaseStrength: 200
+  Venue:
+    Id: 0
+    Name: Carabanchel Stadium
+    Capacity: 0

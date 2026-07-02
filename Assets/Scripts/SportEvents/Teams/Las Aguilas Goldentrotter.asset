@@ -16,3 +16,7 @@ MonoBehaviour:
   Sport: 1
   Tier: 0
   BaseStrength: 100
+  Venue:
+    Id: 0
+    Name: Las Aguilas Bernabeu
+    Capacity: 0

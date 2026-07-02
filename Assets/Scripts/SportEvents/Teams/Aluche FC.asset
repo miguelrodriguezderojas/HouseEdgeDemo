@@ -16,3 +16,7 @@ MonoBehaviour:
   Sport: 0
   Tier: 0
   BaseStrength: 300
+  Venue:
+    Id: 0
+    Name: Polideportivo Aluche
+    Capacity: 10

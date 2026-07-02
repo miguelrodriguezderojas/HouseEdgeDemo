@@ -16,3 +16,7 @@ MonoBehaviour:
   Sport: 0
   Tier: 0
   BaseStrength: 150
+  Venue:
+    Id: 0
+    Name: Laguna Metropolitano
+    Capacity: 0
