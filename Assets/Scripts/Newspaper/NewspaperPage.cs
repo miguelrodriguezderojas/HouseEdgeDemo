@@ -10,12 +10,12 @@ public class NewspaperPage
         pageTemplate = new NewspaperPageTemplate(template);
     }
 
-    public int GetTemplateSlots()
+    public int GetTemplateSlotsCount()
     {
         return pageTemplate.GetTemplateSlotsCount();
     }
 
-    public List<NewspaperSlot> GetAllPageSlots()
+    public List<NewspaperSlot> GetPageSlots()
     {
         return pageTemplate.GetTemplateSlots();
     }

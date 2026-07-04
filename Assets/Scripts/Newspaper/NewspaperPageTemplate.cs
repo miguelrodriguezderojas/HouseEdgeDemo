@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class NewspaperPageTemplate : MonoBehaviour
+public class NewspaperPageTemplate
 {
     private List<NewspaperSlot> templateSlots = new();
 

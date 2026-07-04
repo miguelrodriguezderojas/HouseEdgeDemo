@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NewspaperSlot : MonoBehaviour
+public class NewspaperSlot
 {
     private NewspaperSlotSize slotSize;
 

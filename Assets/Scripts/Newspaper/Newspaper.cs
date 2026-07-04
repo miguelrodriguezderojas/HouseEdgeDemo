@@ -37,9 +37,10 @@ public class Newspaper : Holdable, IInteractable
     public void Initialize(NewspaperIssue newspaperIssue)
     {
         this.newspaperIssue = newspaperIssue;
-        //SetHeaderText(day);
-        //SetNewsText(news);
+
+
         InstantiateNecessarySheets();
+        LoadSheetsContent();
 
         ActivateCurrentPages();
     }
@@ -113,24 +114,42 @@ public class Newspaper : Holdable, IInteractable
 
             sheetsList.Add(sheet);
 
-            sheet.nextSheetButton.onClick.AddListener(NextSheet);
-            sheet.previousSheetButton.onClick.AddListener(PreviousSheet);
+            sheet.nextSheetButton?.onClick.AddListener(NextSheet);
+            sheet.previousSheetButton?.onClick.AddListener(PreviousSheet);
         }
     }
 
     private void LoadSheetsContent()
     {
-        foreach(NewspaperSheet sheet in sheetsList)
-        {
+        List<NewspaperPageView> pageViews = new List<NewspaperPageView>();
 
+        foreach (NewspaperSheet sheet in sheetsList)
+        {
+            pageViews.Add(sheet.frontPage);
+            pageViews.Add(sheet.backPage);
+        }
+
+        int viewIndex = 0;
+
+        for (int i = 0; i < newspaperIssue.pages.Count; i++)
+        {
+            NewspaperPageView view = pageViews[viewIndex];
+            NewspaperPage content = newspaperIssue.pages[i];
+
+            if (view.IsFrontPage() || view.IsBackCover())
+                continue;
+
+            view.LoadPageContent(content);
+
+            viewIndex++;
         }
     }
 
     public void NextSheet()
     {
-        if (currentSheet >= newspaperIssue.pages.Count - 1)
+        if (currentSheet > sheetsList.Count)
         {
-            currentSheet = newspaperIssue.pages.Count - 1;
+            currentSheet = sheetsList.Count;
             return;
         }
 
@@ -160,15 +179,15 @@ public class Newspaper : Holdable, IInteractable
             leftOutlineMesh.SetActive(false);
             rightOutlineMesh.SetActive(true);
         }
-        else if (currentSheet == newspaperIssue.pages.Count - 1)
+        else if (currentSheet == sheetsList.Count)
         {
-            SetSheetParent(sheetsList[currentSheet], leftSheetParent, true);
+            SetSheetParent(sheetsList[currentSheet - 1], leftSheetParent, true);
             leftOutlineMesh.SetActive(true);
             rightOutlineMesh.SetActive(false);
         }
         else {
             SetSheetParent(sheetsList[currentSheet], rightSheetParent, true);
-            SetSheetParent(sheetsList[currentSheet -1 ], leftSheetParent, true);
+            SetSheetParent(sheetsList[currentSheet -1], leftSheetParent, true);
             leftOutlineMesh.SetActive(true);
             rightOutlineMesh.SetActive(true);
         }

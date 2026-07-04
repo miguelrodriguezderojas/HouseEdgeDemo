@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class NewspaperSection : MonoBehaviour
+public class NewspaperSection
 {
     public string sectionName;
 

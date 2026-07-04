@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class NewspaperIssue : MonoBehaviour
+public class NewspaperIssue
 {
     public int day;
 

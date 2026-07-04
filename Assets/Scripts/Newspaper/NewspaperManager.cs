@@ -39,7 +39,15 @@ public class NewspaperManager : MonoBehaviour, IGameSystem
 
     public NewspaperIssue CreateNewspaperIssueForDay(int day)
     {
-        List<NewspaperArticle> articles = articlesBuilder.CreateArticlesForDay(day);
+        if (day == 1)
+            return null;
+
+        int previousDay = day - 1;
+
+        List<NewspaperArticle> articles = articlesBuilder.CreateArticlesForDay(previousDay);
+
+        if (articles == null || articles.Count <= 0)
+            return null;
 
         List<NewspaperSection> sections = sectionBuilder.CreateSectionsFromArticles(articles);
 
@@ -52,9 +60,12 @@ public class NewspaperManager : MonoBehaviour, IGameSystem
 
     public void SpawnNewspaper(Transform spawn)
     {
-        int previousDay = TimeManager.Instance.GetCurrentDay() - 1;
+        int newspaperIssueDay = TimeManager.Instance.GetCurrentDay();
 
-        NewspaperIssue newspaperIssue = CreateNewspaperIssueForDay(previousDay);
+        NewspaperIssue newspaperIssue = CreateNewspaperIssueForDay(newspaperIssueDay);
+
+        if (newspaperIssue == null)
+            return;
 
         Newspaper newspaper = Instantiate(newspaperPrefab, spawn.position, spawn.rotation);
 

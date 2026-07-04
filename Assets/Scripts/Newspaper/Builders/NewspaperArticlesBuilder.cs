@@ -10,9 +10,12 @@ public class NewspaperArticlesBuilder
     {
         List<NewspaperArticle> articles = new();
 
-        articles.Concat(GetResultsArticles(day));
+        articles.AddRange(GetResultsArticles(day));
 
-        return null;
+        if(articles == null || articles.Count <= 0)
+            return null;
+
+        return articles;
     }
 
     private List<NewspaperArticle> GetResultsArticles(int day)
@@ -30,6 +33,8 @@ public class NewspaperArticlesBuilder
                 Body = GetBodyForMatchResult(sportEvent),
                 Priority = 30
             };
+
+            articles.Add(article);
         }
 
         return articles;

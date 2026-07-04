@@ -7,7 +7,7 @@ public class NewspaperSheet : MonoBehaviour
 
     public Button previousSheetButton;
 
-    public NewspaperPage frontPage;
+    public NewspaperPageView frontPage;
 
-    public NewspaperPage backPage;
+    public NewspaperPageView backPage;
 }

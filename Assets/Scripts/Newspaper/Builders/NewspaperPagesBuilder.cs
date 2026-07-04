@@ -41,7 +41,7 @@ public class NewspaperPagesBuilder
 
             pages.Add(page);
 
-            slotsCount += page.GetTemplateSlots();
+            slotsCount += page.GetTemplateSlotsCount();
         }
 
         return pages;
@@ -66,7 +66,7 @@ public class NewspaperPagesBuilder
     private NewspaperSlot GetNextFreeSlotForPagesList(List<NewspaperPage> pages)
     {
         return pages
-        .SelectMany(page => page.GetAllPageSlots())
+        .SelectMany(page => page.GetPageSlots())
         .Where(slot => slot.IsFree())
         .OrderByDescending(slot => slot.GetSlotSize())
         .FirstOrDefault();

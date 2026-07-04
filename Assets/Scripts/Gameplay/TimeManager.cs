@@ -78,9 +78,12 @@ public class TimeManager : MonoBehaviour, IGameSystem
 
     void HandleTime()
     {
+        if (realSecondsPerGameMinute <= 0)
+            return;
+
         timeAccumulator += Time.deltaTime;
 
-        if (timeAccumulator >= realSecondsPerGameMinute)
+        while (timeAccumulator >= realSecondsPerGameMinute)
         {
             timeAccumulator -=
                 realSecondsPerGameMinute;
