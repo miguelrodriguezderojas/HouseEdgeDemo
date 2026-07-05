@@ -41,4 +41,9 @@ public static class GameCalendarUtility
 
         return day;
     }
+
+    public static int GetAbsoluteHour(int day, int hour)
+    {
+        return ((day - 1) * 24) + hour;
+    }
 }

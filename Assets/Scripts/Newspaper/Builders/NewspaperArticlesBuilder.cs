@@ -44,7 +44,7 @@ public class NewspaperArticlesBuilder
     {
         StringBuilder builder = new();
 
-        builder.AppendLine($"{sportEvent.homeTeam.TeamName} {sportEvent.result.homeResult} - {sportEvent.result.awayResult} {sportEvent.awayTeam.TeamName}");
+        builder.AppendLine($"{sportEvent.HomeTeam.TeamName} {sportEvent.Result.HomeResult} - {sportEvent.Result.AwayResult} {sportEvent.AwayTeam.TeamName}");
 
         return builder.ToString();
     }
@@ -53,12 +53,12 @@ public class NewspaperArticlesBuilder
     {
         StringBuilder builder = new();
 
-        SportEventWinner winner = sportEvent.result.winner;
+        SportEventWinner winner = sportEvent.Result.Winner;
 
         if(winner == SportEventWinner.Draw)
         {
-            builder.AppendLine($"Partido super igualado entre {sportEvent.homeTeam.TeamName} y {sportEvent.awayTeam.TeamName}. " +
-                $"El resultado fue {sportEvent.result.homeResult} - {sportEvent.result.awayResult}, por lo tanto ambos equipos firman un empate.");
+            builder.AppendLine($"Partido super igualado entre {sportEvent.HomeTeam.TeamName} y {sportEvent.AwayTeam.TeamName}. " +
+                $"El resultado fue {sportEvent.Result.HomeResult} - {sportEvent.Result.AwayResult}, por lo tanto ambos equipos firman un empate.");
         }
         else
         {
@@ -68,21 +68,21 @@ public class NewspaperArticlesBuilder
             TeamState loserTeam;
             int loserResult;
 
-            if(sportEvent.result.winner == SportEventWinner.Home)
+            if(sportEvent.Result.Winner == SportEventWinner.Home)
             {
-                winnerTeam = sportEvent.homeTeam;
-                winnerResult = sportEvent.result.homeResult;
+                winnerTeam = sportEvent.HomeTeam;
+                winnerResult = sportEvent.Result.HomeResult;
 
-                loserTeam = sportEvent.awayTeam;
-                loserResult = sportEvent.result.awayResult;
+                loserTeam = sportEvent.AwayTeam;
+                loserResult = sportEvent.Result.AwayResult;
             }
             else
             {
-                winnerTeam = sportEvent.awayTeam;
-                winnerResult = sportEvent.result.awayResult;
+                winnerTeam = sportEvent.AwayTeam;
+                winnerResult = sportEvent.Result.AwayResult;
 
-                loserTeam = sportEvent.homeTeam;
-                loserResult = sportEvent.result.homeResult;
+                loserTeam = sportEvent.HomeTeam;
+                loserResult = sportEvent.Result.HomeResult;
             }
 
             builder.AppendLine($"{winnerTeam.TeamName} se impone ante {loserTeam.TeamName} con un resultado de {winnerResult} - {loserResult}. " +

@@ -24,6 +24,8 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 
     private LeagueManager leagueManager;
 
+    private SportEventResolver eventResolver;
+
     public event Action OnNewSportEventCreation;
 
     private void Awake()
@@ -44,7 +46,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 
         leagueManager = new LeagueManager();
 
-        
+        eventResolver = new SportEventResolver();
 
         yield break;
     }
@@ -55,6 +57,8 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
         //CreateSportsEventsForThisWeek();
         RegisterLeaguesMatchesInCalendar();
         OnNewSportEventCreation?.Invoke();
+        eventResolver.Initialize();
+        TimeManager.Instance.OnTimeChanged += HandleTimeChanged;
 
         yield break;
     }
@@ -67,7 +71,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
             {
                 foreach(MatchFixture matchFixture in matchday.Matches)
                 {
-                    var matchOdds = oddsCalculator.Calculate(matchFixture.Home, matchFixture.Away);
+                    var matchOdds = oddsCalculator.Calculate(matchFixture.Home, matchFixture.Away, league.Definition.allowsDraws);
 
                     int day = GetNextEventDayForLeague(league);
 
@@ -78,10 +82,10 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
                         Type = league.Definition.sport,
                         Tier = league.Definition.tier,
                         Pavilion = matchFixture.Home.Definition.Venue,
-                        homeTeam = matchFixture.Home,
-                        awayTeam = matchFixture.Away,
-                        matchOdds = matchOdds,
-                        league = league,
+                        HomeTeam = matchFixture.Home,
+                        AwayTeam = matchFixture.Away,
+                        MatchOdds = matchOdds,
+                        League = league,
                     };
 
                     calendar.Add(sportEvent);
@@ -125,5 +129,40 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
     public IReadOnlyList<SportEventData> GetEventsForDay(int day)
     {
         return calendar.GetEventsForDay(day);
+    }
+
+    private void HandleTimeChanged()
+    {
+        CheckFinishedEvents(TimeManager.Instance.GetCurrentDay(), TimeManager.Instance.GetCurrentHour());
+    }
+
+    private void CheckFinishedEvents(int currentDay, int currentHour)
+    {
+        foreach (SportEventData sportEvent in calendar.GetAllEvents())
+        {
+            if (sportEvent.Result != null)
+                continue;
+
+            if (!HasEventFinished(sportEvent,currentDay,currentHour))
+                continue;
+
+            ResolveEvent(sportEvent);
+        }
+    }
+
+    private void ResolveEvent(SportEventData sportEvent)
+    {
+        sportEvent.Result = eventResolver.Resolve(sportEvent);
+    }
+
+    private bool HasEventFinished(SportEventData sportEvent, int currentDay, int currentHour)
+    {
+        int eventStart = GameCalendarUtility.GetAbsoluteHour(sportEvent.Day,sportEvent.Hour);
+
+        int eventEnd = eventStart + sportEvent.Duration;
+
+        int currentTime = GameCalendarUtility.GetAbsoluteHour(currentDay, currentHour);
+
+        return currentTime >= eventEnd;
     }
 }

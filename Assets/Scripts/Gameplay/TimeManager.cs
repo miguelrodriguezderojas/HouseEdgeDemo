@@ -140,6 +140,11 @@ public class TimeManager : MonoBehaviour, IGameSystem
         return currentTime.Day;
     }
 
+    public int GetCurrentHour()
+    {
+        return currentTime.Hour;
+    }
+
     public DayState GetDayState()
     {
         return currentTime.dayState;

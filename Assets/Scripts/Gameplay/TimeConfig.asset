@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45953d6992454a74698266b4db86aca0, type: 3}
   m_Name: TimeConfig
   m_EditorClassIdentifier: 
-  dayDurationInMinutes: 0.1
+  dayDurationInMinutes: 0.3
   morningStartHour: 6
   nightStartHour: 21

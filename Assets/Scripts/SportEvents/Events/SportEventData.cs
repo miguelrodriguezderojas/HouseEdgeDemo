@@ -8,26 +8,28 @@ public class SportEventData
 
     public SportEventTier Tier;
 
+    public int Duration;
+
     public SportsVenueState Pavilion;
 
-    public TeamState homeTeam;
+    public TeamState HomeTeam;
 
-    public TeamState awayTeam;
+    public TeamState AwayTeam;
 
-    public MatchOdds matchOdds;
+    public MatchOdds MatchOdds;
 
-    public LeagueState league;
+    public LeagueState League;
 
-    public SportEventResult result = new();
+    public SportEventResult Result;
 }
 
 public class SportEventResult
 {
-    public int homeResult = 2;
+    public int HomeResult;
 
-    public int awayResult = 1;
+    public int AwayResult;
 
-    public SportEventWinner winner = SportEventWinner.Home;
+    public SportEventWinner Winner;
 }
 
 public enum SportEventWinner

@@ -18,9 +18,9 @@ public class SportsEventsCalendar
         events.Add(sportEvent);
 
         //guardamos en la liga el ultimo dia en el que se ha registrado un partido para empezar a buscar desde ese dia el proximo partido
-        if(sportEvent.Day > sportEvent.league.NextSchedulingDay)
+        if(sportEvent.Day > sportEvent.League.NextSchedulingDay)
         {
-            sportEvent.league.NextSchedulingDay = sportEvent.Day;
+            sportEvent.League.NextSchedulingDay = sportEvent.Day;
         }
         
     }
@@ -35,7 +35,12 @@ public class SportsEventsCalendar
 
     public int GetMatchesForLeagueOnDay(int day, LeagueState league)
     {
-        return GetEventsForDay(day).Count(e => e.league == league);
+        return GetEventsForDay(day).Count(e => e.League == league);
+    }
+
+    public IEnumerable<SportEventData> GetAllEvents()
+    {
+        return eventsByDay.Values.SelectMany(x => x);
     }
 
     public string GetEventsAsString(int startDay, int endDay)
@@ -57,8 +62,8 @@ public class SportsEventsCalendar
                     $"  {sportEvent.Hour}:00 - {sportEvent.Type} ({sportEvent.Tier}) - {sportEvent.Pavilion.Name}");
 
                 builder.AppendLine(
-                    $"{sportEvent.homeTeam.TeamName} ({sportEvent.matchOdds.HomeWinProbability * 100f:F1}%) VS ({sportEvent.matchOdds.AwayWinProbability * 100f:F1}%) {sportEvent.awayTeam.TeamName} " +
-                    $"- Draw: {sportEvent.matchOdds.DrawProbability * 100:F1}%");
+                    $"{sportEvent.HomeTeam.TeamName} ({sportEvent.MatchOdds.HomeWinProbability * 100f:F1}%) VS ({sportEvent.MatchOdds.AwayWinProbability * 100f:F1}%) {sportEvent.AwayTeam.TeamName} " +
+                    $"- Draw: {sportEvent.MatchOdds.DrawProbability * 100:F1}%");
             }
 
             builder.AppendLine();
