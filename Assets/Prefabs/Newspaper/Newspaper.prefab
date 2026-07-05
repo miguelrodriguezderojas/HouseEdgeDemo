@@ -236,6 +236,7 @@ MonoBehaviour:
   sheetsParent: {fileID: 1462424832369507129}
   leftOutlineMesh: {fileID: 1953279153410848197}
   rightOutlineMesh: {fileID: 1991427874620167233}
+  articleCutoutPrefab: {fileID: 3814766138016456907, guid: 271459cd922c4c649bd650fa301240bc, type: 3}
 --- !u!54 &3292243774405532980
 Rigidbody:
   m_ObjectHideFlags: 0

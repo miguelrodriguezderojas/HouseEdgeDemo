@@ -524,6 +524,9 @@ MonoBehaviour:
   slotSize: 1
   headerText: {fileID: 3829598779379844804}
   bodyText: {fileID: 6494410993730115734}
+  backgroundSlot: {fileID: 6551468469060078345}
+  newspaper: {fileID: 0}
+  slotButton: {fileID: 6489218170753116500}
 --- !u!1 &5136500157578212146
 GameObject:
   m_ObjectHideFlags: 0

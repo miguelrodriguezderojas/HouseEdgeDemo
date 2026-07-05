@@ -47,7 +47,7 @@ public class NewspaperPageView : MonoBehaviour
         return isFrontPage;
     }
 
-    public void LoadPageContent(NewspaperPage content)
+    public void LoadPageContent(NewspaperPage content, Newspaper newspaper)
     {
         //obtenemos los slots definidos en data
         List<NewspaperSlot> contentSlots = content.GetPageSlots();
@@ -67,7 +67,8 @@ public class NewspaperPageView : MonoBehaviour
             if (article == null)
                 continue;
 
-            slotView.SetSlotContent(article.Title, article.Body);
+            slotView.newspaper = newspaper;
+            slotView.SetArticle(article);
 
             pageSlots.Add(slotView);
         }

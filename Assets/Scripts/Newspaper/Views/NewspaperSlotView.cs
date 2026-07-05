@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class NewspaperSlotView : MonoBehaviour
 {
@@ -12,13 +13,39 @@ public class NewspaperSlotView : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI bodyText;
 
+    [SerializeField]
+    private GameObject backgroundSlot;
+
+    [HideInInspector]
+    public Newspaper newspaper;
+
+    private NewspaperArticle article;
+
+    public Button slotButton;
+
     private bool isFree = true;
 
-    public void SetSlotContent(string header, string body)
+    private void OnEnable()
     {
-        headerText.text = header;
-        bodyText.text = body;
+        slotButton.onClick.AddListener(CutSlot);
+    }
+
+    private void OnDisable()
+    {
+        slotButton.onClick.RemoveListener(CutSlot);
+    }
+
+    public void SetArticle(NewspaperArticle article)
+    {
+        this.article = article;
+        headerText.text = article.Title;
+        bodyText.text = article.Body;
         isFree = false;
+    }
+
+    public NewspaperArticle GetArticle()
+    {
+        return article;
     }
 
     public bool IsFree()
@@ -29,5 +56,11 @@ public class NewspaperSlotView : MonoBehaviour
     public NewspaperSlotSize GetSlotSize()
     {
         return slotSize;
+    }
+
+    private void CutSlot()
+    {
+        newspaper.CutArticleSlot(this);
+        backgroundSlot.SetActive(false);
     }
 }

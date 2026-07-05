@@ -34,6 +34,11 @@ public class Newspaper : Holdable, IInteractable
 
     private NewspaperIssue newspaperIssue;
 
+    [SerializeField]
+    private ArticleCutout articleCutoutPrefab;
+
+    private Player interactorPlayer;
+
     public void Initialize(NewspaperIssue newspaperIssue)
     {
         this.newspaperIssue = newspaperIssue;
@@ -50,6 +55,7 @@ public class Newspaper : Holdable, IInteractable
         if (isHeld)
             return;
         PickUpItem(player);
+        interactorPlayer = player;
     }
 
     public override void PickUpItem(Player player)
@@ -139,7 +145,7 @@ public class Newspaper : Holdable, IInteractable
             if (view.IsFrontPage() || view.IsBackCover())
                 continue;
 
-            view.LoadPageContent(content);
+            view.LoadPageContent(content, this);
 
             viewIndex++;
         }
@@ -209,5 +215,12 @@ public class Newspaper : Holdable, IInteractable
         sheet.transform.transform.localRotation = Quaternion.identity;
 
         sheet.gameObject.SetActive(active);
+    }
+
+    public void CutArticleSlot(NewspaperSlotView slotView)
+    {
+        ArticleCutout articleCutout = Instantiate(articleCutoutPrefab);
+        articleCutout.SetArticleCutoutContent(slotView.GetArticle());
+        articleCutout.PickUpItem(interactorPlayer);
     }
 }

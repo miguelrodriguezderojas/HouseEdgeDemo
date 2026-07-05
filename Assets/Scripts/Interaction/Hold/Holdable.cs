@@ -1,10 +1,11 @@
 using System;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Outline))]
 public abstract class Holdable : MonoBehaviour
 {
     protected Rigidbody rb;
-    protected Collider[] colliders;
 
     public Transform holdOffset;
 
