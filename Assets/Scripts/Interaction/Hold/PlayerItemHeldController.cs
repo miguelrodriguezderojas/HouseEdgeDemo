@@ -45,16 +45,11 @@ public class PlayerItemHeldController : MonoBehaviour
         UnequipItem(true);
     }
 
-    private void Drop()
-    {
-        currentHeldItem.DropItem(player, dropOrigin);
-    }
-
     public void PickUpItem(Holdable holdable)
     {
         if(currentHeldItem != null)
         {
-            Drop();
+            UnequipItem(true);
         }
 
         currentHeldItem = holdable;
