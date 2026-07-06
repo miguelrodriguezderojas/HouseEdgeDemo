@@ -1,9 +1,12 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
+using TMPro;
 
 public class NewspaperPageView : MonoBehaviour
 {
+    [SerializeField]
+    private TextMeshProUGUI sectionHeader;
+
     [SerializeField]
     private List<NewspaperSlotView> pageSlots = new List<NewspaperSlotView>();
 
@@ -49,6 +52,8 @@ public class NewspaperPageView : MonoBehaviour
 
     public void LoadPageContent(NewspaperPage content, Newspaper newspaper)
     {
+        sectionHeader.text = content.GetPageSection().sectionName;
+
         //obtenemos los slots definidos en data
         List<NewspaperSlot> contentSlots = content.GetPageSlots();
 

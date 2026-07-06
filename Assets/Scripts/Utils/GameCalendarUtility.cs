@@ -46,4 +46,9 @@ public static class GameCalendarUtility
     {
         return ((day - 1) * 24) + hour;
     }
+
+    public static int GetDaysDifference(int firstDay, int lastDay)
+    {
+        return lastDay - firstDay;
+    }
 }

@@ -4,7 +4,7 @@ public class NewspaperArticle
 {
     public NewspaperArticleType Type;
 
-    public string Title;
+    public string Header;
 
     public string Body;
 
@@ -13,7 +13,6 @@ public class NewspaperArticle
 
 public enum NewspaperArticleType
 {
-    PlayerTransfer,
     MatchResult,
-    StadiumRenovation
+    IncomingEvent
 }

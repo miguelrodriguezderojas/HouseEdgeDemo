@@ -26,7 +26,7 @@ public class ArticleCutout : Holdable, IInteractable
 
     public void SetArticleCutoutContent(NewspaperArticle article)
     {
-        headerText.text = article.Title;
+        headerText.text = article.Header;
         bodyText.text = article.Body;
     }
 

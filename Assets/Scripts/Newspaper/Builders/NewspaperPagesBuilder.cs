@@ -37,7 +37,9 @@ public class NewspaperPagesBuilder
 
         while (slotsCount < articlesCount)
         {
+            //numero random para seleccionar la plantilla
             NewspaperPage page = new NewspaperPage(Random.Range(0, 3));
+            page.SetPageSection(section);
 
             pages.Add(page);
 
@@ -51,7 +53,7 @@ public class NewspaperPagesBuilder
     {
         foreach (NewspaperArticle article in section.articlesSortByRelevance)
         {
-            NewspaperSlot slot = GetNextFreeSlotForPagesList(pages);
+            NewspaperSlot slot = GetNextAvailableSlot(pages);
 
             if (slot == null)
             {
@@ -63,12 +65,20 @@ public class NewspaperPagesBuilder
         }
     }
 
-    private NewspaperSlot GetNextFreeSlotForPagesList(List<NewspaperPage> pages)
+    private NewspaperSlot GetNextAvailableSlot(List<NewspaperPage> pages)
     {
-        return pages
-        .SelectMany(page => page.GetPageSlots())
-        .Where(slot => slot.IsFree())
-        .OrderByDescending(slot => slot.GetSlotSize())
-        .FirstOrDefault();
+        foreach (NewspaperPage page in pages)
+        {
+            NewspaperSlot slot = page
+                .GetPageSlots()
+                .Where(slot => slot.IsFree())
+                .OrderByDescending(slot => slot.GetSlotSize())
+                .FirstOrDefault();
+
+            if (slot != null)
+                return slot;
+        }
+
+        return null;
     }
 }

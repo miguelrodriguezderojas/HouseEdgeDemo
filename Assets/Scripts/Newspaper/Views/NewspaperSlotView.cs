@@ -38,7 +38,7 @@ public class NewspaperSlotView : MonoBehaviour
     public void SetArticle(NewspaperArticle article)
     {
         this.article = article;
-        headerText.text = article.Title;
+        headerText.text = article.Header;
         bodyText.text = article.Body;
         isFree = false;
     }
