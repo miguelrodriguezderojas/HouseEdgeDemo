@@ -592,6 +592,10 @@ MonoBehaviour:
   isHeld: 0
   headerText: {fileID: 3590976348495371873}
   bodyText: {fileID: 9166931164199300360}
+  placeRange: 2
+  placeMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!54 &3600247007545246186
 Rigidbody:
   m_ObjectHideFlags: 0

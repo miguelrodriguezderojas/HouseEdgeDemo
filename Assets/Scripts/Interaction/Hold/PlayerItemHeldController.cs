@@ -42,18 +42,12 @@ public class PlayerItemHeldController : MonoBehaviour
 
     private void DropRequest(InputAction.CallbackContext ctx)
     {
-        Drop();
+        UnequipItem(true);
     }
 
     private void Drop()
     {
-        if (currentHeldItem == null)
-            return;
-
-        currentHeldItem.transform.SetParent(null);
         currentHeldItem.DropItem(player, dropOrigin);
-        currentHeldItem.isHeld = false;
-        currentHeldItem = null;
     }
 
     public void PickUpItem(Holdable holdable)
@@ -72,5 +66,19 @@ public class PlayerItemHeldController : MonoBehaviour
         holdParent.localScale = holdable.holdOffset.localScale;
 
         holdable.isHeld = true;
+    }
+
+    public void UnequipItem(bool drop)
+    {
+        if (currentHeldItem == null)
+            return;
+
+        currentHeldItem.transform.SetParent(null);
+        if (drop)
+        {
+            currentHeldItem.DropItem(player, dropOrigin);
+        }
+        currentHeldItem.isHeld = false;
+        currentHeldItem = null;
     }
 }

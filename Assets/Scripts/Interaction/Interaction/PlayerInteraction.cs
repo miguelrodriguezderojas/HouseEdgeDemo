@@ -84,4 +84,9 @@ public class PlayerInteraction : MonoBehaviour
         //si es distinto, siempre asignamos el nuevo item
         currentHighlighted = highlightable;
     }
+
+    public Camera GetCamera()
+    {
+        return playerCamera;
+    }
 }
