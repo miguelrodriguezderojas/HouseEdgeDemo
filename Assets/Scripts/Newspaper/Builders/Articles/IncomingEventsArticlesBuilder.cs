@@ -46,7 +46,8 @@ public class IncomingEventsArticlesBuilder : IArticlesBuilder
                 Type = NewspaperArticleType.IncomingEvent,
                 Header = GetHeaderForIncomingEvent(sportEvent),
                 Body = GetBodyForIncomingEvent(sportEvent),
-                Priority = CalculateEventPriority(sportEvent)
+                Priority = CalculateEventPriority(sportEvent),
+                RelatedEvent = sportEvent,
             };
 
             articles.Add(article);

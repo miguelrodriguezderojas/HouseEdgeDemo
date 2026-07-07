@@ -220,7 +220,7 @@ public class Newspaper : Holdable, IInteractable
     public void CutArticleSlot(NewspaperSlotView slotView)
     {
         ArticleCutout articleCutout = Instantiate(articleCutoutPrefab);
-        articleCutout.SetArticleCutoutContent(slotView.GetArticle());
+        articleCutout.SetCutoutArticle(slotView.GetArticle());
         articleCutout.PickUpItem(interactorPlayer);
     }
 }

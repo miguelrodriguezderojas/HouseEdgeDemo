@@ -20,8 +20,6 @@ public class NewspaperArticlesBuilder
 
         foreach (IArticlesBuilder builder in articlesBuilders)
         {
-            
-
             articles.AddRange(builder.GetArticles(day));
         }
 

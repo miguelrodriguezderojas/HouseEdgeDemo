@@ -23,17 +23,15 @@ public class ArticleCutout : Holdable, IInteractable
     [SerializeField]
     private GameObject previewPrefab;
 
-    [SerializeField]
-    private float previewRendersPerSecond = 10f;
-
-    private float previewRenderDelay = 0f;
-    private float previewRenderTimer = 0f;
     private bool previewPlaced = false;
+
+    private NewspaperArticle article;
+
+    private BlackboardColumn currentPointedColumn;
 
     protected override void Awake()
     {
         base.Awake();
-        previewRenderDelay = 1 / previewRendersPerSecond;
         CreatePreview();
     }
 
@@ -41,7 +39,15 @@ public class ArticleCutout : Holdable, IInteractable
     {
         if (!isHeld)
             return;
-        TryPlacePreview();
+
+        if (article.Type == NewspaperArticleType.IncomingEvent)
+        {
+            TryHighlightColumn();
+        }
+        else
+        {
+            TryPlacePreview();
+        }  
     }
 
     public void Interact(Player player)
@@ -51,10 +57,16 @@ public class ArticleCutout : Holdable, IInteractable
         PickUpItem(player);
     }
 
-    public void SetArticleCutoutContent(NewspaperArticle article)
+    public void SetCutoutArticle(NewspaperArticle article)
     {
+        this.article = article;
         headerText.text = article.Header;
         bodyText.text = article.Body;
+    }
+
+    public NewspaperArticle GetArticle()
+    {
+        return article;
     }
 
     public override void UseItem(Player player)
@@ -66,9 +78,26 @@ public class ArticleCutout : Holdable, IInteractable
         if (!placeFound)
             return;
 
-        UnequipCutout(player);
-        PlaceCutout(hit);
-        UnplacePreview();
+        if (article.Type != NewspaperArticleType.IncomingEvent)
+        {
+            UnequipCutout(player);
+            PlaceCutout(hit);
+            UnplacePreview();
+        }
+        else
+        {
+            BlackboardColumn blackboardColumn = hit.collider.GetComponentInParent<BlackboardColumn>();
+
+            if (blackboardColumn == null)
+                return;
+
+            if (!blackboardColumn.IsAvailable())
+                return;
+
+            UnequipCutout(player);
+            blackboardColumn.PlaceCutout(this);
+        }
+     
     }
 
     private void UnequipCutout(Player player)
@@ -90,21 +119,15 @@ public class ArticleCutout : Holdable, IInteractable
     private void CreatePreview()
     {
         previewPrefab = Instantiate(previewPrefab);
-        previewPrefab.transform.SetParent(transform);
+        previewPrefab.transform.SetParent(transform, false);
         previewPrefab.transform.localPosition = Vector3.zero;
         previewPrefab.transform.localRotation = Quaternion.identity;
+        previewPrefab.transform.localScale = Vector3.one;
         previewPrefab.SetActive(false);
     }
 
     private void TryPlacePreview()
     {
-        previewRenderTimer += Time.deltaTime;
-
-        if (previewRenderTimer < previewRenderDelay)
-            return;
-
-        previewRenderTimer -= previewRenderDelay;
-
         Ray ray = new(Camera.main.transform.position, Camera.main.transform.forward);
 
         bool placeFound = Physics.Raycast(ray, out RaycastHit hit, placeRange, placeMask);
@@ -119,12 +142,39 @@ public class ArticleCutout : Holdable, IInteractable
         }
     }
 
+    private void TryHighlightColumn()
+    {
+        if (article.Type != NewspaperArticleType.IncomingEvent)
+            return;
+
+        Ray ray = new(Camera.main.transform.position,Camera.main.transform.forward);
+
+        BlackboardColumn pointedColumn = null;
+
+        if (Physics.Raycast(ray, out RaycastHit hit, placeRange, placeMask))
+        {
+            hit.collider.TryGetComponent(out pointedColumn);
+        }
+
+        if (pointedColumn == currentPointedColumn)
+            return;
+
+        if (currentPointedColumn != null)
+            currentPointedColumn.DeactivateHighlight();
+
+        currentPointedColumn = pointedColumn;
+
+        if (currentPointedColumn != null)
+            currentPointedColumn.ActivateHighlight();
+    }
+
     private void PlacePreview(RaycastHit hit)
     {
         previewPrefab.transform.SetParent(null);
         previewPrefab.transform.position = hit.point;
         previewPrefab.transform.rotation = Quaternion.identity;
         previewPrefab.transform.forward = -hit.normal;
+        previewPrefab.transform.localScale = Vector3.one;
         previewPrefab.SetActive(true);
         previewPlaced = true;
     }
@@ -137,6 +187,7 @@ public class ArticleCutout : Holdable, IInteractable
         previewPrefab.transform.SetParent(transform);
         previewPrefab.transform.localPosition = Vector3.zero;
         previewPrefab.transform.localRotation = Quaternion.identity;
+        previewPrefab.transform.localScale = Vector3.one;
         previewPrefab.SetActive(false);
         previewPlaced = true;
     }

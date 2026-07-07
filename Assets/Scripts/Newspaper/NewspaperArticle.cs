@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class NewspaperArticle
 {
     public NewspaperArticleType Type;
@@ -9,6 +7,8 @@ public class NewspaperArticle
     public string Body;
 
     public int Priority;
+
+    public SportEventData RelatedEvent;
 }
 
 public enum NewspaperArticleType
