@@ -56,6 +56,8 @@ public class PlayerInteraction : MonoBehaviour
     {
         CheckTarget();
         UpdateHoldInteraction();
+
+        Debug.Log($"Interactable: {currentInteractable}");
     }
 
     private void TryStartHoldInteraction()
@@ -99,6 +101,8 @@ public class PlayerInteraction : MonoBehaviour
 
         if(!Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactionMask))
         {
+            SetCurrentHighlightable(null);
+            currentInteractable = null;
             return;
         }
 
