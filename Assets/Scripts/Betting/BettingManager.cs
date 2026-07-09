@@ -60,7 +60,9 @@ public class BettingManager : MonoBehaviour, IGameSystem
                 return
                     $"{bet.SportEvent.HomeTeam.TeamName} vs {bet.SportEvent.AwayTeam.TeamName} \n" +
                     $"Day: {bet.SportEvent.Day} {bet.SportEvent.Hour}:00 \n" +
-                    $"Odds: Home {bet.ExpectedMatchOdds.HomeWinProbability * 100f:F1}% - {bet.ExpectedMatchOdds.AwayWinProbability * 100f:F1}% Away \n" +
+                    $"Real Probabilities: Home {bet.SportEvent.MatchProbabilities.HomeWinProbability * 100f}% - {bet.SportEvent.MatchProbabilities.AwayWinProbability * 100f}% Away \n" +
+                    $"Expected Probabilities: Home {bet.ExpectedProbabilities.HomeWinProbability * 100f}% - {bet.ExpectedProbabilities.AwayWinProbability * 100f}% Away \n" +
+                    $"Odds: Home {bet.HomeOfferedOdds} - {bet.AwayOfferedOdds} Away \n" +
                     $"Risk: {bet.RiskLevel} \n" + 
                     $"Interest: {bet.PublicInterest} \n" +
                     $"State: {bet.State}";

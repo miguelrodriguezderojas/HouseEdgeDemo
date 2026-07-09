@@ -16,7 +16,7 @@ public class SportEventData
 
     public TeamState AwayTeam;
 
-    public MatchOdds MatchOdds;
+    public MatchProbabilities MatchProbabilities;
 
     public LeagueState League;
 

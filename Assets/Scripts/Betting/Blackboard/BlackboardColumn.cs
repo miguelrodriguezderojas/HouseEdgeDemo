@@ -98,7 +98,7 @@ public class BlackboardColumn : MonoBehaviour
     {
         columnBet = bet;
         riskSlider.SetSliderValue(bet.RiskLevel);
-        expectedWinSlider.SetSliderValue(bet.ExpectedMatchOdds.HomeWinProbability);
+        expectedWinSlider.SetSliderValue(bet.ExpectedProbabilities.HomeWinProbability * 100f);
         riskSlider.EnableSlider();
         expectedWinSlider.EnableSlider();
     }
@@ -110,12 +110,15 @@ public class BlackboardColumn : MonoBehaviour
 
     public void UpdateBetRiskLevel()
     {
-        columnBet.RiskLevel = (int)riskSlider.GetSliderValue();
+        columnBet.SetRiskLevel((int)riskSlider.GetSliderValue());
     }
 
     public void UpdateExpectedWinChance()
     {
-        columnBet.ExpectedMatchOdds.HomeWinProbability = expectedWinSlider.GetSliderValue();
-        columnBet.ExpectedMatchOdds.AwayWinProbability = 1f - expectedWinSlider.GetSliderValue();
+        float homeWin = expectedWinSlider.GetSliderValue() / 100f;
+
+        float awayWin = 1f - homeWin;
+
+        columnBet.SetExpectedProbabilities(homeWin, awayWin);
     }
 }

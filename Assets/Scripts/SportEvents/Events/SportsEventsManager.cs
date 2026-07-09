@@ -20,7 +20,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 
     private TeamsPool teamsPool;
 
-    private MatchOddsCalculator oddsCalculator;
+    private MatchProbabilitiesCalculator oddsCalculator;
 
     private LeagueManager leagueManager;
 
@@ -40,7 +40,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 
         teamsPool = new TeamsPool(teamsDatabase);
 
-        oddsCalculator = new MatchOddsCalculator(oddsConfig);
+        oddsCalculator = new MatchProbabilitiesCalculator(oddsConfig);
 
         calendar = new SportsEventsCalendar();
 
@@ -71,7 +71,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
             {
                 foreach(MatchFixture matchFixture in matchday.Matches)
                 {
-                    var matchOdds = oddsCalculator.Calculate(matchFixture.Home, matchFixture.Away, league.Definition.allowsDraws);
+                    var matchOdds = oddsCalculator.Calculate(matchFixture.Home, matchFixture.Away);
 
                     int day = GetNextEventDayForLeague(league);
 
@@ -84,7 +84,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
                         Pavilion = matchFixture.Home.Definition.Venue,
                         HomeTeam = matchFixture.Home,
                         AwayTeam = matchFixture.Away,
-                        MatchOdds = matchOdds,
+                        MatchProbabilities = matchOdds,
                         League = league,
                     };
 

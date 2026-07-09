@@ -4,10 +4,10 @@ public class SportEventWinnerCalculator
 {
     public SportEventWinner CalculateEventWinner(SportEventData eventData)
     {
-        return GenerateWinner(eventData.MatchOdds);
+        return GenerateWinner(eventData.MatchProbabilities);
     }
 
-    private SportEventWinner GenerateWinner(MatchOdds odds)
+    private SportEventWinner GenerateWinner(MatchProbabilities odds)
     {
         float randomValue = UnityEngine.Random.value;
 

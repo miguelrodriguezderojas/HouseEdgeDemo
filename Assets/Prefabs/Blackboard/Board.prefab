@@ -2542,6 +2542,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8849959439991881694, guid: 8514777728c29db4ab272f597e88e745, type: 3}
+      propertyPath: m_Value
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 8849959439991881694, guid: 8514777728c29db4ab272f597e88e745, type: 3}
+      propertyPath: m_MaxValue
+      value: 99
+      objectReference: {fileID: 0}
+    - target: {fileID: 8849959439991881694, guid: 8514777728c29db4ab272f597e88e745, type: 3}
+      propertyPath: m_MinValue
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8849959440034683245, guid: 8514777728c29db4ab272f597e88e745, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

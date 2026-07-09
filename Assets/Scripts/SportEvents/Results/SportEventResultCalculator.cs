@@ -15,12 +15,12 @@ public class SportEventResultCalculator
 
     public SportEventResult CalculateEventResult(SportEventData sportEvent,SportEventWinner winner)
     {
-        float dominance = CalculateDominance(sportEvent.MatchOdds,winner);
+        float dominance = CalculateDominance(sportEvent.MatchProbabilities,winner);
 
         return GenerateResult(sportEvent,winner,dominance);
     }
 
-    private float CalculateDominance(MatchOdds matchOdds,SportEventWinner winner)
+    private float CalculateDominance(MatchProbabilities matchOdds,SportEventWinner winner)
     {
         if (winner == SportEventWinner.Draw)
             return 0f;

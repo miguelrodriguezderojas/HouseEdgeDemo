@@ -14,7 +14,5 @@ public class LeagueDefinition : ScriptableObject
 
     public int roundRobbins = 2;
 
-    public bool allowsDraws = true;
-
     public WeekDay[] playDays;
 }

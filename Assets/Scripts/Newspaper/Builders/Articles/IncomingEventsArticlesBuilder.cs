@@ -98,7 +98,7 @@ public class IncomingEventsArticlesBuilder : IArticlesBuilder
         builder.AppendLine($"El próximo {GameCalendarUtility.GetWeekDay(sportEvent.Day)} día {sportEvent.Day} tendremos el esperado enfrentamiento entre {sportEvent.HomeTeam.TeamName} y {sportEvent.AwayTeam.TeamName}." +
             $"En este enfrentamiento {sportEvent.HomeTeam.TeamName} será el equipo local, por lo que se disputará el encuentro en {sportEvent.HomeTeam.Definition.Venue.Name}.");
 
-        if(sportEvent.MatchOdds.HomeWinProbability > sportEvent.MatchOdds.AwayWinProbability)
+        if(sportEvent.MatchProbabilities.HomeWinProbability > sportEvent.MatchProbabilities.AwayWinProbability)
         {
             builder.AppendLine($"Los locales son favoritos para este encuentro, pero seguro que los visitantes vendrán dispuestos a plantar cara");
         }
