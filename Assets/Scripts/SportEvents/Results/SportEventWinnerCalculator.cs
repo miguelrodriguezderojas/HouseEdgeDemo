@@ -14,11 +14,6 @@ public class SportEventWinnerCalculator
         if (randomValue < odds.HomeWinProbability)
             return SportEventWinner.Home;
 
-        randomValue -= odds.HomeWinProbability;
-
-        if (randomValue < odds.DrawProbability)
-            return SportEventWinner.Draw;
-
         return SportEventWinner.Away;
     }
 }

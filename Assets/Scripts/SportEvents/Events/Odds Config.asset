@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Odds Config
   m_EditorClassIdentifier: 
   StrengthScale: 150
-  BaseDrawProbability: 0.2
+  BaseDrawProbability: 0
   DrawFalloff: 300
   HomeAdvantage: 25

@@ -12,6 +12,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private LayerMask interactionMask;
 
     private IInteractable currentInteractable;
+    private IHoldInteractable currentHoldInteractable;
 
     private IHighlightable currentHighlighted;
 
@@ -21,11 +22,17 @@ public class PlayerInteraction : MonoBehaviour
     private void OnEnable()
     {
         InputManager.Instance.Actions.Player.Interact.performed += InteractRequest;
+
+        InputManager.Instance.Actions.Player.Interact.started += OnHoldInteractionStarted;
+        InputManager.Instance.Actions.Player.Interact.canceled += OnHoldInteractionCanceled;
     }
 
     private void OnDisable()
     {
         InputManager.Instance.Actions.Player.Interact.performed -= InteractRequest;
+
+        InputManager.Instance.Actions.Player.Interact.started -= OnHoldInteractionStarted;
+        InputManager.Instance.Actions.Player.Interact.canceled -= OnHoldInteractionCanceled;
     }
 
     private void InteractRequest(InputAction.CallbackContext ctx)
@@ -35,16 +42,69 @@ public class PlayerInteraction : MonoBehaviour
         currentInteractable.Interact(this.player);
     }  
 
+    private void OnHoldInteractionStarted(InputAction.CallbackContext ctx)
+    {
+        TryStartHoldInteraction();
+    }
+
+    private void OnHoldInteractionCanceled(InputAction.CallbackContext ctx)
+    {
+        StopHoldInteraction();
+    }
+
     private void Update()
     {
         CheckTarget();
+        UpdateHoldInteraction();
+    }
+
+    private void TryStartHoldInteraction()
+    {
+        Ray ray = new(playerCamera.transform.position, playerCamera.transform.forward);
+
+        if (!Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactionMask))
+            return;
+
+        IHoldInteractable holdInteractable = hit.collider.GetComponentInParent<IHoldInteractable>();
+
+        if (holdInteractable == null)
+            return;
+
+        currentHoldInteractable = holdInteractable;
+
+        currentHoldInteractable.StartInteraction(player);
+    }
+
+    private void StopHoldInteraction()
+    {
+        if (currentHoldInteractable == null)
+            return;
+
+        currentHoldInteractable.StopInteraction(player);
+
+        currentHoldInteractable = null;
+    }
+
+    private void UpdateHoldInteraction()
+    {
+        if (currentHoldInteractable == null)
+            return;
+
+        currentHoldInteractable.UpdateInteraction(player);
     }
 
     private void CheckTarget()
     {
         Ray ray = new(playerCamera.transform.position, playerCamera.transform.forward);
 
-        bool interactableFound = Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactionMask);
+        if(!Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactionMask))
+        {
+            return;
+        }
+
+        IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
+
+        bool interactableFound = interactable != null;
 
         if (!interactableFound)
         {
@@ -53,8 +113,6 @@ public class PlayerInteraction : MonoBehaviour
             return;
         }
             
-        IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
-
         if (!interactable.CanInteract)
         {
             SetCurrentHighlightable(null);

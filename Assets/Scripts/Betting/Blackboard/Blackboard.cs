@@ -19,6 +19,11 @@ public class Blackboard : MonoBehaviour
     {
         SportEventData relatedEvent = column.GetArticleCutout().GetArticle().RelatedEvent;
 
-        BettingManager.Instance.StartManagingBet(relatedEvent);
+        ManagedBet managedBet = BettingManager.Instance.StartManagingBet(relatedEvent);
+
+        if (managedBet == null)
+            return;
+
+        column.SetColumnBet(managedBet);
     }
 }

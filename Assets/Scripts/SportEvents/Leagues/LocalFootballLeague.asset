@@ -18,4 +18,5 @@ MonoBehaviour:
   teamCount: 4
   matchesPerDay: 1
   roundRobbins: 2
+  allowsDraws: 0
   playDays: 01000000020000000300000004000000050000000600000000000000

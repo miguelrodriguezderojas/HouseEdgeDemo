@@ -13,5 +13,4 @@ MonoBehaviour:
   m_Name: LeaguesDatabase
   m_EditorClassIdentifier: 
   Leagues:
-  - {fileID: 11400000, guid: 8ed47db292da0844f9cc0286abe4dc91, type: 2}
   - {fileID: 11400000, guid: 31102361ad5c88a4583bc08f4d401e48, type: 2}

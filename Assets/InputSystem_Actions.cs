@@ -569,6 +569,17 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""4ea1a3fd-9271-47b5-8c1e-811db7bf8b6d"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""7f502e51-9514-464d-9f0a-a8c233fb69ee"",
                     ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",

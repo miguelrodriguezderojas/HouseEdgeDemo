@@ -30,15 +30,17 @@ public class BettingManager : MonoBehaviour, IGameSystem
         yield break;
     }
 
-    public void StartManagingBet(SportEventData sportEvent)
+    public ManagedBet StartManagingBet(SportEventData sportEvent)
     {
         if (IsManagingBet(sportEvent))
-            return;
+            return null;
 
         ManagedBet managedEvent = new(sportEvent);
 
         managedEvents.Add(managedEvent);
         OnNewBetManaged?.Invoke();
+
+        return managedEvent;
     }
 
     public bool IsManagingBet(SportEventData sportEvent)
@@ -55,12 +57,12 @@ public class BettingManager : MonoBehaviour, IGameSystem
             "\n",
             managedEvents.Select(bet =>
             {
-                SportEventData sportEvent = bet.SportEvent;
-
                 return
-                    $"{sportEvent.HomeTeam.TeamName} vs {sportEvent.AwayTeam.TeamName} | " +
-                    $"Day: {sportEvent.Day} {sportEvent.Hour}:00 | " +
-                    $"Odds: Home-{sportEvent.MatchOdds.HomeWinProbability * 100f:F1}% Away-{sportEvent.MatchOdds.AwayWinProbability * 100f:F1}% Draw-{sportEvent.MatchOdds.DrawProbability * 100f:F1}% | " +
+                    $"{bet.SportEvent.HomeTeam.TeamName} vs {bet.SportEvent.AwayTeam.TeamName} \n" +
+                    $"Day: {bet.SportEvent.Day} {bet.SportEvent.Hour}:00 \n" +
+                    $"Odds: Home {bet.ExpectedMatchOdds.HomeWinProbability * 100f:F1}% - {bet.ExpectedMatchOdds.AwayWinProbability * 100f:F1}% Away \n" +
+                    $"Risk: {bet.RiskLevel} \n" + 
+                    $"Interest: {bet.PublicInterest} \n" +
                     $"State: {bet.State}";
             })
         );

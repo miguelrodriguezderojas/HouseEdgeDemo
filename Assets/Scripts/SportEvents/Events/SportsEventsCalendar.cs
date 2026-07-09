@@ -62,8 +62,7 @@ public class SportsEventsCalendar
                     $"  {sportEvent.Hour}:00 - {sportEvent.Type} ({sportEvent.Tier}) - {sportEvent.Pavilion.Name}");
 
                 builder.AppendLine(
-                    $"{sportEvent.HomeTeam.TeamName} ({sportEvent.MatchOdds.HomeWinProbability * 100f:F1}%) VS ({sportEvent.MatchOdds.AwayWinProbability * 100f:F1}%) {sportEvent.AwayTeam.TeamName} " +
-                    $"- Draw: {sportEvent.MatchOdds.DrawProbability * 100:F1}%");
+                    $"{sportEvent.HomeTeam.TeamName} ({sportEvent.MatchOdds.HomeWinProbability * 100f:F1}%) VS ({sportEvent.MatchOdds.AwayWinProbability * 100f:F1}%) {sportEvent.AwayTeam.TeamName}");
             }
 
             builder.AppendLine();

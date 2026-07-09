@@ -28,18 +28,24 @@ public class MatchOddsCalculator
         // Repartimos el resto entre victoria local y visitante
         float remaining = 1f - draw;
 
-        return new MatchOdds
-        {
-            HomeWinProbability = homeWin * remaining,
-            AwayWinProbability = (1f - homeWin) * remaining,
-            DrawProbability = draw
-        };
+        return new MatchOdds(homeWin * remaining, (1f - homeWin) * remaining);
     }
 }
 
 public class MatchOdds
 {
     public float HomeWinProbability;
-    public float DrawProbability;
     public float AwayWinProbability;
+
+    public MatchOdds(float homeWinProbability, float awayWinProbability)
+    {
+        HomeWinProbability = homeWinProbability;
+        AwayWinProbability = awayWinProbability;
+    }
+
+    public MatchOdds(MatchOdds other)
+    {
+        HomeWinProbability = other.HomeWinProbability;
+        AwayWinProbability = other.AwayWinProbability;
+    }
 }

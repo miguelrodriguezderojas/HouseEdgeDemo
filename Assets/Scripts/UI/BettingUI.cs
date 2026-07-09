@@ -20,4 +20,9 @@ public class BettingUI : MonoBehaviour
     {
         bettingText.text = BettingManager.Instance.GetManagedBetsDebugString();
     }
+
+    private void Update()
+    {
+        bettingText.text = BettingManager.Instance.GetManagedBetsDebugString();
+    }
 }

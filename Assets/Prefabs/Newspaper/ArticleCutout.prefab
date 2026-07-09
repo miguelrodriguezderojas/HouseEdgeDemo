@@ -627,10 +627,9 @@ MonoBehaviour:
   placeRange: 2
   placeMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 512
   previewParent: {fileID: 549320836975649153}
   previewPrefab: {fileID: 487191763207381747, guid: 2546edf45e5439043840a23e5f7dbe45, type: 3}
-  previewRendersPerSecond: 200
 --- !u!54 &3600247007545246186
 Rigidbody:
   m_ObjectHideFlags: 0
