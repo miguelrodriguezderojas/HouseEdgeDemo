@@ -28,6 +28,14 @@ public class ManagedBet
         AwayOfferedOdds = CalculateBetOdd(sportEvent.MatchProbabilities.AwayWinProbability);
     }
 
+    public float GetOdds(SportEventWinner winner)
+    {
+        if (winner == SportEventWinner.Home)
+            return HomeOfferedOdds;
+
+        return AwayOfferedOdds;
+    }
+
     public void SetRiskLevel(int riskLevel)
     {
         RiskLevel = riskLevel;

@@ -8,9 +8,13 @@ public class BettingManager : MonoBehaviour, IGameSystem
 {
     public static BettingManager Instance;
 
-    private readonly List<ManagedBet> managedEvents = new();
+    private readonly List<ManagedBet> managedBets = new();
 
-    public IReadOnlyList<ManagedBet> ManagedEvents => managedEvents;
+    public IReadOnlyList<ManagedBet> ManagedBets => managedBets;
+
+    private List<NPCBet> activeBets = new();
+
+    private NPCBetSelector npcBetSelector;
 
     public event Action OnNewBetManaged;
 
@@ -20,6 +24,8 @@ public class BettingManager : MonoBehaviour, IGameSystem
     {
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        npcBetSelector = new NPCBetSelector();
     }
 
     public IEnumerator Initialize()
@@ -39,7 +45,7 @@ public class BettingManager : MonoBehaviour, IGameSystem
 
         ManagedBet managedEvent = new(sportEvent);
 
-        managedEvents.Add(managedEvent);
+        managedBets.Add(managedEvent);
         OnNewBetManaged?.Invoke();
 
         return managedEvent;
@@ -47,17 +53,17 @@ public class BettingManager : MonoBehaviour, IGameSystem
 
     public bool IsManagingBet(SportEventData sportEvent)
     {
-        return managedEvents.Any(x => x.SportEvent == sportEvent);
+        return managedBets.Any(x => x.SportEvent == sportEvent);
     }
 
     public string GetManagedBetsDebugString()
     {
-        if (managedEvents.Count == 0)
+        if (managedBets.Count == 0)
             return "No managed bets.";
 
         return string.Join(
             "\n",
-            managedEvents.Select(bet =>
+            managedBets.Select(bet =>
             {
                 return
                     $"{bet.SportEvent.HomeTeam.TeamName} vs {bet.SportEvent.AwayTeam.TeamName} \n" +
@@ -72,13 +78,61 @@ public class BettingManager : MonoBehaviour, IGameSystem
         );
     }
 
-    public void BuyAdvertising()
+    public void OfferBetsToNPC(NPCBettingController npcBetting)
     {
-        baseBetInterest += 10;
+        if (!npcBetting.CanBet())
+            return;
+
+        if (ManagedBets.Count <= 0)
+        {
+            Debug.Log("No available bets.");
+            return;
+        }
+
+        ManagedBet selectedBet = npcBetSelector.SelectBet(npcBetting, ManagedBets);
+
+        if (selectedBet == null)
+        {
+            Debug.Log("NPC rejected all bets.");
+            return;
+        }
+
+        NPCBet npcBet = CreateNPCBet(npcBetting,selectedBet);
+
+        npcBetting.PlaceBet(npcBet);
+
+        activeBets.Add(npcBet);
     }
 
-    public void RejectBet()
+    private NPCBet CreateNPCBet(NPCBettingController npcBetting,ManagedBet managedBet)
     {
-        baseBetInterest -= 5;
+        SportEventWinner selectedWinner = SelectWinner(managedBet);
+
+        float amount = CalculateBetAmount(npcBetting);
+
+        float odds = managedBet.GetOdds(selectedWinner);
+
+        return new NPCBet(
+            npcBetting.npc,
+            managedBet,
+            selectedWinner,
+            amount,
+            odds);
     }
+
+    private SportEventWinner SelectWinner(ManagedBet managedBet)
+    {
+        return SportEventWinner.Home;
+    }
+
+    private float CalculateBetAmount(NPCBettingController npcBetting)
+    {
+        return 1f;
+    }
+
+    public void PayNPC(NPCBettingController controller)
+    {
+
+    }
+
 }

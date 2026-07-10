@@ -4,9 +4,6 @@ public class FootballResultGenerator : ISportResultGenerator
 {
     public SportEventResult Generate(SportEventWinner winner,float dominance)
     {
-        if (winner == SportEventWinner.Draw)
-            return GenerateDraw();
-
         int goalDifference = GenerateGoalDifference(dominance);
 
         int loserGoals = GenerateLoserGoals(dominance);
@@ -52,26 +49,6 @@ public class FootballResultGenerator : ISportResultGenerator
         return Random.value < 0.8f
             ? 1
             : 2;
-    }
-
-    private SportEventResult GenerateDraw()
-    {
-        float randomValue = Random.value;
-
-        int goals = randomValue switch
-        {
-            < 0.25f => 0,
-            < 0.70f => 1,
-            < 0.95f => 2,
-            _ => 3
-        };
-
-        return new SportEventResult
-        {
-            HomeResult = goals,
-            AwayResult = goals,
-            Winner = SportEventWinner.Draw
-        };
     }
 
     private SportEventResult CreateResult(SportEventWinner winner, int winnerGoals, int loserGoals)

@@ -22,8 +22,6 @@ public class SportEventResultCalculator
 
     private float CalculateDominance(MatchProbabilities matchOdds,SportEventWinner winner)
     {
-        if (winner == SportEventWinner.Draw)
-            return 0f;
 
         float winnerProbability;
         float loserProbability;

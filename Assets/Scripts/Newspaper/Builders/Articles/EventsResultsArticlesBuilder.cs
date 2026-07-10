@@ -46,39 +46,31 @@ public class EventsResultsArticlesBuilder : IArticlesBuilder
 
         SportEventWinner winner = sportEvent.Result.Winner;
 
-        if (winner == SportEventWinner.Draw)
+        TeamState winnerTeam;
+        int winnerResult;
+
+        TeamState loserTeam;
+        int loserResult;
+
+        if (sportEvent.Result.Winner == SportEventWinner.Home)
         {
-            builder.AppendLine($"Partido super igualado entre {sportEvent.HomeTeam.TeamName} y {sportEvent.AwayTeam.TeamName}. " +
-                $"El resultado fue {sportEvent.Result.HomeResult} - {sportEvent.Result.AwayResult}, por lo tanto ambos equipos firman un empate.");
+            winnerTeam = sportEvent.HomeTeam;
+            winnerResult = sportEvent.Result.HomeResult;
+
+            loserTeam = sportEvent.AwayTeam;
+            loserResult = sportEvent.Result.AwayResult;
         }
         else
         {
-            TeamState winnerTeam;
-            int winnerResult;
+            winnerTeam = sportEvent.AwayTeam;
+            winnerResult = sportEvent.Result.AwayResult;
 
-            TeamState loserTeam;
-            int loserResult;
-
-            if (sportEvent.Result.Winner == SportEventWinner.Home)
-            {
-                winnerTeam = sportEvent.HomeTeam;
-                winnerResult = sportEvent.Result.HomeResult;
-
-                loserTeam = sportEvent.AwayTeam;
-                loserResult = sportEvent.Result.AwayResult;
-            }
-            else
-            {
-                winnerTeam = sportEvent.AwayTeam;
-                winnerResult = sportEvent.Result.AwayResult;
-
-                loserTeam = sportEvent.HomeTeam;
-                loserResult = sportEvent.Result.HomeResult;
-            }
-
-            builder.AppendLine($"{winnerTeam.TeamName} se impone ante {loserTeam.TeamName} con un resultado de {winnerResult} - {loserResult}. " +
-                $"Esto firma una victoria magistral por parte de {winnerTeam.TeamName}");
+            loserTeam = sportEvent.HomeTeam;
+            loserResult = sportEvent.Result.HomeResult;
         }
+
+        builder.AppendLine($"{winnerTeam.TeamName} se impone ante {loserTeam.TeamName} con un resultado de {winnerResult} - {loserResult}. " +
+            $"Esto firma una victoria magistral por parte de {winnerTeam.TeamName}");
 
         return builder.ToString();
     }

@@ -35,6 +35,5 @@ public class SportEventResult
 public enum SportEventWinner
 {
     Home,
-    Away,
-    Draw
+    Away
 }
