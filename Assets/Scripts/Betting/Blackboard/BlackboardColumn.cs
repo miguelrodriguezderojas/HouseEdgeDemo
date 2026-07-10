@@ -1,3 +1,4 @@
+using RainbowArt.CleanFlatUI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +19,9 @@ public class BlackboardColumn : MonoBehaviour
 
     [SerializeField]
     private WorldSlider expectedWinSlider;
+
+    [SerializeField]
+    private ProgressBar publicInterestProgressBar;
 
     private ManagedBet columnBet;
 
@@ -99,6 +103,8 @@ public class BlackboardColumn : MonoBehaviour
         columnBet = bet;
         riskSlider.SetSliderValue(bet.RiskLevel);
         expectedWinSlider.SetSliderValue(bet.ExpectedProbabilities.HomeWinProbability * 100f);
+        publicInterestProgressBar.CurrentValue = bet.PublicInterest;
+
         riskSlider.EnableSlider();
         expectedWinSlider.EnableSlider();
     }
@@ -111,6 +117,7 @@ public class BlackboardColumn : MonoBehaviour
     public void UpdateBetRiskLevel()
     {
         columnBet.SetRiskLevel((int)riskSlider.GetSliderValue());
+        publicInterestProgressBar.CurrentValue = columnBet.PublicInterest;
     }
 
     public void UpdateExpectedWinChance()

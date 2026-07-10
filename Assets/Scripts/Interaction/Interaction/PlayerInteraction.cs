@@ -56,8 +56,6 @@ public class PlayerInteraction : MonoBehaviour
     {
         CheckTarget();
         UpdateHoldInteraction();
-
-        Debug.Log($"Interactable: {currentInteractable}");
     }
 
     private void TryStartHoldInteraction()

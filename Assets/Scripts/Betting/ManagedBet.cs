@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ManagedBet
@@ -22,7 +23,7 @@ public class ManagedBet
         State = ManagedBetState.Configuring;
         ExpectedProbabilities = new MatchProbabilities(sportEvent.MatchProbabilities);
         RiskLevel = 0;
-        PublicInterest = CalculatePublicInterest();
+        PublicInterest = CalculatePublicInterest(sportEvent.Tier);
         HomeOfferedOdds = CalculateBetOdd(sportEvent.MatchProbabilities.HomeWinProbability);
         AwayOfferedOdds = CalculateBetOdd(sportEvent.MatchProbabilities.AwayWinProbability);
     }
@@ -32,6 +33,7 @@ public class ManagedBet
         RiskLevel = riskLevel;
 
         UpdateBetOdds();
+        UpdatePublicInterest();
     }
 
     public void SetExpectedProbabilities(float homeWinProbability, float awayWinProbability)
@@ -42,14 +44,47 @@ public class ManagedBet
         UpdateBetOdds();
     }
 
-    private float CalculatePublicInterest()
+    private void UpdatePublicInterest()
     {
-        const float minInterest = 0.20f;
-        const float maxInterest = 0.80f;
+        PublicInterest = CalculatePublicInterest(SportEvent.Tier);
+    }
 
-        float normalizedRisk = (RiskLevel + 3f) / 6f;
+    private float CalculatePublicInterest(SportEventTier tier)
+    {
+        const int minInterest = 1;
+        const int maxInterest = 100;
 
-        return Mathf.Lerp(minInterest, maxInterest, normalizedRisk);
+        int baseInterest = BettingManager.Instance.baseBetInterest;
+
+        int tierInterest = GetTierInterest(tier);
+
+        int riskInterest = GetRiskInterest();
+
+        int totalInterest = baseInterest + tierInterest + riskInterest;
+
+        return Mathf.Clamp(totalInterest, minInterest, maxInterest);
+    }
+
+    private int GetRiskInterest()
+    {
+        return RiskLevel * 10;
+    }
+
+    private int GetTierInterest(SportEventTier tier)
+    {
+        int interest = 0;
+
+        switch (tier)
+        {
+            case SportEventTier.National:
+                interest = 20;
+                break;
+            case SportEventTier.International:
+                interest = 40;
+                break;
+        }
+
+        return interest;
     }
 
     private void UpdateBetOdds()

@@ -14,6 +14,8 @@ public class BettingManager : MonoBehaviour, IGameSystem
 
     public event Action OnNewBetManaged;
 
+    public int baseBetInterest = 30;
+
     private void Awake()
     {
         Instance = this;
@@ -68,5 +70,15 @@ public class BettingManager : MonoBehaviour, IGameSystem
                     $"State: {bet.State}";
             })
         );
+    }
+
+    public void BuyAdvertising()
+    {
+        baseBetInterest += 10;
+    }
+
+    public void RejectBet()
+    {
+        baseBetInterest -= 5;
     }
 }
