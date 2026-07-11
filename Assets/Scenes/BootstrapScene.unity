@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e95d1119895d17429ba1cb12c89fdc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  baseBetInterest: 30
 --- !u!4 &300569509
 Transform:
   m_ObjectHideFlags: 0
@@ -352,6 +353,7 @@ MonoBehaviour:
   - {fileID: 1016648494}
   - {fileID: 1258942047}
   - {fileID: 438053755}
+  - {fileID: 300569508}
 --- !u!1 &1016648493
 GameObject:
   m_ObjectHideFlags: 0

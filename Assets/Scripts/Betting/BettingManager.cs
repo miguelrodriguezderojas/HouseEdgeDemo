@@ -14,6 +14,8 @@ public class BettingManager : MonoBehaviour, IGameSystem
 
     private List<NPCBet> activeBets = new();
 
+    private List<NPCBet> pendingPayments = new();
+
     private NPCBetSelector npcBetSelector;
 
     public event Action OnNewBetManaged;
@@ -35,6 +37,7 @@ public class BettingManager : MonoBehaviour, IGameSystem
 
     public IEnumerator InitializeWorld()
     {
+        SportsEventsManager.Instance.OnSportEventResolved += OnSportEventResolved;
         yield break;
     }
 
@@ -120,19 +123,59 @@ public class BettingManager : MonoBehaviour, IGameSystem
             odds);
     }
 
-    private SportEventWinner SelectWinner(ManagedBet managedBet)
+    private void OnSportEventResolved(SportEventData sportEvent)
     {
-        return SportEventWinner.Home;
+        List<NPCBet> eventBets = activeBets
+            .Where(bet => bet.ManagedBet.SportEvent == sportEvent)
+            .ToList();
+
+        foreach (NPCBet npcBet in eventBets)
+        {
+            ResolveNPCBet(npcBet);
+        }
     }
 
-    private float CalculateBetAmount(NPCBettingController npcBetting)
+    private void ResolveNPCBet(NPCBet npcBet)
     {
-        return 1f;
+        bool hasWon =
+            npcBet.SelectedWinner ==
+            npcBet.ManagedBet.SportEvent.Result.Winner;
+
+        NPCBettingController npcBetting = npcBet.NPC.GetComponent<NPCBettingController>();
+
+        if (hasWon)
+        {
+            npcBetting.SetWaitingForPayment();
+
+            pendingPayments.Add(npcBet);
+        }
+        else
+        {
+            npcBetting.FinishBet();
+        }
+
+        activeBets.Remove(npcBet);
+    }
+
+    private SportEventWinner SelectWinner(ManagedBet managedBet)
+    {
+        float homeWinProbability = managedBet.SportEvent.MatchProbabilities.HomeWinProbability;
+
+        float roll = UnityEngine.Random.Range(0f, 1f);
+
+        if (roll <= homeWinProbability)
+            return SportEventWinner.Home;
+
+        return SportEventWinner.Away;
+    }
+
+    private int CalculateBetAmount(NPCBettingController npcBetting)
+    {
+        return UnityEngine.Random.Range(50, 500);
     }
 
     public void PayNPC(NPCBettingController controller)
     {
 
     }
-
 }

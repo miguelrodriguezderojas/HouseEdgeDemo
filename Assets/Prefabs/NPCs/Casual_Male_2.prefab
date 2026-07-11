@@ -354,6 +354,8 @@ GameObject:
   - component: {fileID: 753626618850331262}
   - component: {fileID: 2999346459377979326}
   - component: {fileID: 901792356853214474}
+  - component: {fileID: 7086205845119951703}
+  - component: {fileID: 6450988950028674182}
   m_Layer: 0
   m_Name: Casual_Male_2
   m_TagString: Untagged
@@ -437,6 +439,30 @@ NavMeshAgent:
   m_BaseOffset: -0.03
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &7086205845119951703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2627698644838463730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 731b79ab9ef83d64bbf013ffb67966ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6450988950028674182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2627698644838463730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c727e57842c41894b93282d4afe1b77f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3175571308134498081
 GameObject:
   m_ObjectHideFlags: 0

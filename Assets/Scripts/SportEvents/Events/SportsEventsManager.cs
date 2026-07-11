@@ -28,6 +28,8 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 
     public event Action OnNewSportEventCreation;
 
+    public event Action<SportEventData> OnSportEventResolved;
+
     private void Awake()
     {
         Instance = this;
@@ -153,6 +155,8 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
     private void ResolveEvent(SportEventData sportEvent)
     {
         sportEvent.Result = eventResolver.Resolve(sportEvent);
+
+        OnSportEventResolved?.Invoke(sportEvent);
     }
 
     private bool HasEventFinished(SportEventData sportEvent, int currentDay, int currentHour)

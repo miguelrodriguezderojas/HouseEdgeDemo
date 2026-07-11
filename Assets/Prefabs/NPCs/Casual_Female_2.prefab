@@ -1201,6 +1201,8 @@ GameObject:
   - component: {fileID: 2830463016708758067}
   - component: {fileID: 3509272570201025320}
   - component: {fileID: 6091213439789076221}
+  - component: {fileID: -7377049114816759374}
+  - component: {fileID: -4470024447885250699}
   m_Layer: 0
   m_Name: Casual_Female_2
   m_TagString: Untagged
@@ -1284,6 +1286,30 @@ NavMeshAgent:
   m_BaseOffset: -0.03
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &-7377049114816759374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8849594928008865650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c727e57842c41894b93282d4afe1b77f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-4470024447885250699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8849594928008865650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 731b79ab9ef83d64bbf013ffb67966ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8854192319704599065
 GameObject:
   m_ObjectHideFlags: 0

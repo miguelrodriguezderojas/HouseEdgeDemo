@@ -21,7 +21,7 @@ public class NPCBetUI : MonoBehaviour
         }
         else
         {
-            betText.text = controller.ActiveBet.ToDebugString();
+            betText.text = controller.ActiveBet.ToDebugString() + $"\n State: {controller.State}";
         }
     }
 }
