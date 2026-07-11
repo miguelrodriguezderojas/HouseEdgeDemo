@@ -6,17 +6,17 @@ public class NPCBet
 
     public SportEventWinner SelectedWinner { get; }
 
-    public float BetAmount { get; }
+    public int BetAmount { get; }
 
     public float Odds { get; }
 
-    public float PotentialWinnings => BetAmount * Odds;
+    public int PotentialWinnings => (int)(BetAmount * Odds);
 
     public NPCBet(
         NPC npc,
         ManagedBet managedBet,
         SportEventWinner selectedWinner,
-        float betAmount,
+        int betAmount,
         float odds)
     {
         NPC = npc;

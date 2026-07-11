@@ -110,13 +110,15 @@ public class BettingManager : MonoBehaviour, IGameSystem
         npcBetting.PlaceBet(npcBet);
 
         activeBets.Add(npcBet);
+
+        EconomyManager.Instance.Receive(npcBet.BetAmount);
     }
 
     private NPCBet CreateNPCBet(NPCBettingController npcBetting,ManagedBet managedBet)
     {
         SportEventWinner selectedWinner = SelectWinner(managedBet);
 
-        float amount = CalculateBetAmount(npcBetting);
+        int amount = CalculateBetAmount(npcBetting);
 
         float odds = managedBet.GetOdds(selectedWinner);
 
@@ -188,6 +190,8 @@ public class BettingManager : MonoBehaviour, IGameSystem
 
     public void PayNPC(NPCBettingController controller)
     {
-
+        EconomyManager.Instance.Pay(controller.ActiveBet.PotentialWinnings);
+        controller.FinishBet();
+        activeBets.Remove(controller.ActiveBet);
     }
 }
