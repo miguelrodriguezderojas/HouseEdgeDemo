@@ -54,6 +54,11 @@ public class BettingManager : MonoBehaviour, IGameSystem
         return managedEvent;
     }
 
+    public void RemoveManagedBet(ManagedBet managedBet)
+    {
+        managedBets.Remove(managedBet);
+    }
+
     public bool IsManagingBet(SportEventData sportEvent)
     {
         return managedBets.Any(x => x.SportEvent == sportEvent);
@@ -133,6 +138,13 @@ public class BettingManager : MonoBehaviour, IGameSystem
         {
             ResolveNPCBet(npcBet);
         }
+
+        ManagedBet managedBet = managedBets.Where(managedBet => managedBet.SportEvent == sportEvent).FirstOrDefault();
+
+        if (managedBet == null)
+            return;
+
+        managedBet.CloseManagedBet();
     }
 
     private void ResolveNPCBet(NPCBet npcBet)

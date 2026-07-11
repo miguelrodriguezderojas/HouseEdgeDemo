@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -17,6 +18,8 @@ public class ManagedBet
 
     public float AwayOfferedOdds { get; private set; }
 
+    public event Action OnManagedBetClosed;
+
     public ManagedBet(SportEventData sportEvent)
     {
         SportEvent = sportEvent;
@@ -26,6 +29,13 @@ public class ManagedBet
         PublicInterest = CalculatePublicInterest(sportEvent.Tier);
         HomeOfferedOdds = CalculateBetOdd(sportEvent.MatchProbabilities.HomeWinProbability);
         AwayOfferedOdds = CalculateBetOdd(sportEvent.MatchProbabilities.AwayWinProbability);
+    }
+
+    public void CloseManagedBet()
+    {
+        State = ManagedBetState.Closed;
+        OnManagedBetClosed?.Invoke();
+        BettingManager.Instance.RemoveManagedBet(this);
     }
 
     public float GetOdds(SportEventWinner winner)

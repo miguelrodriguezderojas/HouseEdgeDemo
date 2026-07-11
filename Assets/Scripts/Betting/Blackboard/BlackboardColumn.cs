@@ -107,6 +107,25 @@ public class BlackboardColumn : MonoBehaviour
 
         riskSlider.EnableSlider();
         expectedWinSlider.EnableSlider();
+
+        bet.OnManagedBetClosed += ClearColumnBet;
+    }
+
+    private void ClearColumnBet()
+    {
+        columnBet.OnManagedBetClosed -= ClearColumnBet;
+
+        columnBet = null;
+        riskSlider.SetSliderValue(0);
+        expectedWinSlider.SetSliderValue(50);
+        publicInterestProgressBar.CurrentValue = 0;
+
+        riskSlider.DisableSlider();
+        expectedWinSlider.DisableSlider();
+
+        Destroy(currentMainCutout.gameObject);
+
+        ActivateHighlight();
     }
 
     public ManagedBet GetColumnBet()
