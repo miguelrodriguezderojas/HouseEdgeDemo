@@ -9,7 +9,7 @@ public class ArticleCutout : Holdable, IInteractable
     [SerializeField]
     private TextMeshProUGUI bodyText;
 
-    public bool CanInteract => !isHeld;
+    public bool CanInteract => !isHeld && !placedInColumn;
 
     [SerializeField]
     private float placeRange = 2f;
@@ -28,6 +28,8 @@ public class ArticleCutout : Holdable, IInteractable
     private NewspaperArticle article;
 
     private BlackboardColumn currentPointedColumn;
+
+    private bool placedInColumn = false;
 
     protected override void Awake()
     {
@@ -94,6 +96,10 @@ public class ArticleCutout : Holdable, IInteractable
             if (!blackboardColumn.IsAvailable())
                 return;
 
+            if (article.RelatedEvent.HasAlreadyEnd())
+                return;
+
+            placedInColumn = true;
             UnequipCutout(player);
             blackboardColumn.PlaceCutout(this);
         }

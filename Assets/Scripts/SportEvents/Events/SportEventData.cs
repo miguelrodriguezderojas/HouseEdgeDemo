@@ -21,6 +21,15 @@ public class SportEventData
     public LeagueState League;
 
     public SportEventResult Result;
+
+    public bool HasAlreadyEnd()
+    {
+        int currentAbsoluteHour = GameCalendarUtility.GetAbsoluteHour(TimeManager.Instance.GetCurrentDay(), TimeManager.Instance.GetCurrentHour());
+
+        int endAbsoluteHour = GameCalendarUtility.GetAbsoluteHour(Day, Hour + Duration);
+
+        return currentAbsoluteHour >= endAbsoluteHour;
+    }
 }
 
 public class SportEventResult

@@ -67,6 +67,9 @@ public class BlackboardColumn : MonoBehaviour
         if (sportEvent == null)
             return;
 
+        if (sportEvent.HasAlreadyEnd())
+            return;
+
         currentMainCutout = cutout;
 
         //cutout.transform.SetParent(cutoutParent, false);
