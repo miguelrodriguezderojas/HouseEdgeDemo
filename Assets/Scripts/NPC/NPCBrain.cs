@@ -89,7 +89,7 @@ public class NPCBrain
     {
         state.Place = NPCPlace.Street;
 
-        Vector3 destination = NavigationManager.Instance.GetRandomPoint(npc.transform.position,40f);
+        Vector3 destination = NavigationManager.Instance.GetRandomPoint(npc.transform.position, 40f);
 
         EnterWalking(destination);
     }

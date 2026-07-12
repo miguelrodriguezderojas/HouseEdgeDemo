@@ -1,16 +1,10 @@
 using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class NavigationManager : MonoBehaviour, IGameSystem
 {
     public static NavigationManager Instance;
-
-    private static readonly List<NavMeshPoint> points = new();
-
-    public static IReadOnlyList<NavMeshPoint> Points => points;
 
     private void Awake()
     {
@@ -28,50 +22,26 @@ public class NavigationManager : MonoBehaviour, IGameSystem
         yield break;
     }
 
-    public void Register(NavMeshPoint point)
-    {
-        points.Add(point);
-    }
-
-    public void Unregister(NavMeshPoint point)
-    {
-        points.Remove(point);
-    }
-
     public Vector3 GetRandomPoint(Vector3 origin, float maxDistance)
     {
-        var candidates = points
-        .Where(point =>
-            Vector3.Distance(origin, point.transform.position) <= maxDistance)
-        .ToArray();
+        const int maxAttempts = 10;
+        NavMeshPath path = new();
 
-        if (candidates.Length == 0)
-            return origin;
-
-        NavMeshPoint point = candidates[Random.Range(0, candidates.Length)];
-
-        return GetRandomPositionInPoint(point);
-    }
-
-    private Vector3 GetRandomPositionInPoint(NavMeshPoint point)
-    {
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < maxAttempts; i++)
         {
-            Vector2 offset = Random.insideUnitCircle * point.GetRadius();
+            Vector2 random = Random.insideUnitCircle * maxDistance;
+            Vector3 candidate = origin + new Vector3(random.x, 0f, random.y);
 
-            Vector3 candidate =
-                point.transform.position +
-                new Vector3(offset.x, 0f, offset.y);
+            if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+                continue;
 
-            if (NavMesh.SamplePosition(candidate,
-                out NavMeshHit hit,
-                2f,
-                NavMesh.AllAreas))
+            if (NavMesh.CalculatePath(origin, hit.position, NavMesh.AllAreas, path) &&
+                path.status == NavMeshPathStatus.PathComplete)
             {
                 return hit.position;
             }
         }
 
-        return point.transform.position;
+        return origin;
     }
 }
