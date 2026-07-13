@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f03de58fd8783414789dacfaa016fcfd, type: 3}
+  m_Name: IronWolves
+  m_EditorClassIdentifier: 
+  TeamName: Iron Wolves
+  Sport: 0
+  Tier: 0
+  BaseStrength: 480
+  Venue:
+    Id: 0
+    Name: Iron Den Stadium
+    Capacity: 50
+  teamBadge: {fileID: 21300000, guid: 6e4d2d5a71e1db74b974f447cb1d0edd, type: 3}

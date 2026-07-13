@@ -12,4 +12,6 @@ public class TeamDefinition : ScriptableObject
     public int BaseStrength;
 
     public SportsVenueState Venue;
+
+    public Sprite teamBadge;
 }

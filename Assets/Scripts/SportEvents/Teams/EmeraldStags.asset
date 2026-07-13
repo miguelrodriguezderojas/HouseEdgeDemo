@@ -10,13 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f03de58fd8783414789dacfaa016fcfd, type: 3}
-  m_Name: Carabanchel FC
+  m_Name: EmeraldStags
   m_EditorClassIdentifier: 
-  TeamName: Carabanchel FC
+  TeamName: Emerald Stags
   Sport: 0
   Tier: 0
-  BaseStrength: 200
+  BaseStrength: 480
   Venue:
     Id: 0
-    Name: Carabanchel Stadium
-    Capacity: 0
+    Name: Emerald Forest Park
+    Capacity: 50
+  teamBadge: {fileID: 21300000, guid: f24bc95358c35cf469e90e95858d5734, type: 3}

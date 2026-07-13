@@ -10,13 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f03de58fd8783414789dacfaa016fcfd, type: 3}
-  m_Name: Laguna FC
+  m_Name: BlueSharks
   m_EditorClassIdentifier: 
-  TeamName: Laguna FC
+  TeamName: Blue Sharks
   Sport: 0
   Tier: 0
-  BaseStrength: 150
+  BaseStrength: 480
   Venue:
     Id: 0
-    Name: Laguna Metropolitano
-    Capacity: 0
+    Name: Deepwater Stadium
+    Capacity: 50
+  teamBadge: {fileID: 21300000, guid: 9894131318d1d004f95e2b1d797c7d73, type: 3}

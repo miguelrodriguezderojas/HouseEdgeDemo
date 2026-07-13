@@ -10,13 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f03de58fd8783414789dacfaa016fcfd, type: 3}
-  m_Name: Las Aguilas Goldentrotter
+  m_Name: GoldenLions
   m_EditorClassIdentifier: 
-  TeamName: Las Aguilas Goldentrotter
-  Sport: 1
+  TeamName: Golden Lions
+  Sport: 0
   Tier: 0
-  BaseStrength: 100
+  BaseStrength: 500
   Venue:
     Id: 0
-    Name: Las Aguilas Bernabeu
-    Capacity: 0
+    Name: Lion's Crown Stadium
+    Capacity: 50
+  teamBadge: {fileID: 21300000, guid: f884b637b10745a42a5870da2a9e8ea9, type: 3}

@@ -10,13 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f03de58fd8783414789dacfaa016fcfd, type: 3}
-  m_Name: Aluche Riders
+  m_Name: CrimsonHawks
   m_EditorClassIdentifier: 
-  TeamName: Aluche Riders
-  Sport: 1
+  TeamName: Crimson Hawks
+  Sport: 0
   Tier: 0
-  BaseStrength: 300
+  BaseStrength: 480
   Venue:
     Id: 0
-    Name: Polideportivo Aluche
-    Capacity: 10
+    Name: Red Sky Arena
+    Capacity: 50
+  teamBadge: {fileID: 21300000, guid: 1708ba1cca24ca9459ebc3bc77327402, type: 3}
