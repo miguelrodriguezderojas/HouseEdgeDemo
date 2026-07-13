@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e68e6ed9649ce8c42987e3d42495dc14, type: 3}
   m_Name: PlayerMovementConfig
   m_EditorClassIdentifier: 
-  walkSpeed: 7
-  sprintSpeed: 14
-  acceleration: 15
-  deceleration: 20
-  jumpHeight: 1.5
+  walkSpeed: 3
+  sprintSpeed: 7
+  jumpHeight: 1
+  airControl: 0
   gravity: -9.81
   groundedOffset: 0.1

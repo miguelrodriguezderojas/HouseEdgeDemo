@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f03de58fd8783414789dacfaa016fcfd, type: 3}
   m_Name: StormRavens
   m_EditorClassIdentifier: 
-  TeamName: Black Bulls
+  TeamName: Storm Ravens
   Sport: 0
   Tier: 0
   BaseStrength: 480
   Venue:
     Id: 0
-    Name: Bullhorn Arena
+    Name: Thunder Nest Stadium
     Capacity: 50
-  teamBadge: {fileID: 21300000, guid: 5a7ddb8b88e7ff840976124d45d66398, type: 3}
+  teamBadge: {fileID: 21300000, guid: 88c415c4a2c1259409ede66eff5ed957, type: 3}
