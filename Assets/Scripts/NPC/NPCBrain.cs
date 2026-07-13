@@ -99,6 +99,7 @@ public class NPCBrain
         npc.gameObject.SetActive(true);
 
         npc.transform.position = npc.House.Entrance.position;
+        npc.transform.forward = npc.House.Entrance.forward;
 
         StartWandering();
     }
