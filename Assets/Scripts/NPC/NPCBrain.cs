@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class NPCBrain
@@ -6,11 +5,17 @@ public class NPCBrain
     private readonly NPC npc;
     private readonly NPCBrainState state = new();
 
+    private Transform player;
+
+    private float RepathPlayerSearchFrecuence = 3f;
+
     public NPCBrain(NPC npc)
     {
         this.npc = npc;
 
-        EnterIdle();
+        state.State = NPCState.AtHome;
+
+        player = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
     public void Update(float deltaTime)
@@ -21,8 +26,16 @@ public class NPCBrain
                 UpdateIdle(deltaTime);
                 break;
 
-            case NPCState.Walking:
+            case NPCState.Wandering:
                 UpdateWalking();
+                break;
+
+            case NPCState.GoingHome:
+                UpdateGoingHome();
+                break;
+
+            case NPCState.SearchingPlayer:
+                UpdateSearchingPlayer(deltaTime);
                 break;
         }
     }
@@ -34,15 +47,60 @@ public class NPCBrain
         if (state.Timer > 0f)
             return;
 
-        DecideNextDestination();
+        StartWandering();
     }
 
     private void UpdateWalking()
     {
-        if (!npc.Movement.HasReachedDestination)
+        if (!npc.Movement.HasReachedDestination())
             return;
 
         EnterIdle();
+    }
+
+    private void UpdateGoingHome()
+    {
+        if (!npc.Movement.HasReachedDestination())
+            return;
+
+        EnterHouse();
+    }
+
+    private void UpdateSearchingPlayer(float deltaTime)
+    {
+        state.Timer -= deltaTime;
+
+        if (state.Timer > 0f)
+            return;
+
+        Vector3 destination = NavigationManager.Instance.GetRandomPoint(player.position, 4f);
+
+        npc.Movement.GoTo(destination);
+    }
+
+    public void GoHome()
+    {
+        state.State = NPCState.GoingHome;
+
+        npc.Movement.GoTo(npc.House.Entrance.position);
+    }
+
+    private void EnterHouse()
+    {
+        npc.gameObject.SetActive(false);
+
+        state.State = NPCState.AtHome;
+
+        npc.House.AddExitNPC(this);
+    }
+
+    public void ExitHouse()
+    {
+        npc.gameObject.SetActive(true);
+
+        npc.transform.position = npc.House.Entrance.position;
+
+        StartWandering();
     }
 
     private void EnterIdle()
@@ -51,54 +109,50 @@ public class NPCBrain
 
         npc.Movement.Stop();
 
-        if (state.Place == NPCPlace.Home)
-            state.Timer = Random.Range(30, 60);
-        else
-            state.Timer = Random.Range(5, 10);
+        state.Timer = Random.Range(5, 10);            
     }
 
-    private void EnterWalking(Vector3 destination)
+    private void StartWandering()
     {
-        state.State = NPCState.Walking;
+        state.State = NPCState.Wandering;
+
+        Vector3 destination = NavigationManager.Instance.GetRandomPoint(npc.transform.position, 40f);
+
+        npc.Movement.GoTo(destination);
+    }  
+
+    public void StartSearchingPlayer()
+    {
+        if(state.State == NPCState.AtHome)
+        {
+            npc.House.ForceNPCExitHouse(this);
+        }
+
+        state.State = NPCState.SearchingPlayer;
+        state.Timer = RepathPlayerSearchFrecuence;
+
+        Vector3 destination = NavigationManager.Instance.GetRandomPoint(player.position, 4f);
 
         npc.Movement.GoTo(destination);
     }
 
-    private void DecideNextDestination()
+    public void ExitSearchingPlayer()
     {
-        if (state.Place == NPCPlace.Home)
-        {
-            GoToStreet();
-            return;
-        }
-
-        if (Random.value < 0.2f)
-            GoHome();
-        else
-            GoToStreet();
-    }
-
-    private void GoHome()
-    {
-        state.Place = NPCPlace.Home;
-
-        EnterWalking(npc.House.transform.position);
-    }
-
-    private void GoToStreet()
-    {
-        state.Place = NPCPlace.Street;
-
-        Vector3 destination = NavigationManager.Instance.GetRandomPoint(npc.transform.position, 40f);
-
-        EnterWalking(destination);
+        StartWandering();
     }
 }
 
 public class NPCBrainState
 {
     public NPCState State;
-    public NPCPlace Place;
-
     public float Timer;
+}
+
+public enum NPCState
+{
+    Idle,
+    AtHome,
+    Wandering,
+    GoingHome,
+    SearchingPlayer
 }

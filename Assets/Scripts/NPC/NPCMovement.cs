@@ -7,9 +7,7 @@ public class NPCMovement
 
     public float Speed => agent.velocity.magnitude;
 
-    public bool HasReachedDestination =>
-        !agent.pathPending &&
-        agent.remainingDistance <= agent.stoppingDistance;
+    private const float ArriveDistance = 0.2f;
 
     public NPCMovement(NavMeshAgent agent)
     {
@@ -25,5 +23,12 @@ public class NPCMovement
     public void Stop()
     {
         agent.isStopped = true;
+    }
+
+    public bool HasReachedDestination()
+    {
+        return !agent.pathPending &&
+               agent.remainingDistance <= ArriveDistance &&
+               (!agent.hasPath || agent.velocity.sqrMagnitude < 0.01f);
     }
 }

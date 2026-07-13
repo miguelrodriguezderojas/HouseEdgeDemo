@@ -61,6 +61,8 @@ public class NPCBettingController : MonoBehaviour
     public void SetWaitingForPayment()
     {
         State = NPCBetState.WaitingForPayment;
+
+        npc.Brain.StartSearchingPlayer();
     }
 
     public void FinishBet()

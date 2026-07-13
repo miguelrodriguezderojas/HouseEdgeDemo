@@ -25,7 +25,10 @@ public class NPC : MonoBehaviour
 
         House = house;
 
-        house.TryAddResident(this);
+        if (!house.TryAddResident(this))
+            return;
+
+        gameObject.SetActive(false);
     }
 
     private void Update()
@@ -44,16 +47,4 @@ public class NPC : MonoBehaviour
     {
         NPCManager.Instance.UnregisterNPC(this);
     }
-}
-
-public enum NPCState
-{
-    Idle,
-    Walking
-}
-
-public enum NPCPlace
-{
-    Street,
-    Home
 }

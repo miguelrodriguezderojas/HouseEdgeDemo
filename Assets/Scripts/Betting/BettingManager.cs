@@ -93,7 +93,6 @@ public class BettingManager : MonoBehaviour, IGameSystem
 
         if (ManagedBets.Count <= 0)
         {
-            Debug.Log("No available bets.");
             return;
         }
 
@@ -101,7 +100,6 @@ public class BettingManager : MonoBehaviour, IGameSystem
 
         if (selectedBet == null)
         {
-            Debug.Log("NPC rejected all bets.");
             return;
         }
 
@@ -193,5 +191,6 @@ public class BettingManager : MonoBehaviour, IGameSystem
         EconomyManager.Instance.Pay(controller.ActiveBet.PotentialWinnings);
         controller.FinishBet();
         activeBets.Remove(controller.ActiveBet);
+        controller.npc.Brain.ExitSearchingPlayer();
     }
 }

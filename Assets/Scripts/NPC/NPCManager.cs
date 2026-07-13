@@ -29,9 +29,9 @@ public class NPCManager : MonoBehaviour, IGameSystem
     {
         NPCsParent = GetSceneNPCsParent();
 
-
-
         CreateNPCs();
+
+        TimeManager.Instance.OnDayStateChanged += ProcessDayStateChanges;
 
         yield break;
     }
@@ -83,8 +83,6 @@ public class NPCManager : MonoBehaviour, IGameSystem
 
         NPC npc = npcPrefab.GetComponent<NPC>();
 
-        //RegisterNPC(npc);
-
         npc.Initialize(house);
     }
 
@@ -92,5 +90,35 @@ public class NPCManager : MonoBehaviour, IGameSystem
     {
         GameObject parent = GameObject.Find("NPCsParent");
         return parent.transform;
+    }
+
+    private void ProcessDayStateChanges(DayState dayState)
+    {
+        switch (dayState)
+        {
+            case DayState.Day:
+                StartHousesDequeue();
+                break;
+
+            case DayState.Night:
+                SendNPCsHome();
+                break;
+        }
+    }
+
+    private void StartHousesDequeue()
+    {
+        foreach (NPCHouse house in houses)
+        {
+            house.StartExitNPC();
+        }
+    }
+
+    private void SendNPCsHome()
+    {
+        foreach (NPC npc in npcs)
+        {
+            npc.Brain.GoHome();
+        }
     }
 }
