@@ -1,27 +1,84 @@
 using RainbowArt.CleanFlatUI;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class BlackboardColumn : MonoBehaviour
 {
-    [SerializeField]
-    private Transform cutoutParent;
-
     private Blackboard blackboard;
 
-    private ArticleCutout currentMainCutout;
+    [Header("Play Day")]
 
     [SerializeField]
-    private Image highlightImage;
+    private TextMeshProUGUI playDay;
 
     [SerializeField]
-    private WorldSlider riskSlider;
+    private TextMeshProUGUI playHour;
+
+    [Header("Home Team")]
+
+    [SerializeField]
+    private TextMeshProUGUI homeTeamText;
+
+    [SerializeField]
+    private Image homeTeamBadge;
+
+    [SerializeField]
+    private TeamStarsDisplay homeStarsDisplay;
+
+    [Header("Away Team")]
+
+    [SerializeField]
+    private TextMeshProUGUI awayTeamText;
+
+    [SerializeField]
+    private Image awayTeamBadge;
+
+    [SerializeField]
+    private TeamStarsDisplay awayStarsDisplay;
+
+    [Header("Odds")]
+
+    [SerializeField]
+    private TextMeshProUGUI homeTeamOdds;
+
+    [SerializeField]
+    private TextMeshProUGUI awayTeamOdds;
+
+    [Header("Winning Chances")]
+
+    [SerializeField]
+    private TextMeshProUGUI homeTeamWinngingChances;
+
+    [SerializeField]
+    private TextMeshProUGUI awayTeamWinngingChances;
 
     [SerializeField]
     private WorldSlider expectedWinSlider;
 
+    [Header("Risk")]
+
+    [SerializeField]
+    private TextMeshProUGUI riskText;
+
+    [SerializeField]
+    private WorldSlider riskSlider;
+
+    [Header("Public Interest")]
+
+    [SerializeField]
+    private TextMeshProUGUI publicInterestText;
+
     [SerializeField]
     private ProgressBar publicInterestProgressBar;
+
+    [SerializeField]
+    private InteractionGraphicsDisabler publicInterestGraphicsDisabler;
+
+    [Header("Highlight")]
+
+    [SerializeField]
+    private Image highlightImage;
 
     private ManagedBet columnBet;
 
@@ -29,6 +86,7 @@ public class BlackboardColumn : MonoBehaviour
     {
         riskSlider.DisableSlider();
         expectedWinSlider.DisableSlider();
+        publicInterestGraphicsDisabler.DisableGraphics();
     }
 
     private void OnEnable()
@@ -48,19 +106,14 @@ public class BlackboardColumn : MonoBehaviour
         this.blackboard = blackboard;
     }
 
-    public ArticleCutout GetArticleCutout()
-    {
-        return currentMainCutout;
-    }
-
     public bool IsAvailable()
     {
-        return currentMainCutout == null;
+        return columnBet == null;
     }
 
     public void PlaceCutout(ArticleCutout cutout)
     {
-        if (currentMainCutout != null)
+        if (columnBet != null)
             return;
 
         SportEventData sportEvent = cutout.GetArticle().RelatedEvent;
@@ -70,16 +123,11 @@ public class BlackboardColumn : MonoBehaviour
         if (sportEvent.HasAlreadyEnd())
             return;
 
-        currentMainCutout = cutout;
-
-        //cutout.transform.SetParent(cutoutParent, false);
-        cutout.transform.position = cutoutParent.position;
-        cutout.transform.rotation = cutoutParent.rotation;
-        cutout.transform.forward = cutoutParent.forward;
-
         DeactivateHighlight();
 
-        blackboard.StartManagingBet(this);
+        blackboard.StartManagingBet(this, sportEvent);
+
+        Destroy(cutout.gameObject);
     }
 
     public void ActivateHighlight()
@@ -104,12 +152,22 @@ public class BlackboardColumn : MonoBehaviour
     public void SetColumnBet(ManagedBet bet)
     {
         columnBet = bet;
-        riskSlider.SetSliderValue(bet.RiskLevel);
-        expectedWinSlider.SetSliderValue(bet.ExpectedProbabilities.HomeWinProbability * 100f);
-        publicInterestProgressBar.CurrentValue = bet.PublicInterest;
+
+        LoadPlayDay();
+
+        LoadTeamsInfo();
+
+        LoadOdds();
+
+        LoadWinningChances();
+
+        LoadRiskLevel();
+
+        LoadPublicInterest();
 
         riskSlider.EnableSlider();
         expectedWinSlider.EnableSlider();
+        publicInterestGraphicsDisabler.EnableGraphics();
 
         bet.OnManagedBetClosed += ClearColumnBet;
     }
@@ -125,21 +183,72 @@ public class BlackboardColumn : MonoBehaviour
 
         riskSlider.DisableSlider();
         expectedWinSlider.DisableSlider();
-
-        Destroy(currentMainCutout.gameObject);
+        publicInterestGraphicsDisabler.DisableGraphics();
 
         ActivateHighlight();
     }
 
-    public ManagedBet GetColumnBet()
+    private void LoadPlayDay()
     {
-        return columnBet;
+        playDay.text = columnBet.SportEvent.Day.ToString();
+        playHour.text = GameCalendarUtility.GetFormattedHour(columnBet.SportEvent.Hour);
+    }
+
+    private void LoadTeamsInfo()
+    {
+        homeTeamText.text = columnBet.SportEvent.HomeTeam.TeamName;
+        homeTeamBadge.sprite = columnBet.SportEvent.HomeTeam.TeamBadge;
+        homeTeamBadge.preserveAspect = true;
+        homeStarsDisplay.RenderStars(columnBet.SportEvent.HomeTeam.GetStars());
+
+        awayTeamText.text = columnBet.SportEvent.AwayTeam.TeamName;
+        awayTeamBadge.sprite = columnBet.SportEvent.AwayTeam.TeamBadge;
+        awayTeamBadge.preserveAspect = true;
+        awayStarsDisplay.RenderStars(columnBet.SportEvent.AwayTeam.GetStars());
+    }
+
+    private void LoadOdds()
+    {
+        homeTeamOdds.text = columnBet.HomeOfferedOdds.ToString();
+
+        awayTeamOdds.text = columnBet.AwayOfferedOdds.ToString();
+    }
+
+    private void LoadWinningChances()
+    {
+        string homeChances = $"{columnBet.ExpectedProbabilities.HomeWinProbability * 100f} %";
+        homeTeamWinngingChances.text = homeChances;
+
+        string awayChances = $"{100f - (columnBet.ExpectedProbabilities.HomeWinProbability * 100f)} %";
+        awayTeamWinngingChances.text = awayChances;
+
+        expectedWinSlider.SetSliderValue(columnBet.ExpectedProbabilities.HomeWinProbability * 100f);
+    }
+
+    private void LoadRiskLevel()
+    {
+        riskText.text = RiskLevelUtility.GetRiskLevelText(columnBet.RiskLevel);
+
+        riskSlider.SetSliderValue(columnBet.RiskLevel);
+    }
+
+    private void LoadPublicInterest()
+    {
+        string publicInterest = $"{columnBet.PublicInterest} %";
+        publicInterestText.text = publicInterest;
+
+        publicInterestProgressBar.CurrentValue = columnBet.PublicInterest;
     }
 
     public void UpdateBetRiskLevel()
     {
         columnBet.SetRiskLevel((int)riskSlider.GetSliderValue());
-        publicInterestProgressBar.CurrentValue = columnBet.PublicInterest;
+
+        LoadOdds();
+
+        LoadRiskLevel();
+
+        LoadPublicInterest();
     }
 
     public void UpdateExpectedWinChance()
@@ -149,5 +258,9 @@ public class BlackboardColumn : MonoBehaviour
         float awayWin = 1f - homeWin;
 
         columnBet.SetExpectedProbabilities(homeWin, awayWin);
+
+        LoadOdds();
+
+        LoadWinningChances();
     }
 }

@@ -15,7 +15,7 @@ MonoBehaviour:
   TeamName: Golden Lions
   Sport: 0
   Tier: 0
-  BaseStrength: 500
+  BaseStrength: 900
   Venue:
     Id: 0
     Name: Lion's Crown Stadium

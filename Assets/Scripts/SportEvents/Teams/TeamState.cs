@@ -7,6 +7,8 @@ public class TeamState
 
     public string TeamName => Definition.TeamName;
 
+    public Sprite TeamBadge => Definition.teamBadge;
+
     public SportEventType Sport => Definition.Sport;
 
     public SportEventTier Tier => Definition.Tier;
@@ -30,13 +32,18 @@ public class TeamState
         eventParticipations.Add(sportEvent);
     }
 
-    public int GetStars()
+    public float GetStars()
     {
-        if (currentStrength < 200) return 1;
-        if (CurrentStrength < 400) return 2;
-        if (CurrentStrength < 600) return 3;
-        if (CurrentStrength < 800) return 4;
+        if (currentStrength < 100) return 0.5f;
+        if (currentStrength < 200) return 1f;
+        if (currentStrength < 300) return 1.5f;
+        if (CurrentStrength < 400) return 2f;
+        if (currentStrength < 500) return 2.5f;
+        if (CurrentStrength < 600) return 3f;
+        if (currentStrength < 700) return 3.5f;
+        if (CurrentStrength < 800) return 4f;
+        if (currentStrength < 900) return 4.5f;
 
-        return 5;
+        return 5f;
     }
 }

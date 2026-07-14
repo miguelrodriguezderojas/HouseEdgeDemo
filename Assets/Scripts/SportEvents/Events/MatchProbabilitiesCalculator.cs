@@ -15,8 +15,10 @@ public class MatchProbabilitiesCalculator
 
         float homeWinProbability = 1f / (1f + Mathf.Exp(-difference / config.StrengthScale));
 
-        homeWinProbability = Mathf.Round(homeWinProbability * 1000f) / 1000f;
+        // Redondear a dos decimales
+        homeWinProbability = Mathf.Round(homeWinProbability * 100f) / 100f;
 
+        // Asegurar que ambas suman exactamente 1.00
         float awayWinProbability = 1f - homeWinProbability;
 
         return new MatchProbabilities(

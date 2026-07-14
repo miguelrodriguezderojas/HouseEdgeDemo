@@ -15,7 +15,7 @@ MonoBehaviour:
   TeamName: Silver Foxes
   Sport: 0
   Tier: 0
-  BaseStrength: 480
+  BaseStrength: 550
   Venue:
     Id: 0
     Name: Silverwood Park

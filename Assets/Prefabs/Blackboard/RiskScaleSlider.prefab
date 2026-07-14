@@ -461,6 +461,7 @@ GameObject:
   - component: {fileID: 4706616332555801212}
   - component: {fileID: 8985236712740020141}
   - component: {fileID: 2908557467012846857}
+  - component: {fileID: 1021639863248862830}
   m_Layer: 5
   m_Name: RiskScaleSlider
   m_TagString: Untagged
@@ -475,7 +476,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4571524773869518314}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0.0017881393}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -597,9 +598,28 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   rayDistance: 5
-  handleImage: {fileID: 4571524774862337619}
-  rightSliderImage: {fileID: 0}
-  leftSliderImage: {fileID: 0}
+--- !u!114 &1021639863248862830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4571524773869518314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55a87e940aa64514eb0dc62a68d1c6ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  imageGraphics:
+  - {fileID: 4571524774851215852}
+  - {fileID: 1875111965609273711}
+  - {fileID: 7155467162684149241}
+  - {fileID: 7937625186480411080}
+  - {fileID: 4507457731563890944}
+  - {fileID: 5189604417342845459}
+  - {fileID: 2415265909163346151}
+  - {fileID: 8740584032757826757}
+  - {fileID: 4571524774862337619}
 --- !u!1 &4571524773910584157
 GameObject:
   m_ObjectHideFlags: 0
@@ -800,7 +820,7 @@ GameObject:
   - component: {fileID: 4571524774862337619}
   - component: {fileID: 6195836304332492253}
   - component: {fileID: 2832695040958262721}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}

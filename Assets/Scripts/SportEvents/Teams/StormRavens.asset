@@ -15,7 +15,7 @@ MonoBehaviour:
   TeamName: Storm Ravens
   Sport: 0
   Tier: 0
-  BaseStrength: 480
+  BaseStrength: 580
   Venue:
     Id: 0
     Name: Thunder Nest Stadium

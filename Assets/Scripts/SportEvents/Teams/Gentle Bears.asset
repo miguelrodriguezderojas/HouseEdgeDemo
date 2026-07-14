@@ -15,7 +15,7 @@ MonoBehaviour:
   TeamName: Gentle Bears
   Sport: 0
   Tier: 0
-  BaseStrength: 480
+  BaseStrength: 820
   Venue:
     Id: 0
     Name: Summit Peak Stadium

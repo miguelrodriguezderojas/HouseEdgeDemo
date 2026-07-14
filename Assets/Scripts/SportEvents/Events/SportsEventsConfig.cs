@@ -9,13 +9,6 @@ public class SportsEventsConfig : ScriptableObject
     [Min(1)]
     public float StrengthScale = 150f;
 
-    [Header("Draw Probability")]
-    [Range(0f, 1f)]
-    public float BaseDrawProbability = 0.20f;
-
-    [Min(1)]
-    public float DrawFalloff = 300f;
-
     [Header("Home Advantage")]
-    public int HomeAdvantage = 25;
+    public int HomeAdvantage = 50;
 }

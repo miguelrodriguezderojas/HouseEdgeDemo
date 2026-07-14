@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 290f84570861bd2429bc46f70a193706, type: 3}
   m_Name: PlayerLookConfig
   m_EditorClassIdentifier: 
-  defaultSensitivity: 30
+  defaultSensitivity: 10
   minPitch: -90
   maxPitch: 90
   invertYByDefault: 0

@@ -15,7 +15,7 @@ MonoBehaviour:
   TeamName: Crimson Hawks
   Sport: 0
   Tier: 0
-  BaseStrength: 480
+  BaseStrength: 510
   Venue:
     Id: 0
     Name: Red Sky Arena

@@ -15,7 +15,7 @@ MonoBehaviour:
   TeamName: Royal Cobras
   Sport: 0
   Tier: 0
-  BaseStrength: 480
+  BaseStrength: 650
   Venue:
     Id: 0
     Name: King's Fang Arena

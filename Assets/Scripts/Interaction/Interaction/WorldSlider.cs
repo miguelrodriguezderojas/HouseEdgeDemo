@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,32 +16,15 @@ public class WorldSlider : MonoBehaviour, IHoldInteractable
     [SerializeField] private LayerMask boardLayer;
     [SerializeField] private float rayDistance = 5f;
 
-    [Header("Image Graphics")]
-    [SerializeField] private Image handleImage;
-    [SerializeField] private Image rightSliderImage;
-    [SerializeField] private Image leftSliderImage;
-
-    private Color handleOriginalColor;
-    private Color rightSliderOriginalColor;
-    private Color leftSliderOriginalColor;
-
-    private Color handleDisabledColor;
-    private Color rightSliderDisabledColor;
-    private Color leftSliderDisabledColor;
-
     private bool allowInteractSldier = false;
 
     public event Action OnValueChanged;
 
+    private InteractionGraphicsDisabler interactionGraphicsDisabler;
+
     private void Awake()
     {
-        handleOriginalColor = handleImage.color;
-        rightSliderOriginalColor = rightSliderImage.color;
-        leftSliderOriginalColor = leftSliderImage.color;
-
-        handleDisabledColor = new Color(handleOriginalColor.r, handleOriginalColor.g, handleOriginalColor.b, 50f / 255f);
-        rightSliderDisabledColor = new Color(rightSliderOriginalColor.r, rightSliderOriginalColor.g, rightSliderOriginalColor.b, 50f / 255f);
-        leftSliderDisabledColor = new Color(leftSliderOriginalColor.r, leftSliderOriginalColor.g, leftSliderOriginalColor.b, 50f / 255f);
+        interactionGraphicsDisabler = GetComponent<InteractionGraphicsDisabler>();
     }
 
     public void StartInteraction(Player player)
@@ -101,16 +86,14 @@ public class WorldSlider : MonoBehaviour, IHoldInteractable
     public void DisableSlider()
     {
         allowInteractSldier = false;
-        handleImage.color = handleDisabledColor;
-        rightSliderImage.color = rightSliderDisabledColor;
-        leftSliderImage.color = leftSliderDisabledColor;
+
+        interactionGraphicsDisabler.DisableGraphics();
     }
 
     public void EnableSlider()
     {
         allowInteractSldier = true;
-        handleImage.color = handleOriginalColor;
-        rightSliderImage.color = rightSliderOriginalColor;
-        leftSliderImage.color = leftSliderOriginalColor;
+
+        interactionGraphicsDisabler.EnableGraphics();
     }
 }

@@ -51,4 +51,9 @@ public static class GameCalendarUtility
     {
         return lastDay - firstDay;
     }
+
+    public static string GetFormattedHour(int hour)
+    {
+        return $"{hour:D2}:00";
+    }
 }
