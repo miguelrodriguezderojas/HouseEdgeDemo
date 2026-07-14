@@ -1,27 +1,99 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class NPCBetUI : MonoBehaviour
 {
-    [SerializeField]
-    private TextMeshProUGUI betText;
+    [Header("Play Day")]
 
-    private NPCBettingController controller;
+    [SerializeField]
+    private TextMeshProUGUI playDayText;
+
+    [SerializeField]
+    private TextMeshProUGUI playHourText;
+
+    [Header("Home Team")]
+
+    [SerializeField]
+    private TextMeshProUGUI homeTeamNameText;
+
+    [SerializeField]
+    private Image homeTeamBadge;
+
+    [Header("Away Team")]
+
+    [SerializeField]
+    private TextMeshProUGUI awayTeamNameText;
+
+    [SerializeField]
+    private Image awayTeamBadge;
+
+    [Header("Placed Bet")]
+
+    [SerializeField]
+    private Image placedTeamBadge;
+
+    [SerializeField]
+    private TextMeshProUGUI placedOddsText;
+
+    [SerializeField]
+    private TextMeshProUGUI placedAmountText;
+
+    [SerializeField]
+    private TextMeshProUGUI potentialEarningsText;
 
     private void Awake()
     {
-        controller = GetComponentInParent<NPCBettingController>();
+        gameObject.SetActive(false);
     }
 
-    private void Update()
+    public void SetPlayDayText(string playDay)
     {
-        if(controller.ActiveBet == null)
-        {
-            betText.text = "No active bet";
-        }
-        else
-        {
-            betText.text = controller.ActiveBet.ToDebugString() + $"\n State: {controller.State}";
-        }
+        playDayText.text = playDay;
+    }
+
+    public void SetPlayHourText(string playHour)
+    {
+        playHourText.text = playHour;
+    }
+
+    public void SetHomeTeamText(string homeName)
+    {
+        homeTeamNameText.text = homeName;
+    }
+
+    public void SetHomeTeamBadge(Sprite homeBadge)
+    {
+        homeTeamBadge.sprite = homeBadge;
+    }
+
+    public void SetAwayTeamText(string awayName)
+    {
+        awayTeamNameText.text = awayName;
+    }
+
+    public void SetAwayTeamBadge(Sprite awayBadge)
+    {
+        awayTeamBadge.sprite = awayBadge;
+    }
+
+    public void SetPlacedBadge(Sprite placedBadge)
+    {
+        placedTeamBadge.sprite = placedBadge;
+    }
+
+    public void SetPlacedOdds(string placedOdds)
+    {
+        placedOddsText.text = placedOdds;
+    }
+
+    public void SetPlacedAmount(string placedAmount)
+    {
+        placedAmountText.text = placedAmount;
+    }
+
+    public void SetPotentialEarningsText(string potentialEarnings)
+    {
+        potentialEarningsText.text = potentialEarnings;
     }
 }
