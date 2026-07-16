@@ -14,8 +14,11 @@ public class LookAtCamera : MonoBehaviour
         if (targetCamera == null)
             return;
 
-        transform.rotation = Quaternion.LookRotation(
-            transform.position - targetCamera.transform.position
-        );
+        Quaternion rotation = Quaternion.LookRotation(transform.position - targetCamera.transform.position);
+
+        rotation.x = 0;
+        rotation.z = 0;
+
+        transform.rotation = rotation;
     }
 }

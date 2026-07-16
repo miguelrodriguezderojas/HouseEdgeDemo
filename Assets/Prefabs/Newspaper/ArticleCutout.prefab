@@ -581,7 +581,8 @@ GameObject:
   - component: {fileID: 3600247007545246186}
   - component: {fileID: 2777421949380292654}
   - component: {fileID: 2914297602421900367}
-  m_Layer: 0
+  - component: {fileID: 4855950399201509443}
+  m_Layer: 6
   m_Name: ArticleCutout
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -625,11 +626,12 @@ MonoBehaviour:
   headerText: {fileID: 3590976348495371873}
   bodyText: {fileID: 9166931164199300360}
   placeRange: 2
-  placeMask:
+  basePlaceMask:
     serializedVersion: 2
     m_Bits: 1024
-  previewParent: {fileID: 549320836975649153}
-  previewPrefab: {fileID: 487191763207381747, guid: 2546edf45e5439043840a23e5f7dbe45, type: 3}
+  incomingPlaceMask:
+    serializedVersion: 2
+    m_Bits: 512
 --- !u!54 &3600247007545246186
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -656,7 +658,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &2777421949380292654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -687,6 +689,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f080695f8f40f244abe6a2212a8ba58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4855950399201509443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7015613738576450128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cd6387bfe58a8644bfdb29de8b25bfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  previewPrefab: {fileID: 487191763207381747, guid: 2546edf45e5439043840a23e5f7dbe45, type: 3}
+  previewPlaceMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  placeRange: 2
 --- !u!1 &7161338338978491389
 GameObject:
   m_ObjectHideFlags: 0
