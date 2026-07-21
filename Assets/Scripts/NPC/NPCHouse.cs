@@ -11,8 +11,7 @@ public class NPCHouse : MonoBehaviour
 
     public Transform Entrance => entrance;
 
-    [SerializeField]
-    private int houseCapacity;
+    private int houseCapacity = 2;
 
     public int Capacity => houseCapacity;
 
