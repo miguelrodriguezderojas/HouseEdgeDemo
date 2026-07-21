@@ -1125,6 +1125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   betUI: {fileID: 5032790575611803905}
+  hmmClip: {fileID: 8300000, guid: 51e8ea7b232972542a5cb757322888d8, type: 3}
 --- !u!1 &8584865789856719613
 GameObject:
   m_ObjectHideFlags: 0

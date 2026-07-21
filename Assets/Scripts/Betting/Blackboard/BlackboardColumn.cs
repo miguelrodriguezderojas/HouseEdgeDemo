@@ -205,6 +205,8 @@ public class BlackboardColumn : MonoBehaviour
         ClearPublicInterest();
 
         clearButton.enabled = false;
+
+        blackboard.StopManagingBet();
     }
 
     private void LoadPlayDay()

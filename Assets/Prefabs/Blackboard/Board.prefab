@@ -78,6 +78,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8803c251f8fb02f4cbe5960b8d1c8333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  drawColumnClip: {fileID: 8300000, guid: ee2e800c37df4dc4c8f85b2db642bfa7, type: 3}
+  clearColumnClip: {fileID: 8300000, guid: f02f68bb618df904dbdbba1c30f9cf15, type: 3}
 --- !u!1 &2054694401887116392
 GameObject:
   m_ObjectHideFlags: 0

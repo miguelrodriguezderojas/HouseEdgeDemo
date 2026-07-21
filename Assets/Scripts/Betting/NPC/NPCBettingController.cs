@@ -16,6 +16,9 @@ public class NPCBettingController : MonoBehaviour
     [SerializeField]
     private NPCBetUI betUI;
 
+    [SerializeField]
+    private AudioClip hmmClip;
+
     private void Awake()
     {
         npc = GetComponent<NPC>();
@@ -73,6 +76,8 @@ public class NPCBettingController : MonoBehaviour
         LoadRequestBetUI();
 
         npc.Brain.EnterStandTowardsPlayer(30f);
+
+        AudioManager.Instance.PlayClipOneShot(hmmClip);
     }
 
     public void AcceptRequestedBet()

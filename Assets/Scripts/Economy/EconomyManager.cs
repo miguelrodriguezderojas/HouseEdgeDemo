@@ -7,6 +7,12 @@ public class EconomyManager : MonoBehaviour, IGameSystem
 
     private int playerCurrentMoney = 1000;
 
+    [SerializeField]
+    private AudioClip cashKachingClip;
+
+    [SerializeField]
+    private AudioClip payClip;
+
     public IEnumerator Initialize()
     {
         yield break;
@@ -36,10 +42,14 @@ public class EconomyManager : MonoBehaviour, IGameSystem
     public void Receive(int amount)
     {
         playerCurrentMoney += amount;
+
+        AudioManager.Instance.PlayClipOneShot(cashKachingClip);
     }
 
     public void Pay(int amount)
     {
         playerCurrentMoney -= amount;
+
+        AudioManager.Instance.PlayClipOneShot(payClip);
     }
 }
