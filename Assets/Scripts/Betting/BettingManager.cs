@@ -56,6 +56,9 @@ public class BettingManager : MonoBehaviour, IGameSystem
 
     public void RemoveManagedBet(ManagedBet managedBet)
     {
+        if (!managedBets.Contains(managedBet))
+            return;
+
         managedBets.Remove(managedBet);
     }
 

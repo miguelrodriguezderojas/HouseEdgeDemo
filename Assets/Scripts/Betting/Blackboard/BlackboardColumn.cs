@@ -75,6 +75,11 @@ public class BlackboardColumn : MonoBehaviour
     [SerializeField]
     private InteractionGraphicsDisabler publicInterestGraphicsDisabler;
 
+    [Header("Clear Button")]
+
+    [SerializeField]
+    private Button clearButton;
+
     [Header("Highlight")]
 
     [SerializeField]
@@ -82,23 +87,35 @@ public class BlackboardColumn : MonoBehaviour
 
     private ManagedBet columnBet;
 
+    [Header("Settings")]
+
+    [SerializeField]
+    private Sprite badgePlaceholder;
+
     private void Awake()
     {
-        riskSlider.DisableSlider();
-        expectedWinSlider.DisableSlider();
-        publicInterestGraphicsDisabler.DisableGraphics();
+        ClearPlayDay();
+        ClearTeamsInfo();
+        ClearOdds();
+        ClearWinningChances();
+        ClearRiskLevel();
+        ClearPublicInterest();
+
+        clearButton.enabled = false;
     }
 
     private void OnEnable()
     {
         riskSlider.OnValueChanged += UpdateBetRiskLevel;
         expectedWinSlider.OnValueChanged += UpdateExpectedWinChance;
+        clearButton.onClick.AddListener(ClearColumnBet);
     }
 
     private void OnDisable()
     {
         riskSlider.OnValueChanged -= UpdateBetRiskLevel;
         expectedWinSlider.OnValueChanged -= UpdateExpectedWinChance;
+        clearButton.onClick.RemoveListener(ClearColumnBet);
     }
 
     public void SetBlackboard(Blackboard blackboard)
@@ -168,6 +185,7 @@ public class BlackboardColumn : MonoBehaviour
         riskSlider.EnableSlider();
         expectedWinSlider.EnableSlider();
         publicInterestGraphicsDisabler.EnableGraphics();
+        clearButton.enabled = true;
 
         bet.OnManagedBetClosed += ClearColumnBet;
     }
@@ -176,22 +194,29 @@ public class BlackboardColumn : MonoBehaviour
     {
         columnBet.OnManagedBetClosed -= ClearColumnBet;
 
+        columnBet.CloseManagedBet();
         columnBet = null;
-        riskSlider.SetSliderValue(0);
-        expectedWinSlider.SetSliderValue(50);
-        publicInterestProgressBar.CurrentValue = 0;
 
-        riskSlider.DisableSlider();
-        expectedWinSlider.DisableSlider();
-        publicInterestGraphicsDisabler.DisableGraphics();
+        ClearPlayDay();
+        ClearTeamsInfo();
+        ClearOdds();
+        ClearWinningChances();
+        ClearRiskLevel();
+        ClearPublicInterest();
 
-        ActivateHighlight();
+        clearButton.enabled = false;
     }
 
     private void LoadPlayDay()
     {
         playDay.text = columnBet.SportEvent.Day.ToString();
         playHour.text = GameCalendarUtility.GetFormattedHour(columnBet.SportEvent.Hour);
+    }
+
+    private void ClearPlayDay()
+    {
+        playDay.text = "-";
+        playHour.text = "-";
     }
 
     private void LoadTeamsInfo()
@@ -207,11 +232,31 @@ public class BlackboardColumn : MonoBehaviour
         awayStarsDisplay.RenderStars(columnBet.SportEvent.AwayTeam.GetStars());
     }
 
+    private void ClearTeamsInfo()
+    {
+        homeTeamText.text = "---";
+        homeTeamBadge.sprite = badgePlaceholder;
+        homeTeamBadge.preserveAspect = true;
+        homeStarsDisplay.RenderStars(0);
+
+        awayTeamText.text = "---";
+        awayTeamBadge.sprite = badgePlaceholder;
+        awayTeamBadge.preserveAspect = true;
+        awayStarsDisplay.RenderStars(0);
+    }
+
     private void LoadOdds()
     {
         homeTeamOdds.text = columnBet.HomeOfferedOdds.ToString();
 
         awayTeamOdds.text = columnBet.AwayOfferedOdds.ToString();
+    }
+
+    private void ClearOdds()
+    {
+        homeTeamOdds.text = "--";
+
+        awayTeamOdds.text = "--";
     }
 
     private void LoadWinningChances()
@@ -225,11 +270,29 @@ public class BlackboardColumn : MonoBehaviour
         expectedWinSlider.SetSliderValue(columnBet.ExpectedProbabilities.HomeWinProbability * 100f);
     }
 
+    private void ClearWinningChances()
+    {
+        homeTeamWinngingChances.text = "-";
+
+        awayTeamWinngingChances.text = "-";
+
+        expectedWinSlider.SetSliderValue(50f);
+        expectedWinSlider.DisableSlider();
+    }
+
     private void LoadRiskLevel()
     {
         riskText.text = RiskLevelUtility.GetRiskLevelText(columnBet.RiskLevel);
 
         riskSlider.SetSliderValue(columnBet.RiskLevel);
+    }
+
+    private void ClearRiskLevel()
+    {
+        riskText.text = "---";
+
+        riskSlider.SetSliderValue(0);
+        riskSlider.DisableSlider();
     }
 
     private void LoadPublicInterest()
@@ -238,6 +301,14 @@ public class BlackboardColumn : MonoBehaviour
         publicInterestText.text = publicInterest;
 
         publicInterestProgressBar.CurrentValue = columnBet.PublicInterest;
+    }
+
+    private void ClearPublicInterest()
+    {
+        publicInterestText.text = "-";
+
+        publicInterestProgressBar.CurrentValue = 50f;
+        publicInterestGraphicsDisabler.DisableGraphics();
     }
 
     public void UpdateBetRiskLevel()

@@ -558,6 +558,7 @@ MonoBehaviour:
   - {fileID: 5895512804500968234}
   - {fileID: 2718944041123462907}
   - {fileID: 3474932789027864369}
+  emptyStar: {fileID: 21300000, guid: 8769cb64435d812408d463207c379673, type: 3}
   halfStar: {fileID: 21300000, guid: 5522a9f4cf20f7b419e4e7c2beb2b389, type: 3}
   fullStar: {fileID: 21300000, guid: 80f0c203c07851e47b2d40e8cc0f7221, type: 3}
 --- !u!1 &6862467013001758054
@@ -749,7 +750,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 37.7
+  m_fontSize: 41.85
   m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 1

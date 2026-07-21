@@ -9,6 +9,9 @@ public class TeamStarsDisplay : MonoBehaviour
     private List<Image> starsImages = new List<Image>();
 
     [SerializeField]
+    private Sprite emptyStar;
+
+    [SerializeField]
     private Sprite halfStar;
 
     [SerializeField]
@@ -16,6 +19,8 @@ public class TeamStarsDisplay : MonoBehaviour
 
     public void RenderStars(float stars)
     {
+        ResetStars();
+
         float renderedStars = stars;
 
         int counter = 0;
@@ -41,5 +46,13 @@ public class TeamStarsDisplay : MonoBehaviour
     private void RenderFullStar(Image star)
     {
         star.sprite = fullStar;
+    }
+
+    private void ResetStars()
+    {
+        foreach(Image image in starsImages)
+        {
+            image.sprite = emptyStar;
+        }
     }
 }
