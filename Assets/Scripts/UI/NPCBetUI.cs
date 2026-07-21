@@ -59,6 +59,26 @@ public class NPCBetUI : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI potentialEarningsText;
 
+    [Header("Results Balances")]
+
+    [SerializeField]
+    private Image result1_homeBadge;
+
+    [SerializeField]
+    private Image result1_awayBadge;
+
+    [SerializeField]
+    private TextMeshProUGUI result1_balanceResult;
+
+    [SerializeField]
+    private Image result2_homeBadge;
+
+    [SerializeField]
+    private Image result2_awayBadge;
+
+    [SerializeField]
+    private TextMeshProUGUI result2_balanceResult;
+
     private float requestWidth = 1500f;
 
     private float placedWidth = 800f;
@@ -120,11 +140,17 @@ public class NPCBetUI : MonoBehaviour
     public void SetHomeTeamBadge(Sprite homeBadge)
     {
         homeTeamBadge.sprite = homeBadge;
+
+        result1_homeBadge.sprite = homeBadge;
+        result2_homeBadge.sprite = homeBadge;
     }
 
     public void SetAwayTeamBadge(Sprite awayBadge)
     {
         awayTeamBadge.sprite = awayBadge;
+
+        result1_awayBadge.sprite = awayBadge;
+        result2_awayBadge.sprite = awayBadge;
     }
 
     public void SetPlacedTeamText(string placedTeam)
@@ -151,5 +177,15 @@ public class NPCBetUI : MonoBehaviour
     public void SetPotentialEarningsText(string potentialEarnings)
     {
         potentialEarningsText.text = $"{potentialEarnings} $";
+    }
+
+    public void SetHomeWinBalance(string homeWinBalance)
+    {
+        result1_balanceResult.text = $"{homeWinBalance} $";
+    }
+
+    public void SetAwayWinBalance(string awayWinBalance)
+    {
+        result2_balanceResult.text = $"{awayWinBalance} $";
     }
 }

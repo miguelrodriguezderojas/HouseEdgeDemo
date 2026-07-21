@@ -5308,6 +5308,12 @@ MonoBehaviour:
   placedAmountText: {fileID: 4778776828445104329}
   placedOddsMultiplier: {fileID: 1150743754592067372}
   potentialEarningsText: {fileID: 5843994703416815878}
+  result1_homeBadge: {fileID: 4433130812410380863}
+  result1_awayBadge: {fileID: 3483839097592817209}
+  result1_balanceResult: {fileID: 2544291763984617712}
+  result2_homeBadge: {fileID: 5526793620261763617}
+  result2_awayBadge: {fileID: 3177404055219005795}
+  result2_balanceResult: {fileID: 254164381475236954}
 --- !u!1 &6910142079428543761
 GameObject:
   m_ObjectHideFlags: 0

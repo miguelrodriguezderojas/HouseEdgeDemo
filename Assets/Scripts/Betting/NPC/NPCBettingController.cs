@@ -156,6 +156,11 @@ public class NPCBettingController : MonoBehaviour
         betUI.SetPlacedAmount(requestedBet.BetAmount.ToString());
 
         betUI.SetPotentialEarningsText(requestedBet.PotentialWinnings.ToString());
+
+        EventBetBalance balance = BettingManager.Instance.CalculateEventBalance(requestedBet.ManagedBet.SportEvent, requestedBet);
+
+        betUI.SetHomeWinBalance(balance.HomeBalance.ToString());
+        betUI.SetAwayWinBalance(balance.AwayBalance.ToString());
     }
 }
 

@@ -199,4 +199,47 @@ public class BettingManager : MonoBehaviour, IGameSystem
         activeBets.Remove(controller.ActiveBet);
         controller.npc.Brain.ExitSearchingPlayer();
     }
+
+    public EventBetBalance CalculateEventBalance(SportEventData sportEvent, NPCBet previewBet = null)
+    {
+        List<NPCBet> eventBets = activeBets
+            .Where(x => x.ManagedBet.SportEvent == sportEvent)
+            .ToList();
+
+        if (previewBet != null)
+            eventBets.Add(previewBet);
+
+        EventBetBalance result = new()
+        {
+            Bets = eventBets
+        };
+
+        foreach (NPCBet bet in eventBets)
+        {
+            result.TotalBetAmount += bet.BetAmount;
+
+            if (bet.SelectedWinner == SportEventWinner.Home)
+                result.HomePayout += bet.PotentialWinnings;
+            else
+                result.AwayPayout += bet.PotentialWinnings;
+        }
+
+        result.HomeBalance = result.TotalBetAmount - result.HomePayout;
+        result.AwayBalance = result.TotalBetAmount - result.AwayPayout;
+
+        return result;
+    }
+}
+
+public class EventBetBalance
+{
+    public int TotalBetAmount;
+
+    public int HomePayout;
+    public int AwayPayout;
+
+    public int HomeBalance;
+    public int AwayBalance;
+
+    public List<NPCBet> Bets = new();
 }
