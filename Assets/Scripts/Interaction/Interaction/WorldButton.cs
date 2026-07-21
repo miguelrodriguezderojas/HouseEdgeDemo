@@ -10,6 +10,9 @@ public class WorldButton : MonoBehaviour, IInteractable
 
     public void Interact(Player player)
     {
+        if (!button.enabled)
+            return;
+
         button.onClick.Invoke();
     }
 }

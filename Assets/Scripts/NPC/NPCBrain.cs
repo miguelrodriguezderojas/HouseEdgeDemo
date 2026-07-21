@@ -117,6 +117,9 @@ public class NPCBrain
 
     public void GoHome()
     {
+        if (state.State == NPCState.StandingTowardsPlayer || state.State == NPCState.SearchingPlayer)
+            return;
+
         state.State = NPCState.GoingHome;
 
         npc.Movement.GoTo(npc.House.Entrance.position);

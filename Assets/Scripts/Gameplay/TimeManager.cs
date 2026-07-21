@@ -3,7 +3,6 @@ using System.Collections;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using UnityEngine;
-using static UnityEngine.Rendering.RayTracingAccelerationStructure;
 
 public class TimeManager : MonoBehaviour, IGameSystem
 {
