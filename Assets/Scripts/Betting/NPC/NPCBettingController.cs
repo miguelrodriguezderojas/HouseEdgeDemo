@@ -67,9 +67,6 @@ public class NPCBettingController : MonoBehaviour
 
     public void RequestPlaceBet(NPCBet bet)
     {
-        //ActiveBet = bet;
-        //State = NPCBetState.ActiveBet;
-
         State = NPCBetState.RequestingBet;
         requestedBet = bet;
 
@@ -113,12 +110,16 @@ public class NPCBettingController : MonoBehaviour
         State = NPCBetState.WaitingForPayment;
 
         npc.Brain.StartSearchingPlayer();
+
+        betUI.SetPendingPaymentUI();
     }
 
     public void FinishBet()
     {
         ActiveBet = null;
         State = NPCBetState.Available;
+
+        betUI.gameObject.SetActive(false);
     }
 
     private void LoadRequestBetUI()

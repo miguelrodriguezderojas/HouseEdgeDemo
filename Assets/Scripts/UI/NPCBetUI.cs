@@ -13,6 +13,9 @@ public class NPCBetUI : MonoBehaviour
     private GameObject placedHeader;
 
     [SerializeField]
+    private GameObject pendingPaymentHeader;
+
+    [SerializeField]
     private GameObject resultsContent;
 
     [SerializeField]
@@ -74,6 +77,7 @@ public class NPCBetUI : MonoBehaviour
 
         requestedHeader.SetActive(true);
         placedHeader.SetActive(false);
+        pendingPaymentHeader.SetActive(false);
 
         resultsContent.SetActive(true);
         acceptLayout.SetActive(true);
@@ -85,6 +89,19 @@ public class NPCBetUI : MonoBehaviour
 
         requestedHeader.SetActive(false);
         placedHeader.SetActive(true);
+        pendingPaymentHeader.SetActive(false);
+
+        resultsContent.SetActive(false);
+        acceptLayout.SetActive(false);
+    }
+
+    public void SetPendingPaymentUI()
+    {
+        rectTransform.sizeDelta = new Vector2(placedWidth, rectTransform.sizeDelta.y);
+
+        requestedHeader.SetActive(false);
+        placedHeader.SetActive(false);
+        pendingPaymentHeader.SetActive(true);
 
         resultsContent.SetActive(false);
         acceptLayout.SetActive(false);
