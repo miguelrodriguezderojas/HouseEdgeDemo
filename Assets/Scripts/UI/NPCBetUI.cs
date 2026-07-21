@@ -4,6 +4,20 @@ using UnityEngine.UI;
 
 public class NPCBetUI : MonoBehaviour
 {
+    [Header("Settings")]
+
+    [SerializeField]
+    private GameObject requestedHeader;
+
+    [SerializeField]
+    private GameObject placedHeader;
+
+    [SerializeField]
+    private GameObject resultsContent;
+
+    [SerializeField]
+    private GameObject acceptLayout;
+
     [Header("Play Day")]
 
     [SerializeField]
@@ -15,20 +29,17 @@ public class NPCBetUI : MonoBehaviour
     [Header("Home Team")]
 
     [SerializeField]
-    private TextMeshProUGUI homeTeamNameText;
-
-    [SerializeField]
     private Image homeTeamBadge;
 
     [Header("Away Team")]
 
     [SerializeField]
-    private TextMeshProUGUI awayTeamNameText;
-
-    [SerializeField]
     private Image awayTeamBadge;
 
     [Header("Placed Bet")]
+
+    [SerializeField]
+    private TextMeshProUGUI placedTeamText;
 
     [SerializeField]
     private Image placedTeamBadge;
@@ -40,11 +51,43 @@ public class NPCBetUI : MonoBehaviour
     private TextMeshProUGUI placedAmountText;
 
     [SerializeField]
+    private TextMeshProUGUI placedOddsMultiplier;
+
+    [SerializeField]
     private TextMeshProUGUI potentialEarningsText;
+
+    private float requestWidth = 1500f;
+
+    private float placedWidth = 800f;
+
+    private RectTransform rectTransform;
 
     private void Awake()
     {
         gameObject.SetActive(false);
+        rectTransform = GetComponent<RectTransform>();
+    }
+
+    public void SetRequestedUI()
+    {
+        rectTransform.sizeDelta = new Vector2(requestWidth, rectTransform.sizeDelta.y);
+
+        requestedHeader.SetActive(true);
+        placedHeader.SetActive(false);
+
+        resultsContent.SetActive(true);
+        acceptLayout.SetActive(true);
+    }
+
+    public void SetPlacedUI()
+    {
+        rectTransform.sizeDelta = new Vector2(placedWidth, rectTransform.sizeDelta.y);
+
+        requestedHeader.SetActive(false);
+        placedHeader.SetActive(true);
+
+        resultsContent.SetActive(false);
+        acceptLayout.SetActive(false);
     }
 
     public void SetPlayDayText(string playDay)
@@ -57,24 +100,19 @@ public class NPCBetUI : MonoBehaviour
         playHourText.text = playHour;
     }
 
-    public void SetHomeTeamText(string homeName)
-    {
-        homeTeamNameText.text = homeName;
-    }
-
     public void SetHomeTeamBadge(Sprite homeBadge)
     {
         homeTeamBadge.sprite = homeBadge;
     }
 
-    public void SetAwayTeamText(string awayName)
-    {
-        awayTeamNameText.text = awayName;
-    }
-
     public void SetAwayTeamBadge(Sprite awayBadge)
     {
         awayTeamBadge.sprite = awayBadge;
+    }
+
+    public void SetPlacedTeamText(string placedTeam)
+    {
+        placedTeamText.text = placedTeam;
     }
 
     public void SetPlacedBadge(Sprite placedBadge)
@@ -85,15 +123,16 @@ public class NPCBetUI : MonoBehaviour
     public void SetPlacedOdds(string placedOdds)
     {
         placedOddsText.text = placedOdds;
+        placedOddsMultiplier.text = $"x {placedOdds}";
     }
 
     public void SetPlacedAmount(string placedAmount)
     {
-        placedAmountText.text = placedAmount;
+        placedAmountText.text = $"{placedAmount} $";
     }
 
     public void SetPotentialEarningsText(string potentialEarnings)
     {
-        potentialEarningsText.text = potentialEarnings;
+        potentialEarningsText.text = $"{potentialEarnings} $";
     }
 }

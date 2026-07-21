@@ -1,10 +1,12 @@
 using UnityEngine;
 
-public class NPCInteraction : MonoBehaviour, IInteractable
+public class NPCInteraction : MonoBehaviour, IInteractable, IRejectable
 {
     private NPCBettingController npcBetting;
 
-    public bool CanInteract => true;
+    public bool CanInteract => npcBetting.State != NPCBetState.ActiveBet;
+
+    public bool CanReject => npcBetting.State == NPCBetState.RequestingBet;
 
     private void Awake()
     {
@@ -25,6 +27,19 @@ public class NPCInteraction : MonoBehaviour, IInteractable
             return;
         }
 
+        if (npcBetting.IsRequestingBet())
+        {
+            npcBetting.AcceptRequestedBet();
+        }
+
         BettingManager.Instance.OfferBetsToNPC(npcBetting);
+    }
+
+    public void Reject(Player player)
+    {
+        if (npcBetting.IsRequestingBet())
+        {
+            npcBetting.RejectRequestedBet();
+        }
     }
 }

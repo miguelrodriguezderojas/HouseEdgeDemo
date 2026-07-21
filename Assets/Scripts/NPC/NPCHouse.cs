@@ -26,8 +26,6 @@ public class NPCHouse : MonoBehaviour
 
     private readonly List<NPCBrain> exitList = new();
 
-    private bool processingQueue;
-
     public bool TryAddResident(NPC npc)
     {
         if (!HasSpace)
@@ -62,8 +60,6 @@ public class NPCHouse : MonoBehaviour
 
     private IEnumerator ProcessExitList()
     {
-        processingQueue = true;
-
         while (exitList.Count > 0)
         {
             NPCBrain npc = exitList.FirstOrDefault();
@@ -74,8 +70,6 @@ public class NPCHouse : MonoBehaviour
 
             yield return new WaitForSeconds(exitInterval);
         }
-
-        processingQueue = false;
     }
 
     public void ForceNPCExitHouse(NPCBrain npc)

@@ -9,6 +9,8 @@ public class NPCBettingController : MonoBehaviour
 
     public NPCBet ActiveBet { get; private set; }
 
+    private NPCBet requestedBet;
+
     private HashSet<ManagedBet> rejectedBets = new();
 
     [SerializeField]
@@ -45,6 +47,14 @@ public class NPCBettingController : MonoBehaviour
         return false;
     }
 
+    public bool IsRequestingBet()
+    {
+        if(State == NPCBetState.RequestingBet && requestedBet != null)
+            return true;
+
+        return false;
+    }
+
     public bool HasRejectedBet(ManagedBet bet)
     {
         return rejectedBets.Contains(bet);
@@ -55,12 +65,47 @@ public class NPCBettingController : MonoBehaviour
         rejectedBets.Add(bet);
     }
 
-    public void PlaceBet(NPCBet bet)
+    public void RequestPlaceBet(NPCBet bet)
     {
-        ActiveBet = bet;
+        //ActiveBet = bet;
+        //State = NPCBetState.ActiveBet;
+
+        State = NPCBetState.RequestingBet;
+        requestedBet = bet;
+
+        LoadRequestBetUI();
+
+        npc.Brain.EnterStandTowardsPlayer(30f);
+    }
+
+    public void AcceptRequestedBet()
+    {
+        if (requestedBet == null)
+            return;
+
+        ActiveBet = requestedBet;
+        requestedBet = null;
         State = NPCBetState.ActiveBet;
 
-        LoadBetUI();
+        BettingManager.Instance.PlaceNpcBet(ActiveBet);
+
+        betUI.gameObject.SetActive(true);
+        betUI.SetPlacedUI();
+
+        npc.Brain.StartWandering();
+    }
+
+    public void RejectRequestedBet()
+    {
+        if(requestedBet == null) 
+            return;
+
+        requestedBet = null;
+        State = NPCBetState.Available;
+
+        betUI.gameObject.SetActive(false);
+
+        npc.Brain.StartWandering();
     }
 
     public void SetWaitingForPayment()
@@ -76,30 +121,40 @@ public class NPCBettingController : MonoBehaviour
         State = NPCBetState.Available;
     }
 
+    private void LoadRequestBetUI()
+    {
+        betUI.gameObject.SetActive(true);
+
+        betUI.SetRequestedUI();
+
+        LoadBetUI();
+    }
+
     private void LoadBetUI()
     {
         betUI.gameObject.SetActive(true);
 
-        string playDay = ActiveBet.ManagedBet.SportEvent.Day.ToString();
+        string playDay = requestedBet.ManagedBet.SportEvent.Day.ToString();
         betUI.SetPlayDayText(playDay);
 
-        string playHour = GameCalendarUtility.GetFormattedHour(ActiveBet.ManagedBet.SportEvent.Hour);
+        string playHour = GameCalendarUtility.GetFormattedHour(requestedBet.ManagedBet.SportEvent.Hour);
         betUI.SetPlayHourText(playHour);
 
-        betUI.SetHomeTeamText(ActiveBet.ManagedBet.SportEvent.HomeTeam.TeamName);
-        betUI.SetHomeTeamBadge(ActiveBet.ManagedBet.SportEvent.HomeTeam.TeamBadge);
+        betUI.SetHomeTeamBadge(requestedBet.ManagedBet.SportEvent.HomeTeam.TeamBadge);
 
-        betUI.SetAwayTeamText(ActiveBet.ManagedBet.SportEvent.AwayTeam.TeamName);
-        betUI.SetAwayTeamBadge(ActiveBet.ManagedBet.SportEvent.AwayTeam.TeamBadge);
+        betUI.SetAwayTeamBadge(requestedBet.ManagedBet.SportEvent.AwayTeam.TeamBadge);
 
-        Sprite placedBadge = ActiveBet.SelectedWinner == SportEventWinner.Home ? ActiveBet.ManagedBet.SportEvent.HomeTeam.TeamBadge : ActiveBet.ManagedBet.SportEvent.AwayTeam.TeamBadge;
+        string teamName = requestedBet.SelectedWinner == SportEventWinner.Home ? requestedBet.ManagedBet.SportEvent.HomeTeam.TeamName : requestedBet.ManagedBet.SportEvent.AwayTeam.TeamName;
+        betUI.SetPlacedTeamText(teamName);
+
+        Sprite placedBadge = requestedBet.SelectedWinner == SportEventWinner.Home ? requestedBet.ManagedBet.SportEvent.HomeTeam.TeamBadge : requestedBet.ManagedBet.SportEvent.AwayTeam.TeamBadge;
         betUI.SetPlacedBadge(placedBadge);
 
-        betUI.SetPlacedOdds(ActiveBet.Odds.ToString());
+        betUI.SetPlacedOdds(requestedBet.Odds.ToString());
 
-        betUI.SetPlacedAmount(ActiveBet.BetAmount.ToString());
+        betUI.SetPlacedAmount(requestedBet.BetAmount.ToString());
 
-        betUI.SetPotentialEarningsText(ActiveBet.PotentialWinnings.ToString());
+        betUI.SetPotentialEarningsText(requestedBet.PotentialWinnings.ToString());
     }
 }
 
@@ -107,5 +162,6 @@ public enum NPCBetState
 {
     Available,
     ActiveBet,
-    WaitingForPayment
+    WaitingForPayment,
+    RequestingBet
 }

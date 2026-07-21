@@ -16,12 +16,14 @@ public class NPCMovement
 
     public void GoTo(Vector3 destination)
     {
+        agent.updateRotation = true;
         agent.isStopped = false;
         agent.SetDestination(destination);
     }
 
     public void Stop()
     {
+        agent.updateRotation = false;
         agent.isStopped = true;
     }
 

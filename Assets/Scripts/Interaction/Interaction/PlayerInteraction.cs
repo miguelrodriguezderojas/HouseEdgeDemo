@@ -12,6 +12,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private LayerMask interactionMask;
 
     private IInteractable currentInteractable;
+    private IRejectable currentRejectable;
     private IHoldInteractable currentHoldInteractable;
 
     private IHighlightable currentHighlighted;
@@ -23,6 +24,8 @@ public class PlayerInteraction : MonoBehaviour
     {
         InputManager.Instance.Actions.Player.Interact.performed += InteractRequest;
 
+        InputManager.Instance.Actions.Player.Reject.performed += RejectRequest;
+
         InputManager.Instance.Actions.Player.Interact.started += OnHoldInteractionStarted;
         InputManager.Instance.Actions.Player.Interact.canceled += OnHoldInteractionCanceled;
     }
@@ -30,6 +33,8 @@ public class PlayerInteraction : MonoBehaviour
     private void OnDisable()
     {
         InputManager.Instance.Actions.Player.Interact.performed -= InteractRequest;
+
+        InputManager.Instance.Actions.Player.Reject.performed -= RejectRequest;
 
         InputManager.Instance.Actions.Player.Interact.started -= OnHoldInteractionStarted;
         InputManager.Instance.Actions.Player.Interact.canceled -= OnHoldInteractionCanceled;
@@ -39,8 +44,19 @@ public class PlayerInteraction : MonoBehaviour
     {
         if (currentInteractable == null) return;
 
+        if (!currentInteractable.CanInteract) return;
+
         currentInteractable.Interact(this.player);
     }  
+
+    private void RejectRequest(InputAction.CallbackContext ctx)
+    {
+        if(currentRejectable == null) return;
+
+        if (!currentRejectable.CanReject) return;
+
+        currentRejectable.Reject(this.player);
+    }
 
     private void OnHoldInteractionStarted(InputAction.CallbackContext ctx)
     {
@@ -55,6 +71,7 @@ public class PlayerInteraction : MonoBehaviour
     private void Update()
     {
         CheckTarget();
+        CheckRejectable();
         UpdateHoldInteraction();
     }
 
@@ -124,7 +141,36 @@ public class PlayerInteraction : MonoBehaviour
 
         SetCurrentHighlightable(hit.collider.GetComponentInParent<IHighlightable>());
 
-        currentInteractable = hit.collider.GetComponentInParent<IInteractable>();
+        currentInteractable = interactable;
+    }
+
+    private void CheckRejectable()
+    {
+        Ray ray = new(playerCamera.transform.position, playerCamera.transform.forward);
+
+        if (!Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactionMask))
+        {
+            SetCurrentHighlightable(null);
+            currentRejectable = null;
+            return;
+        }
+
+        IRejectable rejectable = hit.collider.GetComponentInParent<IRejectable>();
+
+        bool rejectableFound = rejectable != null;
+
+        if (!rejectableFound)
+        {
+            currentRejectable = null;
+            return;
+        }
+
+        if (!rejectable.CanReject)
+        {
+            currentRejectable = null;
+        }
+
+        currentRejectable = rejectable;
     }
 
     private void SetCurrentHighlightable(IHighlightable highlightable)

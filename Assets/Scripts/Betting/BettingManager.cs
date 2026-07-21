@@ -103,13 +103,16 @@ public class BettingManager : MonoBehaviour, IGameSystem
             return;
         }
 
-        NPCBet npcBet = CreateNPCBet(npcBetting,selectedBet);
+        NPCBet npcBetRequest = CreateNPCBet(npcBetting,selectedBet);
 
-        npcBetting.PlaceBet(npcBet);
+        npcBetting.RequestPlaceBet(npcBetRequest);
+    }
 
-        activeBets.Add(npcBet);
+    public void PlaceNpcBet(NPCBet bet)
+    {
+        activeBets.Add(bet);
 
-        EconomyManager.Instance.Receive(npcBet.BetAmount);
+        EconomyManager.Instance.Receive(bet.BetAmount);
     }
 
     private NPCBet CreateNPCBet(NPCBettingController npcBetting,ManagedBet managedBet)

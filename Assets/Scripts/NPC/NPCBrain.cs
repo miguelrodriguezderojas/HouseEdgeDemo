@@ -37,6 +37,10 @@ public class NPCBrain
             case NPCState.SearchingPlayer:
                 UpdateSearchingPlayer(deltaTime);
                 break;
+
+            case NPCState.StandingTowardsPlayer:
+                UpdateStandingTowardsPlayer(deltaTime);
+                break;
         }
     }
 
@@ -78,6 +82,39 @@ public class NPCBrain
         npc.Movement.GoTo(destination);
     }
 
+    private void UpdateStandingTowardsPlayer(float deltaTime)
+    {
+        state.Timer -= deltaTime;
+
+        RotateTowardsPlayer(deltaTime);
+
+        if (state.Timer > 0f)
+            return;
+
+        StartWandering();
+    }
+
+    private const float RotationSpeed = 180f; // grados por segundo
+
+    private void RotateTowardsPlayer(float deltaTime)
+    {
+        if (player == null)
+            return;
+
+        Vector3 direction = player.transform.position - npc.transform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.001f)
+            return;
+
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+        npc.transform.rotation = Quaternion.RotateTowards(
+            npc.transform.rotation,
+            targetRotation,
+            RotationSpeed * deltaTime);
+    }
+
     public void GoHome()
     {
         state.State = NPCState.GoingHome;
@@ -104,6 +141,15 @@ public class NPCBrain
         StartWandering();
     }
 
+    public void EnterStandTowardsPlayer(float timer)
+    {
+        state.State = NPCState.StandingTowardsPlayer;
+
+        state.Timer = timer;
+
+        npc.Movement.Stop();
+    }
+
     private void EnterIdle()
     {
         state.State = NPCState.Idle;
@@ -113,7 +159,7 @@ public class NPCBrain
         state.Timer = Random.Range(5, 10);            
     }
 
-    private void StartWandering()
+    public void StartWandering()
     {
         state.State = NPCState.Wandering;
 
@@ -155,5 +201,6 @@ public enum NPCState
     AtHome,
     Wandering,
     GoingHome,
-    SearchingPlayer
+    SearchingPlayer,
+    StandingTowardsPlayer
 }

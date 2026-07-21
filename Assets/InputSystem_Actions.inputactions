@@ -52,6 +52,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Reject",
+                    "type": "Button",
+                    "id": "8c64b631-3101-4bec-a482-597855f76747",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Drop",
                     "type": "Button",
                     "id": "e7fa2c5d-9dce-4be3-a2b2-f5a1ba656d12",
@@ -489,6 +498,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e0ac7985-0d62-45ca-8029-e39763d5e77b",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Reject",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
