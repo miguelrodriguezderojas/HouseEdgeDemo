@@ -300,6 +300,8 @@ GameObject:
   - component: {fileID: 3904941316555191382}
   - component: {fileID: 4992294703090594713}
   - component: {fileID: 6458681152139443380}
+  - component: {fileID: 5399357383237922547}
+  - component: {fileID: 1435714062063446179}
   m_Layer: 6
   m_Name: Casual_Male_1
   m_TagString: Untagged
@@ -406,6 +408,36 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c727e57842c41894b93282d4afe1b77f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5399357383237922547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2832717213261752300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.10849059, b: 0.10849059, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &1435714062063446179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2832717213261752300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f080695f8f40f244abe6a2212a8ba58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &3011283035476777849

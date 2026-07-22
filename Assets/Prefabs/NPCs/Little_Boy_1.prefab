@@ -1017,6 +1017,8 @@ GameObject:
   - component: {fileID: 4342229101692179910}
   - component: {fileID: -8827273659261841559}
   - component: {fileID: -1207279060645047273}
+  - component: {fileID: 8379571050153799948}
+  - component: {fileID: 921496543171152441}
   m_Layer: 0
   m_Name: Little_Boy_1
   m_TagString: Untagged
@@ -1126,6 +1128,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   betUI: {fileID: 5032790575611803905}
   hmmClip: {fileID: 8300000, guid: 51e8ea7b232972542a5cb757322888d8, type: 3}
+--- !u!114 &8379571050153799948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8555696819668398397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.10849059, b: 0.10849059, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &921496543171152441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8555696819668398397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f080695f8f40f244abe6a2212a8ba58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8584865789856719613
 GameObject:
   m_ObjectHideFlags: 0
