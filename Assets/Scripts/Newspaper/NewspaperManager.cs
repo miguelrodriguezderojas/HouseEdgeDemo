@@ -58,17 +58,19 @@ public class NewspaperManager : MonoBehaviour, IGameSystem
         return newspaperIssue;
     }
 
-    public void SpawnNewspaper(Transform spawn)
+    public Newspaper SpawnNewspaper(Transform spawn)
     {
         int newspaperIssueDay = TimeManager.Instance.GetCurrentDay();
 
         NewspaperIssue newspaperIssue = CreateNewspaperIssueForDay(newspaperIssueDay);
 
         if (newspaperIssue == null)
-            return;
+            return null;
 
         Newspaper newspaper = Instantiate(newspaperPrefab, spawn.position, spawn.rotation);
 
         newspaper.Initialize(newspaperIssue);
+
+        return newspaper;
     }
 }

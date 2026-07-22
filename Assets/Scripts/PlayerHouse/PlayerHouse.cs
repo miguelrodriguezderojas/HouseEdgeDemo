@@ -2,23 +2,23 @@ using UnityEngine;
 
 public class PlayerHouse : MonoBehaviour
 {
-    [SerializeField]
-    private Transform newsPaperSpawn;
+    //[SerializeField]
+    //private Transform newsPaperSpawn;
 
-    private void OnEnable()
-    {
-        TimeManager.Instance.OnDayStateChanged += SpawnNewspaper;
-    }
+    //private void OnEnable()
+    //{
+    //    TimeManager.Instance.OnDayStateChanged += SpawnNewspaper;
+    //}
 
-    private void OnDisable()
-    {
-        TimeManager.Instance.OnDayStateChanged -= SpawnNewspaper;
-    }
+    //private void OnDisable()
+    //{
+    //    TimeManager.Instance.OnDayStateChanged -= SpawnNewspaper;
+    //}
 
-    private void SpawnNewspaper(DayState dayState)
-    {
-        if (dayState != DayState.Day) return;
+    //private void SpawnNewspaper(DayState dayState)
+    //{
+    //    if (dayState != DayState.Day) return;
 
-        NewspaperManager.Instance.SpawnNewspaper(newsPaperSpawn);
-    }
+    //    NewspaperManager.Instance.SpawnNewspaper(newsPaperSpawn);
+    //}
 }
