@@ -16,6 +16,12 @@ public class NPCBetUI : MonoBehaviour
     private GameObject pendingPaymentHeader;
 
     [SerializeField]
+    private GameObject rejectedBetsHeader;
+
+    [SerializeField]
+    private GameObject contentLayout;
+
+    [SerializeField]
     private GameObject resultsContent;
 
     [SerializeField]
@@ -95,11 +101,11 @@ public class NPCBetUI : MonoBehaviour
     {
         rectTransform.sizeDelta = new Vector2(requestWidth, rectTransform.sizeDelta.y);
 
+        DeactivateHeaders();
         requestedHeader.SetActive(true);
-        placedHeader.SetActive(false);
-        pendingPaymentHeader.SetActive(false);
 
         resultsContent.SetActive(true);
+        contentLayout.SetActive(true);
         acceptLayout.SetActive(true);
     }
 
@@ -107,11 +113,11 @@ public class NPCBetUI : MonoBehaviour
     {
         rectTransform.sizeDelta = new Vector2(placedWidth, rectTransform.sizeDelta.y);
 
-        requestedHeader.SetActive(false);
+        DeactivateHeaders();
         placedHeader.SetActive(true);
-        pendingPaymentHeader.SetActive(false);
 
         resultsContent.SetActive(false);
+        contentLayout.SetActive(true);
         acceptLayout.SetActive(false);
     }
 
@@ -119,12 +125,31 @@ public class NPCBetUI : MonoBehaviour
     {
         rectTransform.sizeDelta = new Vector2(placedWidth, rectTransform.sizeDelta.y);
 
-        requestedHeader.SetActive(false);
-        placedHeader.SetActive(false);
+        DeactivateHeaders();
         pendingPaymentHeader.SetActive(true);
 
         resultsContent.SetActive(false);
+        contentLayout.SetActive(true);
         acceptLayout.SetActive(false);
+    }
+
+    public void SetBetsRejectedUI()
+    {
+        rectTransform.sizeDelta = new Vector2(placedWidth, rectTransform.sizeDelta.y);
+
+        DeactivateHeaders();
+        rejectedBetsHeader.SetActive(true);
+
+        contentLayout.SetActive(false);
+        acceptLayout.SetActive(false);
+    }
+
+    private void DeactivateHeaders()
+    {
+        requestedHeader.SetActive(false);
+        placedHeader.SetActive(false);
+        pendingPaymentHeader.SetActive(false);
+        rejectedBetsHeader.SetActive(false);
     }
 
     public void SetPlayDayText(string playDay)

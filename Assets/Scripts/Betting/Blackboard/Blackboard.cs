@@ -12,6 +12,9 @@ public class Blackboard : MonoBehaviour
     [SerializeField]
     private AudioClip clearColumnClip;
 
+    [SerializeField]
+    private AudioSource audioSource;
+
     private void Awake()
     {
         columns = GetComponentsInChildren<BlackboardColumn>().ToList();
@@ -30,11 +33,11 @@ public class Blackboard : MonoBehaviour
 
         column.SetColumnBet(managedBet);
 
-        AudioManager.Instance.PlayClipOneShot(drawColumnClip);
+        audioSource.PlayOneShot(drawColumnClip);
     }
 
     public void StopManagingBet()
     {
-        AudioManager.Instance.PlayClipOneShot(clearColumnClip);
+        audioSource.PlayOneShot(clearColumnClip);
     }
 }

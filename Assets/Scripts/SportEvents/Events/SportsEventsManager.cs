@@ -80,7 +80,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
                     SportEventData sportEvent = new SportEventData()
                     {
                         Day = day,
-                        Hour = 8,
+                        Hour = 20,
                         Type = league.Definition.sport,
                         Tier = league.Definition.tier,
                         Pavilion = matchFixture.Home.Definition.Venue,

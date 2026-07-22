@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,6 +19,8 @@ public class NPCBettingController : MonoBehaviour
 
     [SerializeField]
     private AudioClip hmmClip;
+
+    private IEnumerator deactivateBetUICoroutine;
 
     private void Awake()
     {
@@ -66,6 +69,22 @@ public class NPCBettingController : MonoBehaviour
     public void RejectBet(ManagedBet bet)
     {
         rejectedBets.Add(bet);
+    }
+
+    public void AllPlayersBetsRejected()
+    {
+        betUI.gameObject.SetActive(true);
+        betUI.SetBetsRejectedUI();
+
+        deactivateBetUICoroutine = DeactivateBetUI(5f);
+        StartCoroutine(deactivateBetUICoroutine);
+    }
+
+    IEnumerator DeactivateBetUI(float timer)
+    {
+        yield return new WaitForSeconds(timer);
+
+        betUI.gameObject.SetActive(false);
     }
 
     public void RequestPlaceBet(NPCBet bet)

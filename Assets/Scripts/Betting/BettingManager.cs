@@ -96,6 +96,7 @@ public class BettingManager : MonoBehaviour, IGameSystem
 
         if (ManagedBets.Count <= 0)
         {
+            npcBetting.AllPlayersBetsRejected();
             return;
         }
 
@@ -103,6 +104,7 @@ public class BettingManager : MonoBehaviour, IGameSystem
 
         if (selectedBet == null)
         {
+            npcBetting.AllPlayersBetsRejected();
             return;
         }
 
