@@ -22,6 +22,8 @@ public class SportEventData
 
     public SportEventResult Result;
 
+    public bool alreadyStarted = false;
+
     public bool HasAlreadyEnd()
     {
         int currentAbsoluteHour = GameCalendarUtility.GetAbsoluteHour(TimeManager.Instance.GetCurrentDay(), TimeManager.Instance.GetCurrentHour());

@@ -12,8 +12,6 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 
     [SerializeField] private LeaguesDatabase leaguesDatabase;
 
-    private List<SportsVenueState> pavilions = new();
-
     public static SportsEventsManager Instance;
 
     private SportsEventsCalendar calendar;
@@ -27,6 +25,8 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
     private SportEventResolver eventResolver;
 
     public event Action OnNewSportEventCreation;
+
+    public event Action<SportEventData> OnSportEventStarted;
 
     public event Action<SportEventData> OnSportEventResolved;
 
@@ -80,7 +80,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
                     SportEventData sportEvent = new SportEventData()
                     {
                         Day = day,
-                        Hour = 22,
+                        Hour = 8,
                         Type = league.Definition.sport,
                         Tier = league.Definition.tier,
                         Pavilion = matchFixture.Home.Definition.Venue,
@@ -88,6 +88,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
                         AwayTeam = matchFixture.Away,
                         MatchProbabilities = matchOdds,
                         League = league,
+                        Duration = 2
                     };
 
                     calendar.Add(sportEvent);
@@ -135,7 +136,27 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
 
     private void HandleTimeChanged()
     {
+        CheckStartedEvents(TimeManager.Instance.GetCurrentDay(), TimeManager.Instance.GetCurrentHour());
         CheckFinishedEvents(TimeManager.Instance.GetCurrentDay(), TimeManager.Instance.GetCurrentHour());
+    }
+
+    private void CheckStartedEvents(int currentDay, int currentHour)
+    {
+        foreach (SportEventData sportEvent in calendar.GetAllEvents())
+        {
+            if (sportEvent.alreadyStarted)
+                continue;
+
+            int eventStart = GameCalendarUtility.GetAbsoluteHour(sportEvent.Day, sportEvent.Hour);
+
+            int currentTime = GameCalendarUtility.GetAbsoluteHour(currentDay, currentHour);
+
+            if(currentTime >= eventStart)
+            {
+                sportEvent.alreadyStarted = true;
+                OnSportEventStarted?.Invoke(sportEvent);
+            }
+        }
     }
 
     private void CheckFinishedEvents(int currentDay, int currentHour)
@@ -145,7 +166,7 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
             if (sportEvent.Result != null)
                 continue;
 
-            if (!HasEventFinished(sportEvent,currentDay,currentHour))
+            if (!sportEvent.HasAlreadyEnd())
                 continue;
 
             ResolveEvent(sportEvent);
@@ -157,16 +178,5 @@ public class SportsEventsManager : MonoBehaviour, IGameSystem
         sportEvent.Result = eventResolver.Resolve(sportEvent);
 
         OnSportEventResolved?.Invoke(sportEvent);
-    }
-
-    private bool HasEventFinished(SportEventData sportEvent, int currentDay, int currentHour)
-    {
-        int eventStart = GameCalendarUtility.GetAbsoluteHour(sportEvent.Day,sportEvent.Hour);
-
-        int eventEnd = eventStart + sportEvent.Duration;
-
-        int currentTime = GameCalendarUtility.GetAbsoluteHour(currentDay, currentHour);
-
-        return currentTime >= eventEnd;
     }
 }
