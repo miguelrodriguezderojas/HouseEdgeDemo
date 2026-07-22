@@ -131,7 +131,12 @@ public class TimeManager : MonoBehaviour, IGameSystem
     public string GetFormattedTime()
     {
         return
-            $"{currentTime.WeekDay}: {currentTime.Day} - {currentTime.Hour:00}:{currentTime.Minute:00} - {currentTime.dayState}";
+            $"{currentTime.WeekDay}: {currentTime.Day} - {currentTime.Hour:00}:{currentTime.Minute:00}";
+    }
+
+    public string GetFormattedHour()
+    {
+        return $"{currentTime.Hour:00}:{currentTime.Minute:00}";
     }
 
     public int GetCurrentDay()

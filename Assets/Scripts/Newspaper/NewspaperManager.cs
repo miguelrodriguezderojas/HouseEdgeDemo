@@ -39,9 +39,6 @@ public class NewspaperManager : MonoBehaviour, IGameSystem
 
     public NewspaperIssue CreateNewspaperIssueForDay(int day)
     {
-        //if (day == 1)
-        //    return null;
-
         int previousDay = day - 1;
 
         List<NewspaperArticle> articles = articlesBuilder.CreateArticlesForDay(previousDay);

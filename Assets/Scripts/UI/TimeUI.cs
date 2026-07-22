@@ -4,7 +4,10 @@ using UnityEngine;
 public class TimeUI : MonoBehaviour
 {
     [SerializeField]
-    private TextMeshProUGUI timeText;
+    private TextMeshProUGUI dayText;
+
+    [SerializeField]
+    private TextMeshProUGUI hourText;
 
     private void OnEnable()
     {
@@ -18,9 +21,8 @@ public class TimeUI : MonoBehaviour
 
     private void UpdateHourUI()
     {
-        if (timeText != null)
-        {
-            timeText.text = TimeManager.Instance.GetFormattedTime();
-        }
+        dayText.text = TimeManager.Instance.GetCurrentDay().ToString();
+
+        hourText.text = TimeManager.Instance.GetFormattedHour();
     }
 }
