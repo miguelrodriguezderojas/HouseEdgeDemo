@@ -266,7 +266,8 @@ public class BlackboardColumn : MonoBehaviour
         string homeChances = $"{columnBet.ExpectedProbabilities.HomeWinProbability * 100f} %";
         homeTeamWinngingChances.text = homeChances;
 
-        string awayChances = $"{100f - (columnBet.ExpectedProbabilities.HomeWinProbability * 100f)} %";
+        //string awayChances = $"{(1f - columnBet.ExpectedProbabilities.HomeWinProbability) * 100f} %";
+        string awayChances = $"{columnBet.ExpectedProbabilities.AwayWinProbability * 100f} %";
         awayTeamWinngingChances.text = awayChances;
 
         expectedWinSlider.SetSliderValue(columnBet.ExpectedProbabilities.HomeWinProbability * 100f);
@@ -328,7 +329,7 @@ public class BlackboardColumn : MonoBehaviour
     {
         float homeWin = expectedWinSlider.GetSliderValue() / 100f;
 
-        float awayWin = 1f - homeWin;
+        float awayWin = Mathf.Round((1f - homeWin) * 100f) / 100f;
 
         columnBet.SetExpectedProbabilities(homeWin, awayWin);
 

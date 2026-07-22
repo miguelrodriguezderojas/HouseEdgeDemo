@@ -81,7 +81,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   drawColumnClip: {fileID: 8300000, guid: ee2e800c37df4dc4c8f85b2db642bfa7, type: 3}
   clearColumnClip: {fileID: 8300000, guid: f02f68bb618df904dbdbba1c30f9cf15, type: 3}
-  audioSource: {fileID: 0}
+  audioSource: {fileID: 24421728709411929}
 --- !u!82 &24421728709411929
 AudioSource:
   m_ObjectHideFlags: 0
@@ -94,7 +94,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
