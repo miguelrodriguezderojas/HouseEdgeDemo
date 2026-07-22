@@ -160,7 +160,7 @@ internal class GameTime
 
     public WeekDay WeekDay => (WeekDay)(Day % 7);
 
-    public DayState dayState { get; internal set; } = DayState.Day;
+    public DayState dayState { get; internal set; } = DayState.Night;
 }
 
 public enum DayState
