@@ -11,7 +11,8 @@ public class IncomingEventsArticlesBuilder : IArticlesBuilder
     {
         List<SportEventData> incomingEvents = new List<SportEventData>();
 
-        incomingEvents = GetAllIncomingEvents(day);
+        //mas 1 para evitar eventos del dia anterior
+        incomingEvents = GetAllIncomingEvents(day + 1);
 
         List<NewspaperArticle> articles = new List<NewspaperArticle>();
 
