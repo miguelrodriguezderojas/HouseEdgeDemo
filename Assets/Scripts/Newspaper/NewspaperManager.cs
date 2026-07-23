@@ -16,6 +16,8 @@ public class NewspaperManager : MonoBehaviour, IGameSystem
 
     private NewspaperPagesBuilder pagesBuilder;
 
+    private NewspaperFrontPageBuilder frontPageBuilder;
+
     private void Awake()
     {
         Instance = this;
@@ -25,6 +27,7 @@ public class NewspaperManager : MonoBehaviour, IGameSystem
         sectionBuilder = new NewspaperSectionBuilder();
         newspaperBuilder = new NewspaperIssueBuilder();
         pagesBuilder = new NewspaperPagesBuilder();
+        frontPageBuilder = new NewspaperFrontPageBuilder();
     }
 
     public IEnumerator Initialize()
@@ -51,6 +54,10 @@ public class NewspaperManager : MonoBehaviour, IGameSystem
         List<NewspaperPage> newspaperPages = pagesBuilder.CreatePagesFromSections(sections);
 
         NewspaperIssue newspaperIssue = newspaperBuilder.CreateNewspaperIssueFromPages(newspaperPages, day);
+
+        NewspaperFrontPage frontPage = frontPageBuilder.CreateFrontPageFromArticles(articles);
+
+        newspaperIssue.frontPage = frontPage;
 
         return newspaperIssue;
     }

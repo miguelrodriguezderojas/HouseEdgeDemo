@@ -22,7 +22,7 @@ public class EventsResultsArticlesBuilder : IArticlesBuilder
                 Type = NewspaperArticleType.MatchResult,
                 Header = GetHeaderForMatchResult(sportEvent),
                 Body = GetBodyForMatchResult(sportEvent),
-                Priority = 30
+                Priority = 300
             };
 
             articles.Add(article);

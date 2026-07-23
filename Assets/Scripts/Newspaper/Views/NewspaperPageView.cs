@@ -11,12 +11,6 @@ public class NewspaperPageView : MonoBehaviour
     private List<NewspaperSlotView> pageSlots = new List<NewspaperSlotView>();
 
     [SerializeField]
-    private bool isFrontPage = false;
-
-    [SerializeField]
-    private bool isBackCover = false;
-
-    [SerializeField]
     private RectTransform slotLayout;
 
     [SerializeField] private NewspaperSlotView largeSlotPrefab;
@@ -39,17 +33,6 @@ public class NewspaperPageView : MonoBehaviour
 
         return null;
     }
-
-    public bool IsBackCover()
-    {
-        return isBackCover;
-    }
-
-    public bool IsFrontPage()
-    {
-        return isFrontPage;
-    }
-
     public void LoadPageContent(NewspaperPage content, Newspaper newspaper)
     {
         sectionHeader.text = content.GetPageSection().sectionName;

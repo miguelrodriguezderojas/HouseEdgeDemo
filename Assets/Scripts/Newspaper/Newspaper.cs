@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -24,6 +25,8 @@ public class Newspaper : Holdable, IInteractable
 
     private List<NewspaperSheet> sheetsList = new();
 
+    private List<NewspaperPageView> pageViews = new List<NewspaperPageView>();
+
     [SerializeField]
     private GameObject leftOutlineMesh;
 
@@ -43,9 +46,9 @@ public class Newspaper : Holdable, IInteractable
     {
         this.newspaperIssue = newspaperIssue;
 
-
         InstantiateNecessarySheets();
         LoadSheetsContent();
+        LoadFrontPageContent();
 
         ActivateCurrentPages();
     }
@@ -122,33 +125,47 @@ public class Newspaper : Holdable, IInteractable
 
             sheet.nextSheetButton?.onClick.AddListener(NextSheet);
             sheet.previousSheetButton?.onClick.AddListener(PreviousSheet);
+            sheet.nextSheetFrontPageButton?.onClick.AddListener(NextSheet);
         }
+
+        SetSheetAsFrontPage(sheetsList.First());
+
+        foreach (NewspaperSheet sheet in sheetsList)
+        {
+            if(!sheet.isFrontPage)
+                pageViews.Add(sheet.frontPage);
+
+            pageViews.Add(sheet.backPage);
+        }
+    }
+
+    private void SetSheetAsFrontPage(NewspaperSheet sheet)
+    {
+        sheet.isFrontPage = true;
+
+        sheet.frontPage.gameObject.SetActive(false);
+        sheet.frontPageView.gameObject.SetActive(true);
     }
 
     private void LoadSheetsContent()
     {
-        List<NewspaperPageView> pageViews = new List<NewspaperPageView>();
-
-        foreach (NewspaperSheet sheet in sheetsList)
-        {
-            pageViews.Add(sheet.frontPage);
-            pageViews.Add(sheet.backPage);
-        }
-
-        int viewIndex = 0;
-
         for (int i = 0; i < newspaperIssue.pages.Count; i++)
         {
-            NewspaperPageView view = pageViews[viewIndex];
+            NewspaperPageView view = pageViews[i];
+
             NewspaperPage content = newspaperIssue.pages[i];
 
-            if (view.IsFrontPage() || view.IsBackCover())
-                continue;
-
             view.LoadPageContent(content, this);
-
-            viewIndex++;
         }
+    }
+
+    private void LoadFrontPageContent()
+    {
+        NewspaperSheet frontSheet = sheetsList.Where(page => page.isFrontPage).FirstOrDefault();
+
+        NewspaperFrontPageView frontPage = frontSheet.frontPageView;
+
+        frontPage.LoadFrontPageContent(newspaperIssue.frontPage);
     }
 
     public void NextSheet()

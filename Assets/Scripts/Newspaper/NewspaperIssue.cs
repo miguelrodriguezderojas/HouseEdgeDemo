@@ -6,4 +6,8 @@ public class NewspaperIssue
     public int day;
 
     public List<NewspaperPage> pages;
+
+    public NewspaperFrontPage frontPage;
+
+    public NewspaperPage backCover;
 }
