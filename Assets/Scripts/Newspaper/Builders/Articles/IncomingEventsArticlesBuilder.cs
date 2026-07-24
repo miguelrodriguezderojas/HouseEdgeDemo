@@ -87,7 +87,7 @@ public class IncomingEventsArticlesBuilder : IArticlesBuilder
     {
         StringBuilder builder = new();
 
-        builder.AppendLine($"Día {sportEvent.Day}: {sportEvent.HomeTeam.TeamName} VS {sportEvent.AwayTeam.TeamName}");
+        builder.AppendLine($"Day {sportEvent.Day}: {sportEvent.HomeTeam.TeamName} VS {sportEvent.AwayTeam.TeamName}");
 
         return builder.ToString();
     }
@@ -96,18 +96,18 @@ public class IncomingEventsArticlesBuilder : IArticlesBuilder
     {
         StringBuilder builder = new();
 
-        builder.AppendLine($"El próximo {GameCalendarUtility.GetWeekDay(sportEvent.Day)} día {sportEvent.Day} tendremos el esperado enfrentamiento entre {sportEvent.HomeTeam.TeamName} y {sportEvent.AwayTeam.TeamName}." +
-            $"En este enfrentamiento {sportEvent.HomeTeam.TeamName} será el equipo local, por lo que se disputará el encuentro en {sportEvent.HomeTeam.Definition.Venue.Name}.");
+        builder.AppendLine($"Next {GameCalendarUtility.GetWeekDay(sportEvent.Day)}, Day {sportEvent.Day}, fans will witness the highly anticipated clash between {sportEvent.HomeTeam.TeamName} and {sportEvent.AwayTeam.TeamName}. " +
+            $"{sportEvent.HomeTeam.TeamName} will have home advantage, with the match taking place at {sportEvent.HomeTeam.Definition.Venue.Name}.");
 
-        if(sportEvent.MatchProbabilities.HomeWinProbability > sportEvent.MatchProbabilities.AwayWinProbability)
+        if (sportEvent.MatchProbabilities.HomeWinProbability > sportEvent.MatchProbabilities.AwayWinProbability)
         {
-            builder.AppendLine($"Los locales son favoritos para este encuentro, pero seguro que los visitantes vendrán dispuestos a plantar cara");
+            builder.AppendLine($"{sportEvent.HomeTeam.TeamName} head into the match as favorites, but {sportEvent.AwayTeam.TeamName} will be eager to put up a strong fight.");
         }
         else
         {
-            builder.AppendLine($"Los visitantes son favoritos para este encuentro, pero seguro que los locales aprovechan los animos de su afición para tratar de lograr la victoria");
+            builder.AppendLine($"{sportEvent.AwayTeam.TeamName} are the favorites going into this match, but {sportEvent.HomeTeam.TeamName} will be looking to make the most of their home crowd in pursuit of victory.");
         }
 
         return builder.ToString();
-    } 
+    }
 }

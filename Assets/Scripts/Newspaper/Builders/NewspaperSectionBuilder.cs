@@ -26,11 +26,11 @@ public class NewspaperSectionBuilder
         switch (type)
         {
             case NewspaperArticleType.MatchResult:
-                sectionName = "Resultados Deportivos";
+                sectionName = "Match Results";
                 break;
 
             case NewspaperArticleType.IncomingEvent:
-                sectionName = "Próximos Eventos";
+                sectionName = "Upcoming Matches";
                 break;
         }
 

@@ -69,8 +69,8 @@ public class EventsResultsArticlesBuilder : IArticlesBuilder
             loserResult = sportEvent.Result.HomeResult;
         }
 
-        builder.AppendLine($"{winnerTeam.TeamName} se impone ante {loserTeam.TeamName} con un resultado de {winnerResult} - {loserResult}. " +
-            $"Esto firma una victoria magistral por parte de {winnerTeam.TeamName}");
+        builder.AppendLine($"{winnerTeam.TeamName} defeats {loserTeam.TeamName} with a final score of {winnerResult} - {loserResult}. " +
+            $"It was a commanding victory for {winnerTeam.TeamName}.");
 
         return builder.ToString();
     }
