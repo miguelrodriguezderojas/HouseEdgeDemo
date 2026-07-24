@@ -92,7 +92,7 @@ public class BlackboardColumn : MonoBehaviour
     [SerializeField]
     private Sprite badgePlaceholder;
 
-    private void Awake()
+    private void Start()
     {
         ClearPlayDay();
         ClearTeamsInfo();
@@ -278,7 +278,6 @@ public class BlackboardColumn : MonoBehaviour
         homeTeamWinngingChances.text = "-";
 
         awayTeamWinngingChances.text = "-";
-
         expectedWinSlider.SetSliderValue(50f);
         expectedWinSlider.DisableSlider();
     }

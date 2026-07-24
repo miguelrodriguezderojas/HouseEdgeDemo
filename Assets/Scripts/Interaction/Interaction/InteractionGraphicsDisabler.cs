@@ -15,6 +15,9 @@ public class InteractionGraphicsDisabler : MonoBehaviour
 
     private void Awake()
     {
+        originalColors.Clear();
+        disabledColors.Clear();
+
         foreach (Image image in imageGraphics)
         {
             originalColors.Add(image.color);
@@ -24,6 +27,7 @@ public class InteractionGraphicsDisabler : MonoBehaviour
 
     public void DisableGraphics()
     {
+
         for (int i = 0; i < imageGraphics.Count; i++)
         {
             imageGraphics[i].color = disabledColors[i];
