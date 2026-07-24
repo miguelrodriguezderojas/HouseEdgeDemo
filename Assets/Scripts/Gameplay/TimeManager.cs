@@ -37,6 +37,7 @@ public class TimeManager : MonoBehaviour, IGameSystem
     public IEnumerator InitializeWorld()
     {
         OnNewDay?.Invoke();
+        currentTime.Hour = 5;
         CheckDayState();
         yield break;
     }
